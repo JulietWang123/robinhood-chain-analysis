@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年11月7日–11月20日 区块链新技术与行业政策动态 — 15条</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">双周报</span><span class="tag">稳定币</span><span class="tag">AI代理支付</span><span class="tag">代币化股票</span><span class="tag">GENIUS法案</span><span class="tag">Glamsterdam</span><span class="tag">Project Faro</span><span class="tag">纽交所</span><span class="tag">Anthropic</span>
+            </div>
+            <h1 class="article-title">2026年11月7日–11月20日 区块链新技术与行业政策动态 — 15条</h1>
+            <p class="article-subtitle">市场动态双周报：机构入口打开与存量撤离同时发生，代理支付的重心从通道移向责任</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年11月20日</span>
+                <span class="meta-sep">·</span>
+                <span>约 6,314 字 · 阅读约 16 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>基于素材库窗口内全量条目（<code>articles.db</code> 覆盖 2026-11-07 至 2026-11-20，共 762 条；来源 CoinDesk 199 / Cointelegraph 215 / The Block 185 / Decrypt 157 / Glassnode 6），按主题分组逐条核对后筛选。
+用途：市场动态双周报 + 选题参考。全部日期均取条目自带「发布」字段或原文发布日，非素材库文件日期；美国监管事件按北京时间归日。
+去重说明：10/26–11/06 已收录的 15 条（蓝潮与 CLARITY 搁置、三星钱包 USDC、香港黄金代币标准、Polygon 硬分叉追回 POL、CFTC 个股永续、Base Denim、Celestia Voyager、圆币 RDUSD、DTCC 首批 34 只、Circle 致 SEC、Visa 250 亿结算、加拿大稳定币条例草案、稳定币月转账 10.09 万亿等）本期不重复收录；本期只取 11/07 及之后的新增事件。</p>
+</blockquote>
+<hr />
+<h2>📋 一句话速览（市场动态双周报体例）</h2>
+<p>以下是 <strong>11月7日–11月20日</strong> 最值得关注的 15 条重要动态：</p>
+<hr />
+<p>11/20 以太坊 Glamsterdam 升级因合约兼容性问题可能推迟至 2027 年 5 月，开发者已联系至少 50 家受影响公司，3.3 倍容量提升的代价是可能打断最多 15,000 个自动化应用，扩容第一次遇到「向后兼容」这个硬约束。</p>
+<p>11/19 Anthropic 以 83 美元定价登陆纳斯达克、开盘 111.50 美元（+34.3%）、募资约 813 亿美元，同日 Ondo 的 ANTon 与 BNB Chain 版代币化股票同步上线，Hyperliquid 的 ANT 期货定价与纳斯达克开盘价偏差不到 1%，代币化股票第一次与 IPO 同日开始交易。</p>
+<p>11/19 Sky 的 USDS 稳定币被指涉约 5.18 亿美元非法关联交易（含朝鲜黑客使用），USDS 供应量缩水 35%、约 15 亿美元撤出储备，稳定币的「冻结能力」第一次成为发行方的资产负债表事件。</p>
+<p>11/19 币安被盗案细节披露：涉 11 条链、192 种代币，其中稳定币至少 34.6 亿美元；前一日阿布扎比法院已批出 65 亿美元全球冻结令、覆盖 26,000 个钱包，执法开始用区块链本身作为送达渠道。</p>
+<p>11/18 星展银行与 Circle 合作，允许亚洲合格机构 7×24 小时直接铸造与赎回 USDC 并配套美元实时结算，稳定币的批发端入口从「交易所」搬到「银行柜台」。</p>
+<p>11/18 四位参议员致函财政部，要求 GENIUS 法案实施时给州级监管框架下的稳定币发行人「平等地位」与安全港（针对 2028 年 1 月前建立合格州框架者），联邦与州之间的发行权之争正式公开化。</p>
+<p>11/17 美联储理事 Barr 警告 AI 代理可能在数分钟内引发银行挤兑，同期 Coinbase CEO 称十年内 99.9% 的交易将由 AI 代理完成、Solana 基金会称代理已占其 AI 代币使用的四分之三，同一天里「代理」既是最快的增长叙事也是最被警惕的系统性风险。</p>
+<p>11/16 香港金管局与 Swift 探索用代币化存款做多币种跨境支付（连接 Project Ensemble 与 Swift 账本），同期星展与摩根大通 Kinexys 上线美国—新加坡之间 7×24 代币化存款即时转账、蚂蚁国际为首位客户，银行存款开始自己长出「稳定币的速度」。</p>
+<p>11/16 美国转账网络 Zelle 选择 Solana 发行 ZelleUSD 并用于国际支付，配套「保密转账」以隐藏金额，一个服务数千家美国银行的存量转账网络第一次把清算层放到公链上。</p>
+<p>11/14 OpenAI 在 ChatGPT 内推出支付钱包，接入 Visa、Mastercard、American Express，明确不依赖加密、并计划支持预授权交易，AI 代理支付的默认路径被最大的一方押在了卡组织上。</p>
+<p>11/12 泰国 SEC 拟对稳定币存取设置每日 14.8 万美元上限，并要求转账只能发生在本人钱包之间，这是本期最直接的「稳定币资本管制」样本。</p>
+<p>11/11 稳定币总供应 30 天内收缩 142 亿美元、为 2022 年 6 月以来最大收缩，USDT 与 USDC 合计减少近 110 亿美元，而黄金背书代币保持稳定——同一时期金价与币价的分叉被写进了稳定币的资产负债表。</p>
+<p>11/10 高盛、花旗、BBVA 等银行联合向代号「Project Faro」的美元稳定币发行主体投入 2.7 亿美元、覆盖五年运营，计划 2027 年上半年发币，传统银行从「采购稳定币」转为「自己发稳定币」。</p>
+<p>11/9 纽交所选定 Avalanche 作为其代币化证券平台清算公司的核心账本技术，目标 24/7 交易、清算与结算，交易所自建链的选型第一次落到一条公链上。</p>
+<p>11/7 美国财政部与 FinCEN 拟切断交易所 MEXC，指其涉约 160 亿美元可疑资金，币安随后停止对 MEXC 的转账，「被切断」而非「被罚款」成为执法的新默认手段。</p>
+<hr />
+<h2>一、稳定币：机构入口打开，风险敞口同步暴露（4条）</h2>
+<h3>1. 🏦 Project Faro：高盛、花旗、BBVA 联合出资 2.7 亿美元自建美元稳定币</h3>
+<p><strong>11月10日</strong></p>
+<p>高盛、花旗与西班牙对外银行（BBVA）等银行联合向一家美国注册的稳定币发行主体投入 <strong>2.7 亿美元</strong>，该项目代号 <strong>Project Faro</strong>，资金覆盖<strong>五年</strong>运营，计划 <strong>2027 年上半年</strong>发行美元稳定币。这是传统银行第一次以「股东 + 运营方」的身份直接进入美元稳定币的发行端，而不是像此前那样通过采购、结算或托管间接参与。</p>
+<p>同期背景是同一批银行动作密集：德意志银行在 11/11 上线数字资产托管（支持 BTC、ETH 与若干稳定币，服务欧洲机构并签下代币化基金与加密 ETC 的管理协议）、MoonPay 于 11/19 申请国民信托银行牌照（拟做稳定币发行赎回、储备管理与托管）、Coinbase 的全国信托银行牌照于 11/9 生效。<strong>发行端不再稀缺，稀缺的是「谁被允许在谁的资产负债表上发行」。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：银行为什么要自己发币，而不是买 Circle 的股份——储备收益归谁 / 2.7 亿美元覆盖五年运营，这个成本结构对应的发行规模底线是多少 / 当发行主体、托管主体、清算主体都是同一家银行，稳定币的「货币」属性还剩下多少</em></p>
+</blockquote>
+<h3>2. 🏛️ 星展 × Circle：亚洲机构 7×24 直接铸造赎回 USDC</h3>
+<p><strong>11月18日</strong></p>
+<p>星展银行与 Circle 扩大合作，允许符合条件的亚洲机构客户 <strong>7×24 小时</strong>直接铸造（mint）与赎回（redeem）USDC，并配套美元实时结算。此前亚洲机构获取 USDC 主要经由交易所或做市商，存在时段断点与对手方风险；改为银行直连后，USDC 的批发端入口从「交易场所」搬到了「银行柜台」。</p>
+<p>这与 11/16 星展与摩根大通 Kinexys 上线的美国—新加坡 7×24 代币化存款即时转账（蚂蚁国际为首位客户）、11/18 World Bank 集团联合 Circle 与 Citi 测试稳定币资金拨付（依托其既有区块链平台提升可追溯性）构成同一条线：<strong>机构侧的真实需求不是「持有稳定币」，而是「24 小时都能结算」。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：稳定币与代币化存款在机构端是替代还是分工——一个是银行负债外的工具、一个是银行负债本身 / 7×24 铸造赎回把储备管理从「日终」变成「实时」，运营压力落在谁身上 / 亚洲三家（星展、汇丰系、渣打系）的路径差异</em></p>
+</blockquote>
+<h3>3. ⚠️ Sky 的 USDS：5.18 亿美元非法关联交易与 35% 的供应缩水</h3>
+<p><strong>11月19日</strong></p>
+<p>Inca Digital 发布的报告称，Sky 的稳定币系统涉及约 <strong>5.18 亿美元</strong>与非法活动相关的交易，其中包括朝鲜黑客的使用。随后数据显示 USDS 供应量缩水 <strong>35%</strong>、约 <strong>15 亿美元</strong>资金撤出储备。Sky（原 MakerDAO）是 DeFi 原生稳定币中规模最大的样本之一，这次事件把「链上稳定币的冻结与追责能力」变成了直接的资产端问题。</p>
+<p>事件的特殊性在于它不是一次被盗，而是一次<strong>信任重估</strong>：当发行方对涉案资金既不能冻结、也无法证明自己有能力冻结时，持有者的反应不是索赔，是撤出。这与同期 Tether 反击 S&amp;P（评级未下调，5 已是末档）形成对照——两家发行方在「评级」与「执法配合度」两个维度上被放在了不同的位置上衡量。</p>
+<blockquote>
+<p>📎 <em>选题角度：DeFi 原生稳定币的合规成本，本质是「冻结能力」的建设成本 / 5.18 亿美元涉案与 15 亿美元撤出储备，杠杆比是 1:3，这是信心的定价方式 / 当发行方无法冻结，执法机构会找谁——协议治理、前端还是桥</em></p>
+</blockquote>
+<h3>4. 📉 稳定币供应 30 天缩 142 亿美元，2022 年 6 月以来最大收缩</h3>
+<p><strong>11月11日</strong></p>
+<p>稳定币总供应在 30 天内收缩 <strong>142 亿美元</strong>，为 <strong>2022 年 6 月</strong>以来最大幅度的收缩；其中 USDT 与 USDC 合计减少近 <strong>110 亿美元</strong>，而黄金背书代币保持稳定。这组数据与 10/30 那一期「市值跌、转账量涨」是同一趋势的延续，但性质变了：上一期是「资产向工具迁移」，这一期是<strong>净流出</strong>。</p>
+<p>把四条放在一起看：供应收缩（11/11）、Sky 涉非法资金（11/19）、币安案稳定币涉额至少 34.6 亿美元（11/19）、ARk 测算 2026 年被盗 87 亿美元约等于「每赚 1 美元链上收入被偷 57 美分」（11/12）。<strong>稳定币正在同时经历「机构入场」与「存量撤离」——增量在机构端，减量在零售与离岸端。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：收缩 142 亿发生在机构入口集中打开的同一个月，这不是矛盾而是分层 / 黄金背书代币「持稳」说明的是避险需求，不是支付需求 / 稳定币供应的月度变化，已经可以做币价的领先指标吗</em></p>
+</blockquote>
+<hr />
+<h2>二、支付轨道：银行、卡组织与消费品牌的三种下注（3条）</h2>
+<h3>5. 💸 Zelle 选 Solana：一个存量转账网络把清算层放到公链上</h3>
+<p><strong>11月16日</strong></p>
+<p>美国转账网络 Zelle 选择 <strong>Solana</strong> 发行 <strong>ZelleUSD</strong> 稳定币，并用于国际支付，配套「保密转账」（confidential transfers）以隐藏交易金额。Zelle 由美国多家大型银行共同持有，服务对象是既有的银行账户体系，它选择公链不是为了服务加密用户，而是为了获得跨境与实时结算能力。</p>
+<p>这条的看点不在 Zelle 本身规模，而在<strong>选型逻辑</strong>：不是选「最去中心化」的链，而是选「能承载高频小额 + 支持金额隐私」的链。同期对比是 11/17 Anchorage 与 Kalshi Prime 允许以托管 BTC 与稳定币作为 CFTC 监管场所的保证金——<strong>传统支付与合规衍生品两条线，正在同一批基础设施上汇合。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：银行共同持有的转账网络发稳定币，与银行自己发稳定币（Faro）的区别是什么 / 「保密转账」在反洗钱语境下是功能还是风险 / 跨境支付的最后一公里，卡组织、SWIFT、稳定币三条轨道谁会先被打通</em></p>
+</blockquote>
+<h3>6. 🤖 OpenAI 的 ChatGPT 钱包：代理支付押在卡组织上，不押加密</h3>
+<p><strong>11月14日</strong></p>
+<p>OpenAI 在 ChatGPT 内推出支付钱包，允许 AI 代理完成购买，接入 <strong>Visa、Mastercard、American Express</strong> 三家卡组织，明确<strong>不依赖加密</strong>，并计划后续支持<strong>预授权交易</strong>（preauthorized transactions）。同期 Decrypt 的判断是，这一产品直接对 Coinbase 与 Circle 的加密支付工具形成竞争——争夺的是「日常网购由谁来执行」这个位置。</p>
+<p>值得注意的是「预授权」这个方向：它与上期梳理里卡组织三套意图标准（Visa Intelligent Commerce、Mastercard Agent Pay、AmEx ACE）解决的是同一个问题——<strong>代理在持卡人不在场时行事的授权凭证</strong>。OpenAI 选择在卡轨道上解决它，而不是在链上。</p>
+<blockquote>
+<p>📎 <em>选题角度：OpenAI 不选加密，是因为加密轨道解决不了「争议与退款」，还是因为卡轨道的存量用户不可放弃 / 预授权交易一旦落地，责任归属会落在 OpenAI 还是发卡行 / 代理支付的「默认路径」被最大一方定调后，链上路线的窗口还剩多长</em></p>
+</blockquote>
+<h3>7. 🌏 香港金管局 × Swift：代币化存款做多币种跨境支付</h3>
+<p><strong>11月16日</strong></p>
+<p>香港金管局与 Swift 宣布探索用<strong>代币化存款</strong>做跨境银行支付，将金管局的 <strong>Project Ensemble</strong> 与 Swift 的账本连接，支持多币种。金管局方面的表述是让银行存款具备「稳定币式的速度」，而不是用稳定币替代存款。</p>
+<p>把本期三条放在一起看，跨境结算出现了三条并行的技术路线：<strong>代币化存款</strong>（HKMA×Swift、DBS×JPMorgan Kinexys）、<strong>批发 CBDC</strong>（11/19 新加坡金管局发行 7,700 万新元代币化票据并用批发 CBDC 结算、测试网将改名 SG Digital Ledger）、<strong>稳定币</strong>（World Bank×Circle×Citi、DBS×Circle）。三者的发行人分别是商业银行、央行、非银发行方——<strong>技术趋同，发行人不同，这才是竞争的真实位置。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：代币化存款与稳定币在技术上几乎同构，区别只在「谁发行、谁承担信用风险」/ Swift 接入的意义：它是被替代的一方，却在做替代品的连接器 / 三条路线中，哪一条最可能先在跨境 B2B 场景形成规模</em></p>
+</blockquote>
+<hr />
+<h2>三、AI 代理支付：从「通道竞赛」转向「责任归属」（1条）</h2>
+<h3>8. 🚨 Barr 的警告与 99.9% 的预测：同一天里的两种代理叙事</h3>
+<p><strong>11月17日</strong></p>
+<p>美联储理事 Michael Barr 警告，AI 代理可能在<strong>数分钟内</strong>引发银行挤兑——代理的响应速度使传统的挤兑「减速带」（营业时间、柜台排队、转账限额）失效。同一天，Coinbase CEO 称十年内 <strong>99.9%</strong> 的交易将由 AI 代理完成；Solana 基金会 AI 负责人称代理已占其 AI 代币使用的<strong>四分之三</strong>，并称「加密最大的机会已经在进行中」。</p>
+<p>同一批事实，两种读法。Barr 的警告在 11/18 得到呼应：美联储理事 Waller 在谈代币化金融时直接以币安被盗事件质问世「欺诈、密钥泄露、失败交易由谁负责」，并称代币化金融仍需传统银行与更强的保障机制。同期 Citi 更新条款，把<strong>外部 AI 代理</strong>带来的风险（含登录凭证泄露）归责于客户。</p>
+<p><strong>这一层的关键变化是：代理支付讨论的重心，从「通道够不够快」移到了「出事谁负责」。</strong> 上期梳理的结论是「瓶颈在授权凭证」，本期补上了下一环——即使有了授权凭证，责任归属仍然是空的。</p>
+<blockquote>
+<p>📎 <em>选题角度：代理挤兑的速度问题，本质是「风控假设里都有人工延迟」/ Citi 把外部代理风险写进条款，是行业第一个成文的责任切分样本 / Waller 的三问（欺诈、密钥、失败交易）为什么至今没有答案</em></p>
+</blockquote>
+<hr />
+<h2>四、代币化与市场结构：交易所开始选链（2条）</h2>
+<h3>9. 🧠 Anthropic 上市与代币化股票同日开闸</h3>
+<p><strong>11月19日</strong></p>
+<p>Anthropic 以 <strong>83 美元</strong>定价登陆纳斯达克，开盘 <strong>111.50 美元</strong>（+34.3%），盘中一度突破 <strong>115 美元</strong>后回落至 100 美元以下，收盘较发行价高约 <strong>17%</strong>，募资规模约 <strong>813 亿美元</strong>（另有报道口径为 1,070 亿美元），超过 SpaceX 的原始 IPO 纪录。</p>
+<p>真正的新东西发生在链上同一天：Ondo 在 IPO 当日推出代币化 Anthropic 股票（<strong>ANTon</strong>），CZ 称代币化 Anthropic 首日上 <strong>BNB Chain</strong>，Hyperliquid 的 ANT 期货定价与纳斯达克开盘价偏差<strong>不到 1%</strong>。同期 GTA VI 发行商的代币化股票 DEX 成交 <strong>2.495 亿美元</strong>，接近 Nvidia 代币化股票 8,810 万美元的<strong>三倍</strong>；代币化 Nvidia 市值此前一度涨至 4.019 亿美元。</p>
+<p>这意味着代币化股票不再只是「已上市股票的镜像」，而是<strong>开始参与 IPO 本身的价格发现</strong>。同期也出现了必须一起看的摩擦：11/19 参议员再次就代币化股票的洗钱风险质询 SEC（谁负责、能否冻结追回）；11/16 Coinbase 与 Broadridge 提议的代币化股票披露标准明确<strong>不创造股东权利</strong>。</p>
+<blockquote>
+<p>📎 <em>选题角度：IPO 首日就有代币化版本，价格发现发生在哪一边——Hyperliquid 偏差 1% 是效率还是套利 / 「不创造股东权利」的代币化股票，算证券还是算价格凭证 / 若 IPO 常态化附带代币版本，承销商的角色会怎么变</em></p>
+</blockquote>
+<h3>10. 🏛️ 纽交所选 Avalanche 作代币化证券清算核心账本</h3>
+<p><strong>11月9日</strong></p>
+<p>纽交所选定 <strong>Avalanche</strong> 作为其关联代币化证券平台清算公司的「核心账本技术」，目标是 <strong>24/7</strong> 交易、清算与结算。消息公布后 AVAX 单日涨最多 <strong>10%</strong>。同期另一条线索是 DTCC 计划 <strong>2027 年下半年</strong>在 <strong>Solana</strong> 上支持代币化股票与国债（与 Canton、Besu 并行）。</p>
+<p>本期「一家交易所选一条链」出现了三次：NYSE→Avalanche、DTCC→Solana（并行 Canton/Besu）、OKXICE→11/23 上线 70+ 代币化资产（67 家公司反对后转向 Coinbase、Circle、Robinhood、Strategy 等加密公司）。<strong>代币化证券的竞争，已经从「谁拿到豁免」变成了「谁绑定哪条链」。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：交易所选链的评估项是什么——终局性、隐私、还是可控性 / 一家场所绑一条链，是避免碎片化还是制造碎片化 / AVAX 涨 10% 与「未必提升代币价值」的两种解读，哪个更接近事实</em></p>
+</blockquote>
+<hr />
+<h2>五、监管与执法：州级安全港、日额度上限、160 亿美元切断（4条）</h2>
+<h3>11. ⚖️ 参议员要求 GENIUS 实施给州级发行人「平等地位」与安全港</h3>
+<p><strong>11月18日</strong></p>
+<p>四位参议员致函财政部长 Bessent，要求在 GENIUS 法案实施过程中，为在<strong>州级监管框架</strong>下运营的稳定币发行人提供<strong>安全港</strong>，并给予与联邦框架下的发行人「平等地位」，具体针对在 <strong>2028 年 1 月</strong>前建立起合格州框架的发行人。11/19 相关报道进一步指出，议员的担忧是现行规则设计可能把稳定币公司<strong>推向联邦监管</strong>。</p>
+<p>这是本期最值得跟的一条政策线，因为它暴露了 GENIUS 落地阶段的核心矛盾：<strong>法案写的是「联邦与州双轨」，实施细则是「联邦优先」。</strong> 州级路径若被实质关闭，发行成本会集中到少数能拿联邦牌照的机构手上——这与本期 Faro、DBS×Circle、MoonPay 申牌照的动向是同一件事的两面。</p>
+<blockquote>
+<p>📎 <em>选题角度：双轨制在实施细则里如何变成单轨——看的是「合格州框架」的认定标准 / 安全港给到 2028 年 1 月，是一个过渡安排还是长期安排 / 若州级路径关闭，稳定币发行会不会重演「银行牌照寡头化」</em></p>
+</blockquote>
+<h3>12. 🇹🇭 泰国拟对稳定币存取设每日 14.8 万美元上限</h3>
+<p><strong>11月12日</strong></p>
+<p>泰国 SEC 提议对稳定币的<strong>存入与取出</strong>分别设置每日上限，额度为 <strong>14.8 万美元</strong>（约 500 万泰铢），并要求客户只能使用<strong>本人持有的钱包</strong>进行转账。政策目标是反洗钱，实际效果是给稳定币的零售流动装上了闸门。</p>
+<p>这是本期最直接的「稳定币资本管制」样本，其立法技术值得记录：它不管发行方，而是管<strong>通道与钱包归属</strong>。同期对照是 FSB 于 11/11 敦促土耳其建立稳定币规则并加强执法与国际协作、巴西央行关于稳定币洗钱的言论引发反弹（11/16）——<strong>新兴市场对稳定币的态度正在从「鼓励创新」统一转向「先管通道」。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：日额度上限 + 本人钱包要求，等于把稳定币变回「有营业时间的账户」/ 反洗钱目标能否通过限制零售额度达成——真正的洗钱量在批发端 / 新兴市场的稳定币政策正在形成一套共同模板</em></p>
+</blockquote>
+<h3>13. 🚫 美国财政部拟切断 MEXC，涉 160 亿美元可疑资金</h3>
+<p><strong>11月7日</strong></p>
+<p>美国财政部与 FinCEN 拟切断交易所 <strong>MEXC</strong>，指其涉及约 <strong>160 亿美元</strong>可疑资金流动；随后币安停止了对 MEXC 的转账。同期美国还制裁了一家与伊朗关联的加拿大货币兑换商。</p>
+<p>这条的意义在手段而非案件：<strong>执法从「罚款 + 整改」转向「切断接入」</strong>。一旦被切断，交易所失去的不是某笔业务，而是与合规体系的全部连接（银行、托管、做市、跨所转账）。本期币安案的后续也印证了这条路径的强度——11/18 阿布扎比法院批出 <strong>65 亿美元</strong>全球冻结令、覆盖 <strong>26,000 个钱包</strong>并建立「活名单」，且允许通过区块链直接送达。</p>
+<blockquote>
+<p>📎 <em>选题角度：「被切断」比「被罚款」更有效，因为它作用于对手方而非当事方 / 交易所之间的转账停止，说明合规压力沿商业关系传导 / 区块链送达法律文书，程序正义的技术化边界在哪</em></p>
+</blockquote>
+<h3>14. 🔍 币安案细节：11 条链、192 种代币、稳定币至少 34.6 亿美元</h3>
+<p><strong>11月19日</strong></p>
+<p>币安被盗案的资产构成被披露：涉及 <strong>11 条</strong>区块链、<strong>192 种</strong>代币，其中稳定币部分至少 <strong>34.6 亿美元</strong>。这个结构说明两件事：一是攻击者优先选择流动性最好、可最快兑换的资产；二是被盗资产的实际规模远大于单一链上可见的部分。</p>
+<p>配套的执法动作是本期的另一条主线：11/18 阿布扎比法院的 65 亿美元冻结令、11/17 攻击者钱包在沉寂两周后移动 <strong>1.37 亿美元</strong> ETH（其中单笔 6,300 万美元）、11/12 DOJ 拟没收币安案相关 12 亿美元并打掉朝鲜 FaceStealer 深度伪造（18 个月窃取约 4 亿美元）。<strong>稳定币在这类案件中同时是最易被追的部分与最易被换的部分。</strong></p>
+<blockquote>
+<p>📎 <em>选题角度：192 种代币的构成，是攻击者的资产选择偏好图谱 / 稳定币占 34.6 亿美元，说明「发行方冻结能力」是追赃的主战场 / 65 亿美元冻结令的执行力，取决于多少司法辖区承认它</em></p>
+</blockquote>
+<hr />
+<h2>六、公链技术：兼容性成为扩容的代价（1条）</h2>
+<h3>15. ⛓️ Glamsterdam 或推迟至 2027 年 5 月，15,000 个应用面临破坏风险</h3>
+<p><strong>11月20日</strong></p>
+<p>以太坊 Glamsterdam 升级因合约兼容性问题可能推迟至 <strong>2027 年 5 月</strong>。核心矛盾是两项扩容改动破坏了部分合约所依赖的假设：一边是 <strong>3.3 倍</strong>的容量提升，另一边是可能打断最多 <strong>15,000 个</strong>自动化应用。开发者已联系至少 <strong>50 家</strong>受影响公司，并在权衡修改 gas 定价提案。</p>
+<p>同期技术线上还有几条必须一起看：11/16 Vitalik 力挺 <strong>EIP-8037</strong>（gas 重定价——提高建账户与部署合约成本、引入状态 Gas 蓄水池，把执行扩容与状态膨胀解耦）；11/9 出现两份竞争的提案，目标都是「别让 Glamsterdam 打断旧合约」；11/19 IOSCO 警告量子升级可能拖慢区块链（Solana 测试网约慢 <strong>90%</strong>）并留下安全缺口。</p>
+<p><strong>这一层的判断很清楚：扩容的瓶颈已经不是 TPS，而是「有多少存量合约依赖了不该依赖的假设」。</strong> 这与上期 Base 用原生区块取代预确认、Celestia 用专用链换 TPS 是两种完全不同的技术路径——一条改协议，一条绕开协议。</p>
+<blockquote>
+<p>📎 <em>选题角度：15,000 个应用 vs 3.3 倍容量，这个交换比该由谁决定 / gas 重定价为什么比 TPS 提升更危险——它改的是经济假设不是性能参数 / 后量子迁移与扩容同时推进，以太坊的升级节奏还能维持一年一次吗</em></p>
+</blockquote>
+<hr />
+<h2>📊 本期速览表（按类别）</h2>
+<table class="compare-table">
+<thead>
+<tr>
+<th>日期</th>
+<th>地区</th>
+<th>事件</th>
+<th>一句话含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11/20</td>
+<td>🌐 公链</td>
+<td><strong>Glamsterdam 或推迟至 2027 年 5 月</strong>，15,000 个自动化应用面临破坏</td>
+<td>扩容的瓶颈从 TPS 变成向后兼容</td>
+</tr>
+<tr>
+<td>11/19</td>
+<td>🇺🇸 美国</td>
+<td><strong>Anthropic 上市，代币化股票同日开闸</strong>（ANTon / BNB Chain / ANT 期货偏差 &lt;1%）</td>
+<td>代币化股票开始参与 IPO 价格发现</td>
+</tr>
+<tr>
+<td>11/19</td>
+<td>🌐 稳定币</td>
+<td><strong>Sky 的 USDS 涉 5.18 亿美元非法资金</strong>，供应缩 35%、15 亿撤离储备</td>
+<td>冻结能力成为发行方的资产端问题</td>
+</tr>
+<tr>
+<td>11/19</td>
+<td>🌐 执法</td>
+<td><strong>币安案涉 11 链 192 种代币</strong>，稳定币至少 34.6 亿美元</td>
+<td>追赃的主战场在稳定币发行方</td>
+</tr>
+<tr>
+<td>11/18</td>
+<td>🇸🇬 新加坡</td>
+<td><strong>星展 × Circle：亚洲机构 7×24 铸造赎回 USDC</strong></td>
+<td>稳定币批发入口从交易所搬到银行</td>
+</tr>
+<tr>
+<td>11/18</td>
+<td>🇺🇸 美国</td>
+<td><strong>参议员要求 GENIUS 给州级发行人安全港</strong>（2028 年 1 月前）</td>
+<td>双轨制在细则里可能变成单轨</td>
+</tr>
+<tr>
+<td>11/17</td>
+<td>🇺🇸 美国</td>
+<td><strong>Barr 警告 AI 代理数分钟引发银行挤兑</strong>；同日 Coinbase 称十年内 99.9% 交易由代理完成</td>
+<td>代理支付重心从通道移向责任归属</td>
+</tr>
+<tr>
+<td>11/16</td>
+<td>🇭🇰 香港</td>
+<td><strong>金管局 × Swift 探索代币化存款跨境支付</strong>；星展 × 摩根大通 Kinexys 7×24 上线</td>
+<td>银行存款自己长出稳定币的速度</td>
+</tr>
+<tr>
+<td>11/16</td>
+<td>🇺🇸 美国</td>
+<td><strong>Zelle 选 Solana 发 ZelleUSD</strong>，配套保密转账</td>
+<td>存量转账网络把清算层放上公链</td>
+</tr>
+<tr>
+<td>11/14</td>
+<td>🇺🇸 美国</td>
+<td><strong>OpenAI 推出 ChatGPT 钱包</strong>，接三大卡组织、不依赖加密</td>
+<td>代理支付默认路径押在卡组织上</td>
+</tr>
+<tr>
+<td>11/12</td>
+<td>🇹🇭 泰国</td>
+<td><strong>稳定币存取每日上限 14.8 万美元</strong>，仅限本人钱包</td>
+<td>最直接的稳定币资本管制样本</td>
+</tr>
+<tr>
+<td>11/11</td>
+<td>🌐 稳定币</td>
+<td><strong>供应 30 天缩 142 亿美元</strong>，2022 年 6 月以来最大</td>
+<td>黄金背书持稳，避险需求不是支付需求</td>
+</tr>
+<tr>
+<td>11/10</td>
+<td>🇺🇸 美国</td>
+<td><strong>Project Faro：高盛、花旗、BBVA 出资 2.7 亿美元</strong>，2027 上半年发币</td>
+<td>银行从采购稳定币转为自建发行</td>
+</tr>
+<tr>
+<td>11/9</td>
+<td>🇺🇸 美国</td>
+<td><strong>纽交所选 Avalanche 作代币化证券清算核心账本</strong>，目标 24/7</td>
+<td>代币化证券竞争变成「绑哪条链」</td>
+</tr>
+<tr>
+<td>11/7</td>
+<td>🇺🇸 美国</td>
+<td><strong>财政部与 FinCEN 拟切断 MEXC</strong>，涉 160 亿美元可疑资金</td>
+<td>执法从「罚款」转为「切断接入」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>信息来源（按条目顺序）</strong>：CoinDesk、Cointelegraph、The Block、Decrypt、Glassnode Insights（素材库 <code>crawler/data/articles.db</code>，窗口 2026-11-07 至 2026-11-20，共 762 条）；政策原文与公司公告以条目内链接为准。</p>
+<p><strong>编制日期</strong>：2026-11-20</p>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-equity-three-routes-2026.html">🏛️ 代币化美股的三条路线</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/ai-agent-payment-five-vetoes-2026.html">🔐 五方否决权</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-haircut-capital-gate-2026.html">✂️ 2% 折扣率：资本关</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-tbill-coupling-2026.html">📜 稳定币的尽头是美债</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/chain-reversal-boundary-2026.html">🔗 一条链能被改几次</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
