@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年11月21日–12月4日 素材 深度分析选题提纲（5条主线）</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">选题提纲</span><span class="tag">量子安全</span><span class="tag">AI代理支付</span><span class="tag">代币化股票</span><span class="tag">GENIUS法案</span><span class="tag">清算托管</span><span class="tag">发行人同意权</span><span class="tag">撞题排查</span>
+            </div>
+            <h1 class="article-title">2026年11月21日–12月4日 素材 深度分析选题提纲（5条主线）</h1>
+            <p class="article-subtitle">只给提纲，不写作：含撞题排查、章节结构、关键证据与预估体量</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年12月4日</span>
+                <span class="meta-sep">·</span>
+                <span>约 6,015 字 · 阅读约 15 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>配套文件：<code>2026-11-21_2026-12-04_技术与政策动态15条.md</code>、<code>2026-11-21_2026-12-04_稳定币与AI代理支付动态梳理.md</code>
+本文<strong>只给提纲，不写作、不发布</strong>。请先确认要写哪几条，我再进入正文。
+每条包含：核心问题 / 为什么是现在 / 与已发布文章的边界（撞题排查）/ 章节提纲 / 关键证据（均可回溯到素材库）/ 现实意义。</p>
+</blockquote>
+<hr />
+<h2>一、撞题排查表（先看这张）</h2>
+<p>已发布 9 篇深度长文，本期 5 条候选中 3 条存在潜在重叠，已逐一改造切口：</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>候选</th>
+<th>可能撞的已发布文章</th>
+<th>该文讲的是</th>
+<th>本条改走什么</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 量子恐慌下的密码学治理</td>
+<td>无直接对应</td>
+<td>—</td>
+<td>全新切口</td>
+<td>低</td>
+</tr>
+<tr>
+<td>② 代理支付渗透率的量化落差</td>
+<td><code>ai-agent-payment-authorization-gap-2026</code>、<code>ai-agent-payment-five-vetoes-2026</code></td>
+<td>授权缺口是什么、代理支付面临哪五道否决</td>
+<td>不重复列举缺口与否决，改走<strong>分子/分母同时公开</strong>后的渗透率测算，以及「责任规则缺失 = 渗透率天花板」的推论</td>
+<td>中</td>
+</tr>
+<tr>
+<td>③ OKXICE 与发行人同意权</td>
+<td><code>tokenized-equity-three-routes-2026</code></td>
+<td>三条合法性路径、38 票程序缺陷、过路费归属</td>
+<td>完全不碰合法性认定与费用结构，只走<strong>同意权的归属</strong>：谁有权决定自家股票在哪儿被交易</td>
+<td>中</td>
+</tr>
+<tr>
+<td>④ Alpaca 与清算层收编</td>
+<td><code>tokenized-ipo-price-discovery-2026</code></td>
+<td>代币化股票参与 IPO 价格发现</td>
+<td>不碰价格发现，走<strong>清算与托管层级</strong>：资质为何是护城河、更换账本 vs 只改资产表示层的成本差</td>
+<td>中</td>
+</tr>
+<tr>
+<td>⑤ GENIUS Act 倒计时的实施落差</td>
+<td><code>stablecoin-freeze-moat-pricing-2026</code></td>
+<td>冻结能力如何被定价、构成发行方护城河</td>
+<td>不碰冻结能力，走<strong>生效日 ≠ 可执行日</strong>：四家监管机构进度不一、FDIC 要求修法、处置机制空白</td>
+<td>低</td>
+</tr>
+</tbody>
+</table>
+<p>说明：<code>three-onchain-dollars-issuer-divergence-2026</code>、<code>stablecoin-tbill-coupling-2026</code>、<code>chain-reversal-boundary-2026</code> 与本期 5 条候选均无实质重叠，不列入排查。</p>
+<hr />
+<h2>二、候选一：量子恐慌下的密码学治理真空——谁有资格决定比特币的密码学未来</h2>
+<p><strong>核心问题</strong>：2026 年 12 月的第一周里，NSA 的公开警告、Bitcoin Core 的交付承诺、四个沉睡 17 年钱包的异动，以及 20 亿美元清算，在 48 小时内相继发生。当一个没有主体、没有路线图、没有官方发言人的网络被要求「尽快完成密码学迁移」，决策权实际落在谁手里？</p>
+<p><strong>为什么是现在</strong>：12 月 2 日 NSA 敦促美国国家安全系统立即转向后量子密码学与 CNSA 2.0；12 月 3 日 Bitcoin Core 开发者承诺 2027 年 1 月底前提出量子修复提案；同一天四个休眠近 17 年的钱包各转出 50 BTC（合计 800 BTC）；BTC 单日跌 15%，清算超 20 亿美元，并自 2023 年 3 月以来首次触及实现价格；Coinbase 同日宣布「Code Red」。这五件事在一周内构成了一条完整的「警告 → 承诺 → 异动 → 定价 → 企业响应」链条。</p>
+<p><strong>章节提纲</strong></p>
+<ol>
+<li>
+<p><strong>证据与恐慌的时差</strong>：把 11/30 到 12/03 的权威信号按时间排开——Anthropic 自称研究「a complete nothingburger」、Blockstream 预计 2027 年才出提案、以太坊研究者称该发现印证了比特币押注哈希的正确性、NSA 要求立即迁移 CNSA 2.0、Vitalik 批评「vagueposting」、Jameson Lopp 称恐惧跑在证据前面。论证：市场定价的不是威胁本身，而是<strong>权威信号的不一致</strong>。</p>
+</li>
+<li>
+<p><strong>无主体网络的承诺难题</strong>：对比两条时间线的治理性质。以太坊给的是「2028 年底完成升级」的截止日期，并选定 Keccak-256 作为唯一哈希、把协议安全团队翻倍；比特币给的是「2027 年 1 月底前提出提案」的交付承诺。论证：在比特币上，「提出提案」与「完成升级」之间隔着 BIP 流程、矿工信号、节点采用三道闸门，前者是开发者能控制的，后者不是。</p>
+</li>
+<li>
+<p><strong>沉睡地址作为恐慌的链上形状</strong>：四个 17 年钱包的 800 BTC 为何是这一周最重要的链上信号。论证：早期 P2PK 地址的公钥直接暴露在链上，是量子攻击假想的首要目标群体；这批持有者对「私钥可能在某天失效」最敏感，其动作是知情者的预防性调整而非投机仓位变化。同时必须处理因果性的谨慎：链上分析师给出的是关联，不是证实。</p>
+</li>
+<li>
+<p><strong>成本曲线才是真进展</strong>：Fireblocks 把抗量子比特币交易成本从约 60 美元降到约 3 美元、达到 NIST 后量子基准且不需修改共识规则；Zcash 的 Bonsai 方案 12 月部署、ZEC 逆势涨 17%；Starknet 抗量子 L1 目标 2027 年 Q1、STRK 单日涨超 40%。论证：市场在用资金区分「可交付的工程方案」与「只有声明的抗量子叙事」。</p>
+</li>
+<li>
+<p><strong>迁移的非对称成本</strong>：以太坊有基金会、有路线图、有协调机制；比特币没有。论证：同样一次密码学迁移，在有主体的网络上是工程排期问题，在无主体的网络上是<strong>社会协调问题</strong>；后者的成本不在技术，在共识。</p>
+</li>
+<li>
+<p><strong>结论：治理真空如何被填补</strong>：三种可能的路径——核心开发者的事实主导、矿工信号的实际否决、以及大托管机构（Coinbase「Code Red」式的企业级响应）用客户资产安全需求倒逼协议层。论证：在缺少正式治理结构时，<strong>风险的承担者会成为决策者</strong>。</p>
+</li>
+</ol>
+<p><strong>关键证据</strong>（全部在素材库窗口内）</p>
+<ul>
+<li>NSA 敦促立即转向 CNSA 2.0：2026-12-02</li>
+<li>Bitcoin Core 承诺 2027 年 1 月底前提案：2026-12-03</li>
+<li>四个 17 年休眠钱包各转 50 BTC（合计 800 BTC）：2026-12-03</li>
+<li>BTC 单日跌 15%、清算超 20 亿美元、触及实现价格：2026-12-03</li>
+<li>Coinbase 宣布「Code Red」；Fireblocks 成本 60 → 3 美元：2026-12-03 / 12-01</li>
+<li>以太坊基金会选定 Keccak-256、截止提前至 2028 年底：2026-11-25</li>
+<li>以太坊基金会称 AI 比量子更紧迫、安全团队翻倍：2026-11-24</li>
+<li>Zcash Bonsai 12 月部署（ZEC +17%）、Starknet 抗量子 L1（STRK +40%）：2026-12-03</li>
+<li>Vitalik 批评「vagueposting」、Lopp 称恐惧跑在证据前：2026-12-03</li>
+</ul>
+<p><strong>现实意义</strong>：对持有长期仓位的机构与高净值个人最直接——他们需要判断的不是「量子计算何时到来」，而是「在治理真空期，我的资产由谁代为决定迁移路径」。对协议研究者与基础设施团队同样直接。</p>
+<p><strong>预估体量</strong>：7,500–8,500 中文字，6 节，2 张表（表1：11/30–12/03 权威信号时间线；表2：以太坊 vs 比特币的迁移治理对比）。</p>
+<hr />
+<h2>三、候选二：代理支付的真实渗透率——触达半数商户，订单不足 1%</h2>
+<p><strong>核心问题</strong>：AI 购物代理在「黑五」触达了半数商户，却只处理了不足 1% 的订单。这个 1% 是技术不成熟，还是制度缺口的定价？如果后者，什么规则落地会让它跳升？</p>
+<p><strong>为什么是现在</strong>：11 月 30 日 CoinDesk 首次给出分子与分母同时公开的渗透率数据；11 月 21 日 OpenAI、Anthropic 及竞争对手主动寻求代理规则；11 月 23 日 Visa 把代理验证基础设施从「代付」扩到「代收」；11 月 29 日 Cointelegraph 的观点文章标题就是「AI 代理已经能转移资金，出错时谁负责」。同一周，稳定币侧出现「供应走平但支付量同比 +45%」——通道在加速，入口没有。</p>
+<p><strong>与已发布文章的边界</strong>：<code>ai-agent-payment-authorization-gap-2026</code> 讲的是授权缺口的结构，<code>ai-agent-payment-five-vetoes-2026</code> 讲的是五道否决机制。本文<strong>不重复列举缺口与否决</strong>，而是以 0.99% 这个实测分母为起点，做渗透率的天花板测算与规则敏感度分析。</p>
+<p><strong>章节提纲</strong></p>
+<ol>
+<li>
+<p><strong>一个数字的两端</strong>：触达率 50% 与订单率 &lt;1% 分别意味着什么。论证：触达成本已接近零（商品结构化数据 + 结账接口兼容），而成单成本几乎无限（库存调度权、欺诈兜底的转移）。两个数字不是同一曲线的两端，而是两条不同曲线的读数。</p>
+</li>
+<li>
+<p><strong>三个断点的定位</strong>：授权与撤回（代理预授权 vs 人类一次性授权、拒付能力缺失）、库存调度权（商户不愿为可能不成交的并发请求预留库存）、退货与责任（代理选错商品、用过价格时的成本归属）。论证：三个断点都不是模型能力问题，而是<strong>责任分配问题</strong>。</p>
+</li>
+<li>
+<p><strong>通道侧为何在加速</strong>：稳定币供应走平、支付量同比 +45%、30 天赎回 120 亿美元。论证：代理支付需要的结算工具确实在变强（高频、小额、7×24），但结算层的成熟与入口层的开放是两件事——通道可以独立于代理而存在（跨境、基金申购、清算），代理却不能独立于通道而存在。</p>
+</li>
+<li>
+<p><strong>头部为何主动要规则</strong>：OpenAI 与 Anthropic 在监管之前请求规则的反常立场。论证：代理支付的失败模式是无法内部化的（一次错误支付的法律后果远超平台能承担的范围），所以共同规则是降低自身风险的唯一方式，而非成本。</p>
+</li>
+<li>
+<p><strong>与预测市场制度的交叉</strong>：加州定性为非法赌博（第 14 个州）、纽约以 21 岁门槛替代禁令、CFTC 从网红营销与类赌博交易入手。论证：一旦下注主体不是自然人，所有以「人的判断能力」为前提的保护机制（年龄门槛、冷静期、营销限制）都需要重新设计；三条路径对应三种对「代理决策主体」的假设。</p>
+</li>
+<li>
+<p><strong>渗透率的三个前瞻读数</strong>：① 是否出现明确「代理超授权由谁承担」的监管文本；② 卡组织的代理钱包是否从收款扩展到拒付处理；③ 代理电商订单占比是否突破 1%。论证：这三个读数比任何产品发布都更能预测曲线拐点。</p>
+</li>
+</ol>
+<p><strong>关键证据</strong>（全部在素材库窗口内）</p>
+<ul>
+<li>AI 购物代理触达半数黑五商户、订单不足 1%：2026-11-30</li>
+<li>OpenAI、Anthropic 及竞争对手寻求代理规则：2026-11-21</li>
+<li>Visa 实验性 AI 代理钱包（OUSD，代理收款）：2026-11-23</li>
+<li>Cointelegraph 观点：代理已能转移资金，出错时谁负责：2026-11-29</li>
+<li>稳定币供应走平、支付量同比 +45%：2026-12-02</li>
+<li>稳定币 30 天赎回 120 亿美元：2026-11-25</li>
+<li>SBI × SMFG 成立 SBI Solana Global、探索代理微支付：2026-11-25</li>
+<li>加州起诉 Kalshi（第 14 州）、CFTC 提预测市场规则：2026-12-02 / 12-03</li>
+<li>AI 系统 CircumVolve 突破国家级审查（能力侧对照）：2026-11-30</li>
+</ul>
+<p><strong>现实意义</strong>：对支付机构、电商平台与做代理产品的团队最直接——决定资源该投在「让代理能下单」还是「让商户敢授权」。</p>
+<p><strong>预估体量</strong>：7,000–8,000 中文字，6 节，2 张表（表1：触达 vs 成单的三断点对照；表2：预测市场三条监管路径的假设差异）。</p>
+<hr />
+<h2>四、候选三：67 家公司说不，场所照开——代币化股票的「发行人同意权」归谁</h2>
+<p><strong>核心问题</strong>：OKXICE 首日只上线 6 只代币化美股、另有 113 只待推，而事先有 67 家公司明确反对自家股票在该场所交易。当发行人说不、场所仍推进时，代币化股票的法律基础究竟是「股份所有权」还是「数据可及性」？</p>
+<p><strong>为什么是现在</strong>：11 月 23 日 OKXICE 开盘，24/7 交易、每枚代币 1:1 由真实股份背书并附带分红与投票权；同日前纽约州长 Cuomo 称竞争对手游说公司退出，部分发行人只是想要更多时间；12 月 3 日 SEC 主席 Atkins 暗示将推进更广泛的代币化证券规则制定；11 月 25 日参议员 Warren 与 Van Hollen 致函要求撤销创新豁免与 Regulation Crypto。豁免期即将结束，同意权问题必须在成文规则前解决。</p>
+<p><strong>与已发布文章的边界</strong>：<code>tokenized-equity-three-routes-2026</code> 讨论的是三条合法性路径、38 票的程序缺陷与过路费归属。本文<strong>完全不碰合法性认定与费用结构</strong>，只处理一个更窄的问题：<strong>同意权</strong>——谁有权决定一只股票在哪些场所被交易，这个权利在传统市场里怎么来的，在代币化场景下为什么失效。</p>
+<p><strong>章节提纲</strong></p>
+<ol>
+<li>
+<p><strong>6 / 113 / 67 三个数字</strong>：把 OKXICE 的实际落地状态说清楚——首日 6 只上线、113 只确认分阶段推出、67 家反对；参与者包括 eToro、Fidelity、Strive、BitGo、Circle、Coinbase、Robinhood、Strategy。论证：反对者与参与者同时存在，ICE 的背书恰是这个场所最需要的合法性来源。</p>
+</li>
+<li>
+<p><strong>同意权在传统市场里怎么来的</strong>：上市公司同意的是在特定交易所交易，其背后是上市协议、信息披露义务与做市安排的一整套契约。论证：这套契约从未包含「在一条 24/7、无熔断、可碎片化流转的场所被交易」这一项；代币化场所援引的是「股份已公开交易」这一事实，而不是「发行人已同意」。</p>
+</li>
+<li>
+<p><strong>1:1 背书与分红投票权解决了什么、没解决什么</strong>：解决了经济权利（分红、投票）的对应关系，没解决<strong>交易场所的同意</strong>与<strong>信息同步义务</strong>。论证：当公司发布重大信息时，24/7 场所没有停牌机制，价格可以在信息未消化的时段被交易——这是发行人的实质风险，而非形式瑕疵。</p>
+</li>
+<li>
+<p><strong>反对为何没起作用</strong>：论证三层原因——法律基础（股份所有权不附场所选择权）、执行成本（逐一回应 67 家会暴露场所的资产范围）、时间压力（豁免期结束前必须积累业务量）。</p>
+</li>
+<li>
+<p><strong>Cuomo 的指控说明了什么</strong>：Cuomo 称竞争对手鼓励公司退出，另一些发行人只是需要更多时间。论证：把反对全部归因于竞争游说会低估问题——「需要更多时间」本身就是对同意权的诉求，只是表达得更温和。</p>
+</li>
+<li>
+<p><strong>成文规则会怎么切</strong>：SEC 的规则制定、Warren 与 Van Hollen 要求撤销豁免、AMC 持续致函（「I am not going away」）。论证：可能的落点是「发行人选择退出权」（opt-out）而非「事前同意权」（opt-in），因为后者会让代币化场所无法获得足够资产；但 opt-out 会把合规成本转移给发行人，形成新的不对等。</p>
+</li>
+</ol>
+<p><strong>关键证据</strong>（全部在素材库窗口内）</p>
+<ul>
+<li>OKXICE 开盘、113 项资产确认 24/7 交易、首日 6 只上线：2026-11-23</li>
+<li>67 家公司反对、Cuomo 称对手游说：2026-11-23</li>
+<li>Fidelity、Strive、eToro 加入 OKXICE：2026-11-23</li>
+<li>参议员 Warren 与 Van Hollen 要求撤销创新豁免与 Regulation Crypto：2026-11-25</li>
+<li>SEC 主席 Atkins 暗示推进代币化证券规则制定：2026-12-03</li>
+<li>AMC CEO 再致函 SEC、称「I am not going away」：2026-12-02</li>
+<li>Injective 请求 SEC 允许代币化股票订单簿：2026-11-27</li>
+<li>币安何一：获监管批准后推代币化 IPO 计划：2026-11-27</li>
+</ul>
+<p><strong>现实意义</strong>：对上市公司 IR 与法务团队、对做代币化场所产品的人最直接；对持有代币化股票的散户同样相关——他们买到的经济权利完整，但交易场所的合法性可能取决于一场尚未结束的规则之争。</p>
+<p><strong>预估体量</strong>：7,000–7,500 中文字，6 节，2 张表（表1：OKXICE 落地状态与参与/反对方名单；表2：opt-in 与 opt-out 两种规则设计的成本归属对比）。</p>
+<hr />
+<h2>五、候选四：Alpaca 拿到 FINRA 批准——代币化股票被从后台「长出」24/7 能力</h2>
+<p><strong>核心问题</strong>：代币化股票的落地路径，究竟是从加密侧「打进」传统金融，还是从传统券商的后台「长出」24/7 能力？Alpaca 获得 FINRA 的托管与清算批准，给出了一个与纽交所选 Avalanche 完全不同的答案。</p>
+<p><strong>为什么是现在</strong>：12 月 2 日 Alpaca 获 FINRA 批准托管与清算数字资产证券，可为券商伙伴持有代币化股票及底层股票，CoinDesk 判断这可能把代币化股票带到数百家券商与 fintech 面前；12 月 3 日做市商 Wintermute 加入 Alpaca 网络，实现 24/7 铸造与赎回；上期（11 月）纽交所选择 Avalanche 作为代币化证券清算核心账本。两条路径在同一月内成型。</p>
+<p><strong>与已发布文章的边界</strong>：<code>tokenized-ipo-price-discovery-2026</code> 讨论代币化股票如何参与 IPO 价格发现。本文<strong>不碰价格发现</strong>，只讨论<strong>清算与托管层级</strong>：为什么清算资质才是护城河，以及「更换账本」与「只改资产表示层」两种技术路线的监管摩擦差异。</p>
+<p><strong>章节提纲</strong></p>
+<ol>
+<li>
+<p><strong>两条路径的分野</strong>：纽交所更换清算账本（选 Avalanche）vs Alpaca 保留既有清算关系、只把资产形态代币化。论证：前者重构基础设施，后者只改资产表示层；后者的监管摩擦小一个量级，因为它不要求任何机构改变既有的对账与交收习惯。</p>
+</li>
+<li>
+<p><strong>清算资质为什么是护城河</strong>：论证三层——牌照的稀缺性（FINRA 批准的周期与门槛）、网络效应（一家基础设施服务数百家券商，边际获客成本趋零）、以及信任的可转移性（券商不需要重新评估代币化本身的合法性，只需要评估 Alpaca 的合规状态）。</p>
+</li>
+<li>
+<p><strong>24/7 的流动性从哪来</strong>：Wintermute 作为做市商接入，解决的是「非交易时段谁来报价」。论证：24/7 交易的真正难题不是技术上的连续撮合，而是<strong>连续做市</strong>——传统做市商在闭市时段不承担库存风险，代币化场所必须有人承担。做市商接入 = 这条曲线的启动条件。</p>
+</li>
+<li>
+<p><strong>托管与「底层股票」的双层结构</strong>：Alpaca 为券商伙伴持有代币化股票<strong>及其对应的底层股票</strong>。论证：这一双层结构是合规的关键——代币是表示层，底层股票是权利层；两层之间的映射关系由持牌托管方维护，而不是由链上合约独立保证。这也决定了赎回是「由托管方执行」而非「由合约自动执行」。</p>
+</li>
+<li>
+<p><strong>与传统场所的竞合</strong>：这条路径不需要与纽交所、Nasdaq 竞争，因为它服务的是它们的下游（券商与 fintech）。论证：代币化的第一波规模化可能不发生在交易场所层面，而发生在<strong>券商后台</strong>——用户看到的是自己券商的 App 支持 24/7 交易，而不是「我去了一个新的交易所」。</p>
+</li>
+<li>
+<p><strong>谁会被挤出</strong>：论证两类主体面临压力——自建 24/7 场所但缺乏清算资质的加密原生平台，以及只做代币发行而不掌握清算关系的项目。判断标准：是否掌握清算关系，而非是否掌握链。</p>
+</li>
+</ol>
+<p><strong>关键证据</strong>（全部在素材库窗口内）</p>
+<ul>
+<li>Alpaca 获 FINRA 批准托管与清算数字资产证券：2026-12-02</li>
+<li>Wintermute 加入 Alpaca 网络、24/7 铸造与赎回：2026-12-03</li>
+<li>纽交所选 Avalanche 作代币化证券清算核心账本（上期对照）：2026-11（上期窗口）</li>
+<li>Nasdaq 高管呼吁欧盟统一代币化证券规则、瑞典子公司申请 DLT 牌照：2026-11-26</li>
+<li>Uphold 收购德国 DLT Finance、获 9 张 MiFID 牌照与 MiCA 授权：2026-12-01</li>
+<li>MoonPay 的 DFlow 推出 API、向 6 个 Solana 应用扩展代币化股票交易：2026-12-01</li>
+<li>OKXICE 首日 6 只上线、113 只待推：2026-11-23</li>
+<li>SEC 主席 Atkins 暗示推进代币化证券规则制定：2026-12-03</li>
+</ul>
+<p><strong>现实意义</strong>：对券商、财富管理平台与 fintech 产品负责人最直接；对判断「代币化股票会不会规模化」的投资者同样关键——答案取决于清算层是否被传统体系吸收，而不是取决于有多少交易所在做这件事。</p>
+<p><strong>预估体量</strong>：7,000–8,000 中文字，6 节，2 张表（表1：两条落地路径的六维对比；表2：代币表示层与底层权利层的责任分配）。</p>
+<hr />
+<h2>六、候选五：1 月 18 日的倒计时——GENIUS Act 的「生效日 ≠ 可执行日」</h2>
+<p><strong>核心问题</strong>：一部法律的生效日是一个确定日期，但「可执行」需要每家监管机构各自出细则。当四家机构里有一家公开承认可能赶不上、另一家（FDIC）在生效前就要求修法时，发行方该按什么标准做合规投入？</p>
+<p><strong>为什么是现在</strong>：12 月 1 日美联储理事 Bowman 警告美联储稳定币规则可能赶不上 GENIUS Act 的 1 月 18 日生效日，同一条报道中另外三家监管机构称按期推进；12 月 2 日 FDIC 主席 Travis Hill 称存款保险基金不应覆盖未投保的稳定币发行银行，并呼吁国会修订 GENIUS Act 澄清处置方式；同日 OCC 确认将审查 USD1 脱锚（曾跌至 $0.94）、EBA 称 MiCA 持牌稳定币约三分之二不活跃。</p>
+<p><strong>与已发布文章的边界</strong>：<code>stablecoin-freeze-moat-pricing-2026</code> 讨论冻结能力如何被定价、如何构成发行方护城河。本文<strong>不碰冻结能力</strong>，只讨论实施落差：法律生效、监管可执行、风险可处置三层之间的时间错配，以及发行方在这种错配下的资本决策。</p>
+<p><strong>章节提纲</strong></p>
+<ol>
+<li>
+<p><strong>三层「合规」的拆解</strong>：法律生效（1 月 18 日）、监管可执行（四家机构各自出细则）、风险可处置（倒闭时谁承担）。论证：三层的完成时点不同，任何一层缺失都会让前一层打折；现行讨论把三者混为「合规」一个词，导致风险被系统性低估。</p>
+</li>
+<li>
+<p><strong>「一 vs 三」的结构含义</strong>：Bowman 的警告与另外三家的按期表态。论证：稳定币的联邦监管分散在多家机构，一家掉队意味着生效日当天的监管状态是分裂的——同一家发行方可能在 A 机构项下合规、在 B 机构项下无细则可依。</p>
+</li>
+<li>
+<p><strong>FDIC 为何在生效前要求修法</strong>：Hill 的两点表态（保险不覆盖、需修法澄清处置）。论证：现行文本在<strong>处置环节</strong>留有空白——代币持有人的求偿顺位、储备资产的处置顺序、保险基金的介入边界都没有明确答案。划出「不介入」的边界，等于要求发行方自己承担全部信任成本。</p>
+</li>
+<li>
+<p><strong>价格稳定性如何变成监管对象</strong>：OCC 审查 USD1 脱锚。论证：脱锚从「市场事件」变成「发行方履约能力的证据」，是监管口径的实质扩展；事件链在十天内完成「价格修复 → 排名下滑（RLUSD 领先 2.8 亿美元）→ 监管入场」。</p>
+</li>
+<li>
+<p><strong>牌照过剩的证据</strong>：EBA 称 MiCA 持牌稳定币约三分之二不活跃、美元稳定币在欧盟领先。论证：牌照供给已远超真实使用量；在处置机制明确前，机构资金没有理由把稳定币当存款替代品，因此牌照的价值主要体现在「未来可选权」而非当期业务。</p>
+</li>
+<li>
+<p><strong>发行方的资本决策</strong>：论证理性的应对不是等细则，而是按「代币持有人不受存款保险保护」这一最坏假设设计储备隔离与披露。同时给出前瞻读数：① 美联储是否在 1 月 18 日前发布规则；② FDIC 修法动议是否进入立法程序；③ 四家机构的细则文本在储备托管要求上是否一致。</p>
+</li>
+</ol>
+<p><strong>关键证据</strong>（全部在素材库窗口内）</p>
+<ul>
+<li>美联储 Bowman 警告规则可能赶不上 1/18；另三家称按期：2026-12-01</li>
+<li>FDIC 主席 Hill：保险基金不覆盖未投保稳定币发行银行、呼吁修法：2026-12-02</li>
+<li>OCC 确认审查 USD1 脱锚（曾跌至 $0.94）：2026-12-02</li>
+<li>EBA：MiCA 持牌稳定币约三分之二不活跃、美元稳定币领先：2026-12-02</li>
+<li>USD1 脱锚与 WLFI 急跌（Dolomite 大额抵押贷款担忧）：2026-12-02</li>
+<li>WLFI 跌至历史低点、USD1 短暂脱锚至 $0.94：2026-11-28</li>
+<li>RLUSD 超越 USD1、领先 2.8 亿美元：2026-12-01</li>
+<li>Coinbase 就稳定币奖励案上诉美联储、Q3 奖励支出 1.29 亿美元、USDC 流通占比 30%：2026-12-02</li>
+<li>日本央行：稳定币需储备规则以维持 singleness of money：2026-11-27</li>
+</ul>
+<p><strong>现实意义</strong>：对稳定币发行方、托管机构与合规负责人最直接；对使用稳定币做资金管理的企业财务同样相关——他们需要判断在生效日之后、细则明确之前，该用什么标准筛选交易对手。</p>
+<p><strong>预估体量</strong>：7,000–7,500 中文字，6 节，2 张表（表1：四家监管机构的细则进度与影响面；表2：法律生效 / 监管可执行 / 风险可处置三层的时间线）。</p>
+<hr />
+<h2>📋 请确认</h2>
+<p>上述 5 条主线均已避开已发布 9 篇的既有论点，撞题风险最高为中（候选二、三、四已在章节层面明确切割）。请告知：</p>
+<ol>
+<li>要写哪几条（可多选，建议一次不超过 2 条，以保证单篇体量）；</li>
+<li>是否需要对某条的章节结构做调整（增节、删节、换顺序）；</li>
+<li>是否需要先出一份 500 字左右的开篇试写，确认语感后再进入全文。</li>
+</ol>
+<p>确认后我再进入正文写作，本轮不生成任何正文内容。</p>
+<p><strong>编制日期</strong>：2026-12-04</p>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_技术与政策动态15条.html">📋 本期 15 条动态</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_稳定币与AI代理支付动态梳理.html">💵🤖 本期专项梳理</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-equity-three-routes-2026.html">🏛️ 代币化美股的三条路线</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-ipo-price-discovery-2026.html">📈 IPO 定价发生在哪一边</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/ai-agent-payment-authorization-gap-2026.html">🔑 授权缺口</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-freeze-moat-pricing-2026.html">❄️ 冻结的定价</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
