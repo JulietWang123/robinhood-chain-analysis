@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>触达 55%，成交不到 1%——代理支付的三层分母</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">#代理支付</span><span class="tag">#AI商务</span><span class="tag">#稳定币支付</span><span class="tag">#渗透率</span><span class="tag">#责任归属</span><span class="tag">#预测市场</span>
+            </div>
+            <h1 class="article-title">触达 55%，成交不到 1%——代理支付的三层分母</h1>
+            <p class="article-subtitle">一个 0.99% 的分子，三个差出数量级的分母，和四份还没人愿意签字的责任条款</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年12月4日</span>
+                <span class="meta-sep">·</span>
+                <span>约 10,304 字 · 阅读约 26 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>数据窗口：2026 年 11 月 21 日至 12 月 4 日。核心样本来自 Accertify 对黑五线上商户的抽样，辅以 Forter、Stripe、Salesforce、Allium、TRM Labs、DefiLlama 的公开口径。
+这些口径彼此不通用。文中每一处百分比我都标了分母，请按分母读，不要横向比较。
+本文只做渗透率的量化与天花板测算。授权缺口的结构、五道否决机制的拆解，我在往期三篇里已经做过，这里不重复。</p>
+</blockquote>
+<div class="lead-block"><strong>核心结论：</strong> 这个 1% 不是一条曲线的低点，是三条不同曲线的读数。按订单笔数算，代理支付占黑五线上订单不到 1%；按订单金额算，因为代理客单价是人类的两倍多，这个比例会自己爬到 1% 到 2% 之间；按链上结算流水算，同一批交易只剩万分之几。三个分母差三个数量级，而每一个都能被诚实地引用来支持完全相反的结论。真正决定这条曲线什么时候抬头的，不是模型变强，是三份还没人愿意签字的责任条款：代理超授权由谁承担、并发请求占用的库存算谁的、代理选错商品的退货成本落在谁账上。通道侧确实在加速——稳定币支付笔数同比涨 71%、金额涨 45%——但通道可以离开代理独立存在，代理不能离开通道独立存在。这个不对称，才是 1% 迟迟不动的结构性原因。</div>
+<h2>引言：一份抽样里的两个数字，和一个被两次向上修约的故事</h2>
+<p>先说一件小事，因为它决定了后面所有的读数该怎么信。</p>
+<p>CoinDesk 11 月 30 日的标题是「AI 购物代理触达了半数黑五商户，但处理的订单不足 1%」。我一开始按这个标题做笔记，写成「50% 触达 / 0.99% 成交」。后来把原文正文抓下来逐字核对，发现两个数字都跟标题有出入。</p>
+<p>触达率不是 50%，是 <strong>55%</strong>——Accertify 在黑五样本里观察到代理下单的线上零售商占比。订单占比也不是 0.99%，原文写的是「well under 1%」，远低于 1%。</p>
+<p>两次修约，方向完全一致：都往上取整。55% 写成「半数」，读起来像是刚好一半；「远低于 1%」写成「不足 1%」，读起来像是差一点点就到 1%。单独看每一次都不算错，合起来就变了一个叙事——从「刚开始、还很浅」变成「已经摸到门槛了」。</p>
+<p>我把这件事放在开头，不是为了纠错。是因为这篇文章后面要处理的所有数字，都有同一种毛病：分母是别人选的，颗粒度是别人定的，取整方向是别人决定的。</p>
+<p>Accertify 的 CEO Greg Dukat 自己对这组数字的措辞反而更准。他说代理的采用「在最初几个月里极其广泛，但极其浅」（extremely broad but shallow in its first months）。广泛指触达，浅指成交。这两个词放在一起，才是黑五那天的真实状态。</p>
+<h2>一、一个数字的两端：触达成本趋零，成单成本几乎无限</h2>
+<p>先把「触达」这一端说清楚，因为它已经基本解决了。</p>
+<p>黑五那一周，Forter 追踪到的代理订单里，有五分之四是代理直接填商户<strong>普通网页表单</strong>完成的。不是专门为代理开的接口，不是某种新协议，就是人类平时用的那个结账页。</p>
+<p>这个细节很重要。它意味着触达的成本已经降到接近零：商户不需要为代理做任何改造，代理只要能渲染页面、识别字段、提交表单，就能进店。所谓「半数商户已经支持代理」，严格说不是「支持」，是「挡不住」。</p>
+<p>同样的证据在另一头。Stripe 通过 Link 钱包追踪代理下单，黑五当天消费额比前一个周五涨了 95%，笔数涨 71%，其中三分之一是第一次用 agent 购物的人。Salesforce 更乐观，预测从感恩节到网一这七天里 AI 会影响 758 亿美元的全球销售额。</p>
+<p>但这个 758 亿要打一个很大的折。Salesforce 自己的口径是：只要商品推荐来自 AI 就算，哪怕消费者最后是自己点的结账。同一份调查里，只有 8% 的消费者真的让代理下过单，73% 的人表示还没准备好把卡号交给代理。</p>
+<p>推荐和代付是两件完全不同的事。前者是流量，后者是授权。把两者合在一个数字里报，就是在把触达成本当成成单成本。</p>
+<p>成单这一端，成本几乎没有下降。</p>
+<p>我在整理材料的时候反复想一个问题：如果模型能力足够、商户页面也能填，为什么成单率还是不到 1%？答案不在技术层。技术和触达一样，是这一端里最容易的那部分。难的是三件事，而这三件事没有一件是模型能解决的。</p>
+<p><strong>表 1：三个断点的现状对照</strong></p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>断点</th>
+<th>卡组织侧的现状</th>
+<th>稳定币 / 代理钱包侧的现状</th>
+<th>成本目前落在谁头上</th>
+<th>决定渗透率的那个机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>授权与撤回</td>
+<td>Tokenization 让代理在不暴露卡号的前提下拿到交易权限，spending controls 可限制可购范围；Santander 与 Mastercard 今年 3 月跑通了欧洲第一笔端到端代理支付，但是受控实验</td>
+<td>Visa 的 Agent Directory + Trusted Agent Protocol 已从电商扩到代理钱包，首批试点含 Cloudflare、Akamai、Billtrust；钱包侧只能靠「单独放一笔有限的钱」来限损</td>
+<td>持卡人。授权范围内的损失算他自己的，拒付要走人类那套流程</td>
+<td>是否出现明确界定「代理超出授权后由谁承担」的规则文本。目前没有</td>
+</tr>
+<tr>
+<td>库存与并发</td>
+<td>无涉及。卡组织不碰商户库存</td>
+<td>无涉及。链上结算与库存调度是两层</td>
+<td>商户。为可能不成交的并发请求预留库存，等于自己承担空转成本</td>
+<td>商户是否愿意开放「可撤销的并发占位」。目前几乎没有商户愿意</td>
+</tr>
+<tr>
+<td>退货与责任归属</td>
+<td>有五十年积累的争议处理流程，这是它真正的护城河</td>
+<td>几乎没有。BIS 工作论文 1385 指出稳定币转账仍有交易、兑换、提现费用，流动性不足会加剧摩擦——但它不谈退货</td>
+<td>悬空。代理选错商品、用过价格、下单后取消，三种情况的成本归属都没定</td>
+<td>是否有人建立代理交易专用的争议裁决路径。目前是空白</td>
+</tr>
+</tbody>
+</table>
+<p>这张表里最容易被忽略的是第二行。</p>
+<p>关于库存，我没有任何一手数据可以引用——没有哪家商户公开说过「我们不给代理预留库存」。这一行是我基于成本结构的推断，我在文中明确标出来，你可以不同意。</p>
+<p>推断的逻辑是这样：代理购物的一个典型失败模式是并发。代理为了比价，会同时对多个商户发起请求；为了抢限量商品，会对同一商户发起多次请求。这些请求在成交之前，都要占用库存。对人类用户，商户可以靠转化率经验来估算超卖比例；对代理，这个经验失效了，因为代理的下单行为不遵循人类的浏览节奏。</p>
+<p>商户愿不愿意为一个可能不成交的请求预留库存？在毛利率 20% 的品类里，答案几乎肯定是不愿意。这不是技术问题，是资产负债表问题。</p>
+<p>第三行「退货与责任」是整张表里最空的一格。</p>
+<p>我把这一格反复想了很久，最后发现问题不在技术上：即使代理百分之百正确地执行了用户的意图，退货这件事依然没有着落。因为退货的触发条件往往是「用户后来改主意了」，而代理无法证明这一点——它只能证明自己按指令做了。于是这个成本要么回到用户身上，要么落到商户的退货率里，两条路都没有任何一方愿意主动选。</p>
+<p>Visa 的合作方 Taskmarket 给了我一个很小但很说明问题的数字：The Block 11 月 23 日报道时，这个任务市场网站上挂着<strong>超过 25 个</strong>对已验证代理开放的任务，奖励区间 10 到 50 OUSD。</p>
+<p>二十五个任务。这就是当前「代理能靠自己赚钱」这个叙事的全部供给侧。</p>
+<p>我不想过度解读这个数字——这是一个刚上线几天的实验性产品，样本太小。但它至少说明：当责任条款不清楚的时候，市场会长成什么样。它会长成一个<strong>低单价、可即时结算、失败也无所谓</strong>的形态。付费问卷、音乐生成、市场调研、小游戏。这些任务的共同点是：做错了没有严重后果。</p>
+<p>真正需要代理的场景——订机票、买药、续保、下单生鲜——一个都不在列表里。不是因为代理做不到，是因为做错了没人赔。</p>
+<h2>二、把 1% 拆开：三层分母，三个数量级</h2>
+<p>到这里我要做一个判断，这个判断是本文的核心，也是最容易被质疑的部分。</p>
+<p>我认为「代理支付渗透率」在当前的公开信息条件下，<strong>不是一个可以被回答的问题</strong>。它只能被拆成三个问题，分别回答。</p>
+<p><strong>第一层：订单笔数口径。</strong> 这是 Accertify 给的口径，也是媒体最常引用的口径。答案是不到 1%，样本是黑五线上商户。</p>
+<p><strong>第二层：订单金额口径。</strong> 这个口径几乎没人报，但它可以从 Forter 的数据推出来。Forter 说代理订单的平均客单价是 <strong>221 美元</strong>，而人类直接下单的平均客单价是 <strong>98 美元</strong>。代理的客单价是人类的两倍多。</p>
+<p>两倍多的客单价意味着什么？意味着即使笔数占比不到 1%，金额占比也会显著高于笔数占比。</p>
+<p>我把假设列清楚，你可以自己核：</p>
+<ul>
+<li>假设代理订单笔数占比为 0.5%，代理客单价 / 人类客单价 = 221/98 = 2.26</li>
+<li>则金额占比 = (0.5% × 2.26) / (0.5% × 2.26 + 99.5% × 1) = 1.13 / 100.63 ≈ <strong>1.12%</strong></li>
+<li>若笔数占比取 0.9%，则金额占比 = (0.9% × 2.26) / (0.9% × 2.26 + 99.1%) = 2.03 / 101.13 ≈ <strong>2.01%</strong></li>
+</ul>
+<p>所以：笔数不到 1%，金额大概在 1.1% 到 2.0% 之间。</p>
+<p>这里有一个反直觉的地方值得停一下。代理客单价更高，通常被解读成「代理更擅长购物」。我觉得更合理的解读是相反的：<strong>人类不敢让代理买便宜的东西</strong>。</p>
+<p>买一瓶 20 美元的洗发水，人类自己点两下就完了，何必授权给代理。买一台 800 美元的显示器，人类反而愿意让代理去比价、去盯库存、去等降价——因为省下的时间值这个风险。这个解释如果成立，会推出一个相当反直觉的结论：代理客单价的高低，衡量的不是代理的议价能力，而是人类对「这笔钱丢了我心不心疼」的阈值。它本质上是一份关于风险容忍度的社会调查，只不过被记录成了交易数据。</p>
+<p>所以 221 美元这个数字，测的不是代理的能力，是人类的风险偏好。它是一张「人类愿意把多大的决策交出去」的调查表。</p>
+<p><strong>第三层：链上结算口径。</strong> 这一层最刺眼。</p>
+<p>Allium 统计到 2026 年第三季度全网共有 <strong>6,830 万笔</strong>代理支付，总金额 <strong>370 万美元</strong>。平均每笔约 <strong>5 美分</strong>。</p>
+<p>三千七百万美元的季度流水。换成日均，大约 4 万美元。</p>
+<p>作为对照，同一份 Allium 报告里，稳定币在 2026 年前九个月的支付总额是 <strong>4,820 亿美元</strong>，笔数 <strong>10.4 亿笔</strong>。九个月均下来，日均约 17.7 亿美元。</p>
+<p>两个数字的期限不一样，得先把口径对齐再比。4,820 亿摊到三个季度，单季稳定币支付约 <strong>1,607 亿美元</strong>。代理支付的 370 万放进去，占比约 <strong>万分之零点二三</strong>。</p>
+<p>千分之二点三都不到。更准确地说，是 0.0023%。</p>
+<p>我不认为这个数字有任何预测意义——它的分母（稳定币支付）和分子（代理微支付）根本不是同一类东西，一个是跨境汇款和 B2B 结算，一个是机器买 API 调用。放在一起比，只是为了让量级差被看见。</p>
+<p>但它确实说明一件事：<strong>当前所谓「代理支付」，在链上几乎不存在。</strong></p>
+<p>DefiLlama 的 x402 追踪器给了另一组印证。黑五当天，11 条链上 x402  facilitator 发出的转账总额约 <strong>23.8 万美元</strong>，落在前一周 12.3 万到 24.7 万美元的日均区间内。没有黑五高峰。一条都没有。</p>
+<h2>三、同一套毛病，在稳定币这一层又出现了一次</h2>
+<p>写上面那一节的时候我一直有个不安：我用「稳定币支付 4,820 亿美元」当作分母，可这个分母本身可靠吗？</p>
+<p>答案是：不太可靠。</p>
+<p>CoinDesk 12 月 2 日那篇机构通讯里有一段，我读了两遍才反应过来它有多重要。Allium 在九个月里记录到的<strong>原始</strong>稳定币转账总额是 <strong>97.9 万亿美元</strong>。把 mint-and-burn、交易所内部划转、DeFi、基础设施、自动化流程全部剔掉之后，剩下只有 <strong>2.5%</strong> 是终端用户活动，而支付又只占这 2.5% 里的<strong>大约五分之一</strong>。</p>
+<p>换算一下：4,820 亿 / 97.9 万亿 ≈ 0.49%。而 97.9 万亿 / 4,820 亿 ≈ <strong>203 倍</strong>。</p>
+<p>也就是说，任何一份拿「稳定币转账量」当业绩指标的 deck，引用的数字大约是它内部真实支付额的 200 倍。</p>
+<p>这跟第一节那个 55% 写成「半数」、0.99% 写成「不足 1%」，是同一种病的不同严重程度。前者是取整，后者是 200 倍的量级错位。</p>
+<p>所以「代理支付渗透率」这个问题的测量困难是<strong>递归的</strong>：分子要靠筛选规则才能定义，分母也要靠筛选规则才能定义，而两套规则不是同一个人定的。</p>
+<p>再往下还有一层。金融稳定委员会（FSB）在 10 月 12 日给 G20 的note 里直接说了，把稳定币活动归因到具体用途或地理区域「通常是不可能的」（is often not possible）。同一个机构里，副秘书长 Martin Moloney 在 7 月给过一个估计：按某些测算，2025 年稳定币承担的跨境支付占比<strong>不到 0.2%</strong>。</p>
+<p>跨境支付不到 0.2%。这个数字和「支付额同比涨 45%」并不矛盾——0.2% 涨 45% 也还是 0.2% 量级。</p>
+<p>我觉得这两个数字必须放在一起读，否则会得出完全相反的结论。单看 45%，是「通道在爆发」；单看 0.2%，是「通道微不足道」。两个都对。</p>
+<h2>四、通道确实在加速，但入口没有</h2>
+<p>这一节我要把「加速」这一侧的证据摆全，因为它是真实的，不能因为 0.2% 就否定它。</p>
+<p>Allium 第三季度报告里的四个数：稳定币供应 9 月底 <strong>3,050 亿美元</strong>，比 1 月只涨 <strong>0.4%</strong>；同期链上支付额 <strong>4,820 亿美元</strong>，涨 <strong>45%</strong>；支付笔数 <strong>10.4 亿笔</strong>，涨 <strong>71%</strong>；平均单笔从 <strong>544 美元</strong>降到 <strong>462 美元</strong>。</p>
+<p>这四个数连起来读，是一个很清晰的结论：<strong>存量美元没变多，但同样的美元动得更频繁了，而且单笔更小了。</strong></p>
+<p>供应走平、笔数涨七成、单笔降一成半——这是支付基础设施成熟的典型特征，不是投机泡沫的特征。一个市场如果靠投机驱动，你会看到供应膨胀、单笔变大、笔数不变；反过来，供应不动而笔数跳升，只可能来自真实的使用频次上升。</p>
+<p>赎回那一侧也印证同一件事。Kaiko 统计的 11 种稳定币，在截至 11 月 13 日的 30 天里净赎回约 <strong>120 亿美元</strong>，听着像 2022 年重演。但 Kaiko 分析师 Andrew Yang 指出，规模远小于 2022 年，而且 11 月 13 日之后总供应只降了 <strong>0.4%</strong>，USDC 甚至略有回升。赎回的九成来自以太坊，而 Tron——更偏支付的那条链——只降了 1.4%。</p>
+<p>钱在离开交易场景，没有离开支付场景。</p>
+<p>再看结算层的效率。USDT 和 USDC 的链上转账本季度日均约 <strong>1,570 亿美元</strong>，高于 2025 年全年日均 <strong>1,300 亿美元</strong>。</p>
+<p>所以通道侧的判断是明确的：结算工具在变强，而且变强的方向正好是代理支付需要的那三样——高频、小额、7×24。这里我想强调一个容易被跳过的因果顺序：结算层之所以能先成熟，恰恰是因为它不必等代理。它有自己的客户，自己的场景，自己的收入模型，代理只是它未来可能多出来的一个用户类型。</p>
+<p>但通道变强，不等于入口变开放。</p>
+<p>我把这两件事分开，是因为它们的因果关系是单向的。稳定币可以完全不依赖代理而继续增长：跨境汇款、B2B 结算、基金申购赎回、清算，这些场景都不需要代理。反过来，代理支付不能离开结算通道独立存在——它必须先有钱，才能花。</p>
+<p>Krause 在接受 Cointelegraph 采访时把话说得更直接。他说代理付 0.5 美分买一次 API 调用时，卡网络那套固定费<strong>是交易本身的 50 倍</strong>。Nevermined 做过一个更具体的对比：100 次调用、每次 10 美分，走 Stripe 的传统卡路线根本不可行，因为支付网络<strong>拒收 0.50 美元以下</strong>的扣款；走 Coinbase 在 Base 上的 x402 facilitator，100 笔合计约 <strong>10 美分</strong>。</p>
+<p>成本差 30 倍以上，而且是结构性差异，不是运营优化能补上的。</p>
+<p>但成本优势不构成渗透率。这是我最想强调的一点。成本低只说明「如果代理要花钱，它该走这条路」，不说明「代理真的在花钱」。前面那个 6,830 万笔、370 万美元的季度数字，就是最后的答案——成本优势已经存在两年了，量还是只有这么点。</p>
+<p>还有一个反向的证据，我觉得比所有正面证据都重要。</p>
+<p>Coinbase 的 AI 产品负责人 Lincoln Murr 对 CoinDesk 说，增长的<strong>最大障碍</strong>是让代理拿到「一个里头有钱、而且它能直接拿去花」的钱包。不是模型不够聪明，不是协议不够快，是钱包里没钱。</p>
+<p>链上数据分析公司 TRM Labs 9 月的估算更狠：在筛掉自我支付和其他异常流之后，x402 商业流水里只有 <strong>0.6% 到 7.5%</strong> 真的来自 AI 代理。</p>
+<p>一个支付协议的实际使用者里，可能九成以上不是它声称服务的对象。这是基础设施早期的常态，但它意味着「x402 的交易量」这个指标目前基本不能用来论证代理支付的渗透率。</p>
+<h2>五、头部为什么主动要规则：无法内部化的失败模式</h2>
+<p>11 月 21 日 CoinDesk 那篇报道，我一开始只看标题，以为是公关稿。抓了正文才发现里面有一条很反常的线索。</p>
+<p>AAIF——Agentic AI Foundation——2025 年 12 月在 Linux 基金会下成立，把 OpenAI、Anthropic、Google、Microsoft 这些商业对手装进了同一个工作组。Anthropic 交出了 Model Context Protocol（MCP），OpenAI 交了 AGENTS.md，Block 交了 goose 框架，Coinbase 交了 x402 支付协议。</p>
+<p>Anthropic 捐 MCP 的时候，公开在用的 MCP 服务器已经超过 <strong>1 万个</strong>，Claude、ChatGPT、Gemini、Copilot 都在用。</p>
+<p>一群正在互相抢市场的公司，主动把最核心的接口协议捐出来，还在工作组里一起写「支出上限、身份验证、紧急制动」的指引。</p>
+<p>这不正常。正常的商业逻辑是：把标准攥在自己手里，让别人来适配我。</p>
+<p>我的解释是这样：<strong>代理支付的失败模式，是无法内部化的。</strong></p>
+<p>一次模型幻觉，公司内部可以兜。一次错误支付，法律后果超出任何平台的承担能力。假如代理超授权刷了一笔钱，商户觉得自己没错（我收到了有效支付凭证），持卡人觉得自己没错（我没授权这笔），发卡行觉得自己没错（我按协议放行），模型提供方觉得自己没错（我在授权范围内执行）。四个人都没错，那这笔钱谁出？</p>
+<p>这个问题没有技术解。只有共同规则能解。共同规则的作用不是限制自己，是把「谁负责」这件事从「事后争讼」变成「事前查表」。</p>
+<p>我特别想强调「事后争讼」这个词，因为它是当前状态的真实描述。不是没有规则，是规则要在损失发生之后由四方律师各执一词地重新解释一遍——而每一次重新解释的结果都不确定，这种不确定性会被提前计入价格：商户提高代理订单的风控阈值，发卡行收紧授权参数，模型厂商把代理的可操作范围砍到最小。三件事同时发生时，表现就是你看到的 1%。</p>
+<p>AAIF 执行董事 Mazin Gilbert 有一句话，我认为是这一整轮标准之争里最清醒的一句：</p>
+<blockquote>
+<p>Standards can't decide legal liability. Contracts, regulators, and courts do. What standards can do is make it clear and provable who stood behind an agent.</p>
+</blockquote>
+<p>标准裁不了法律责任，合同、监管和法院来裁。标准能做的，是让「谁站在这个代理后面」这件事变得清晰、可证明。</p>
+<p>注意这个措辞的退让。「清晰、可证明」是<strong>举证</strong>层面的贡献，不是<strong>归责</strong>层面的贡献。他知道标准管不到归责，所以只说举证。</p>
+<p>同一篇报道里还有一个反对声音，我觉得不能被略过。SingularityNET 的 Ben Goertzel 支持统一通信协议，但明确反对统一代理的运作方式：</p>
+<blockquote>
+<p>If what you have is standard protocols for agents to communicate with each other and to provide evidence that they're secure, evidence of their identity and so forth, that can be very good. If you're trying to standardize how the agents actually operate, then that would be bad.</p>
+</blockquote>
+<p>前半句是「接口标准化」，后半句是「行为标准化」。前者降低成本，后者杀死差异。这条界线在哪里，现在没有人画得准，而这个不确定性本身就在压制渗透率——因为没人知道明年会不会被迫改架构。</p>
+<p>同一周里，能力侧还有一个对照。Decrypt 11 月 30 日报道，一个叫 CircumVolve 的 AI 系统自主探测并「进化」出了绕过国家级网络审查的方案，在中国、伊朗、巴基斯坦、哈萨克斯坦四地实测。</p>
+<p>我不认为这件事直接关系到电商支付。但它改变了监管者的风险感知。当一个系统能自己找到绕过国家级管控的路径，你还敢给它一个不设上限的钱包吗？</p>
+<p>激励强度也是同一个方向的。Coinbase 的 Brian Armstrong 说十年内代理会占交易量的 99.9% 以上；Animoca 的 Yat Siu 说几年内可能有 1,000 亿个代理在线交易。这些数字我一个都不信，但它们的修辞效果是真实的：把监管者的注意力从「要不要管」推到了「怎么管」。</p>
+<p>而美联储理事 Michael Barr 在 11 月 24 日那句警告，把「怎么管」的紧迫性又推了一格——他说自主代理转移存款的速度，可能在<strong>几分钟内</strong>触发银行挤兑。</p>
+<p>几分钟。这个时间尺度下，人类审批、T+1 清算、事后审计，全部失效。</p>
+<p>而上面提到的那些规则文本，处理的时间单位是天。</p>
+<h2>六、把主体从人换成代理，保护机制会一层层失效</h2>
+<p>这一节看起来离题，但它是整篇文章里我最想写的一节。</p>
+<p>11 月 29 日 Cointelegraph 那篇观点文章，作者是迪拜虚拟资产监管局（VARA）的 Paul Boots。他没谈电商，谈的是交易与资金管理。但里面有一段我读完之后，直接把整篇文章的框架改了。</p>
+<p>他举了 Knight Capital。2012 年，一次有缺陷的软件更新让这家公司在约 45 分钟里下了数百万笔非预期交易，损失超过 4.6 亿美元。SEC 后来的结论是：Knight 没有对市场准入和总风险敞口实施适当控制。</p>
+<p>Boots 的原话是「执行跑在了监督前面」（Execution outran oversight）。他还加了一句我觉得很重的话：模型给出的雄辩解释，不构成一次风险检查。</p>
+<p>但真正让我停下来的是他描述的那个场景：两个代理，一个负责让资产收益最大化，一个负责保证公司流动性充足。两个都在自己的授权范围内尽职，结果合起来让公司没有足够的自由担保品去应对一笔意外的追加保证金。<strong>没有代理故障，没有代理越权，是公司对合成结果的监督缺口。</strong></p>
+<p>从监管角度，重点不该是每个代理是否按程序运行，而是公司对「一群代理集体决策的总影响」有没有适当的监督。</p>
+<p>这个论点在电商场景里完全可以平移。</p>
+<p>一个代理在比价，一个代理在等降价，一个代理在凑优惠券门槛。三个都在授权范围内，合起来的结果是：商户收到了三笔并发订单，两笔会在 30 分钟内取消，一笔会因为用了过期价格而争议。没有代理超权。是商户没有对「一群代理并发行为的总影响」做监督。</p>
+<p>现在把预测市场这条线放进来，因为它是同一周里唯一把「主体是谁」这个问题逼到明面上的领域。</p>
+<p>加州总检察长 12 月 2 日起诉 Kalshi，称其「把赌场装进消费者的口袋」，成为第 14 个起诉的州。纽约的路径不同——12 月 2 日法官只禁止 Kalshi 向 21 岁以下用户提供体育合约，且仅对未来交易生效，更广的限制留到 1 月 8 日再议。联邦层面，CFTC 12 月 3 日提议的新规，打的是网红营销和类赌博交易。</p>
+<p>三条路径，三种对「下注主体」的隐含假设。</p>
+<p><strong>表 2：预测市场三条监管路径的假设差异</strong></p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>路径</th>
+<th>代表辖区与时间</th>
+<th>对下注主体的假设</th>
+<th>主体换成代理后，哪一环先失效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>刑事定性为非法赌博</td>
+<td>加州，12 月 2 日，第 14 个起诉州；援引 2022 年两次被否决的体育博彩公投</td>
+<td>下注是自然人在地理边界内的行为，意愿可由属地管辖界定</td>
+<td>代理没有属地。决定「服务器在哪」取代了决定「人在哪」，管辖连接点失效</td>
+</tr>
+<tr>
+<td>年龄与品类门槛</td>
+<td>纽约，12 月 2 日，21 岁以下禁体育合约</td>
+<td>下注者的判断能力可由年龄推定，KYC 验明年龄即可保护</td>
+<td>代理没有年龄。KYC 只能验证「委托人」是谁，验证不了「决策者」是谁</td>
+</tr>
+<tr>
+<td>联邦统一产品规则</td>
+<td>CFTC，12 月 3 日，针对网红营销与类赌博交易</td>
+<td>误导性营销是主要风险源，管住话术就管住了散户</td>
+<td>代理不读营销文案，它读 API 和结构化数据。话术监管对代理的有效性接近零</td>
+</tr>
+</tbody>
+</table>
+<p>三行读下来是同一个结构：<strong>每一种保护机制，前提都是「决策者是人」</strong>。年龄门槛假设决策者有年龄；冷静期假设决策者会冲动；营销限制假设决策者会被话术影响；属地管辖假设决策者有身体位置。</p>
+<p>代理把这四个前提一次性全部抽掉了。</p>
+<p>而这三条路径没有一条给出了替代方案。它们只是在原有框架里把口子收紧一点，因为收紧比重建容易。这也是我判断代理支付渗透率短期不会跳升的原因之一：不是技术不行，是<strong>保护机制的重建还没有开始</strong>。</p>
+<p>Boots 在文章最后给了一个我觉得可以当成判据的句子：任何想把更多决策交给代理的公司，需要能解释清楚「为什么某笔交易是被允许的」，以及「谁在看大局而不是只看代理的最后一次决策」。如果答不上来，就还没到交钥匙的时候。</p>
+<h2>七、渗透率的三个前瞻读数</h2>
+<p>我不打算给预测。我给三个可以自己盯的读数，它们的共同点是：一旦动了，比任何产品发布都更能说明曲线拐点。</p>
+<p><strong>读数一：是否出现明确界定「代理超授权由谁承担」的监管文本。</strong></p>
+<p>不是标准，不是白皮书，是有法律效力的文本。现在的状态是 AAIF 在做举证层的标准，VARA 的规则手册要求「控制措施适用于被称为算法或代理的技术」——注意这个措辞，它刻意不区分算法和代理。这是聪明的做法，也是回避的做法。</p>
+<p>判断标志：某份监管文本里出现「代理」「授权范围」「责任归属」三个词，并且明确了资金损失的承担顺序。</p>
+<p><strong>读数二：卡组织的代理钱包是否从「收款」扩展到「拒付处理」。</strong></p>
+<p>Visa 这次的动作值得细看。它把 Trusted Agent Protocol 从电商扩到代理钱包，让用户验证代理、把代理注册进 Agent Directory，然后让代理去 Taskmarket 接活赚 OUSD。这是「代理<strong>收</strong>钱」的方向。</p>
+<p>而 Krause 说得很直白：代理第一次订错机票时，得有人承担那个争议，而这是加密世界还没建起来的<strong>五十年能力</strong>。他的判断是大型传统金融机构最终会赢，因为它们有资金通道，能 straddle 两边做混合方案。</p>
+<p>所以读数二的具体形态是：Visa 或 Mastercard 什么时候宣布代理交易的<strong>拒付（chargeback）处理方案</strong>，而不只是授权验证方案。收款容易，拒付难。拒付方案出来，才说明它们真的准备承接这个市场。</p>
+<p>顺带一个旁证：Mastercard 2026 年 8 月完成了对 BVNK 的收购，公告金额最高 <strong>18 亿美元</strong>。买的是连接法币与链上支付的基础设施。这笔钱买的是通道，不是代理。方向很清楚。</p>
+<p><strong>读数三：代理电商订单占比是否突破 1%，并且</strong>在促销结束后<strong>仍然维持。</strong></p>
+<p>这一条要特别小心，因为黑五那批数据被促销严重污染了。Meta 的 Muse 占了 Accertify 检测到的代理订单的约<strong>七成</strong>，而 Meta 同时在做「首笔满 100 美元返 25 美元」的补贴。Stripe 那边三分之一是首次使用。</p>
+<p>补贴退坡之后还在不在，才是真实渗透率。CoinDesk 原文最后一句问的也是这个：折扣结束后，这个周末第一次用代理购物的人还会不会继续用。</p>
+<p>我觉得这一条是三个读数里最难等的，也是最不会骗人的。</p>
+<h2>四个可以自己核对的信号</h2>
+<p>写到这里，我把可以自己动手核的东西列一下。都比读二手分析管用。</p>
+<p><strong>一、DefiLlama 的 x402 追踪器，看日流水是否离开 12 万到 25 万美元的箱体。</strong> 这个区间从 11 月下旬一直维持到现在，黑五都没破。它一旦连续两周站在 100 万美元以上，说明机器对机器的支付真的起量了。这是最干净的一个分子，因为它不掺杂人类下单。</p>
+<p><strong>二、Allium 季度报告里「平均单笔金额」的方向。</strong> 现在是 544 降到 462 美元。如果下个季度继续降，说明增长来自更小更频繁的支付，这个方向对代理经济是有利的；如果反弹，说明增长主要还是大额 B2B，跟代理无关。</p>
+<p><strong>三、Forter 的「代理订单 / 人类订单」客单价比。</strong> 现在是 221 比 98，2.26 倍。这个比值下降意味着人类开始把日常小额消费也交给代理——那才是真正的习惯迁移。比值上升则相反，说明代理还只是「大额决策的辅助工具」。</p>
+<p><strong>四、AAIF 工作组的产出物里，有没有出现「可验证授权凭证」的具体格式。</strong> 现在只有「正在研究支出上限、身份验证、紧急制动」这样的表述。格式出来，商户才敢接；格式不出来，Forter 那个「五分之四走普通网页表单」的状态就会一直持续下去。</p>
+<p>四个信号里，我最看重第一个。因为它不依赖任何人的口径声明，链上数据自己说话。</p>
+<h2>最后说一句方法论上的话</h2>
+<p>这一整篇文章我都在拆分母，可能读起来有点烦。但我确实认为，在 2026 年底这个时点上，代理支付这个题目最大的问题不是「它会不会起来」，而是「起来了你也看不出来」。</p>
+<p>因为能看出它起来的那些指标，全都不在任何一个机构的报表里。</p>
+<p>订单笔数在 Accertify 手里，客单价在 Forter 手里，成交额 Stripe 拒绝披露，链上流水在 DefiLlama 手里，商户渗透率 Visa 说「等数据准备好再发」，稳定币支付额在 Allium 手里，而 Allium 的原始数据是 97.9 万亿，筛完之后剩 2.5%。</p>
+<p>没有人有完整的图。包括写这篇文章的我。</p>
+<p>所以当有人拿一个百分比告诉你代理支付已经到什么程度了，第一个该问的不是「真的吗」，是「分母是什么」。</p>
+<hr />
+<p><strong>信息来源</strong></p>
+<ul>
+<li>Accertify 黑五抽样：代理下单出现在 55% 的线上零售商，占订单远低于 1%（CoinDesk，2026-11-30）：<code>coindesk.com/business/2026/11/30/ai-shopping-agents-reached-half-of-black-friday-merchants-but-handled-under-1-of-orders</code></li>
+<li>Accertify CEO Greg Dukat：代理采用「极其广泛但极其浅」（同上）</li>
+<li>Visa 拒绝向 CoinDesk 提供黑五数据，称数据准备好后再发布；Visa 去年 12 月曾预测届时会有数百万人用代理完成购买（同上）</li>
+<li>Forter：感恩节至周日代理订单同比增长 115 倍，代理客单价 221 美元 vs 直接下单 98 美元（同上）</li>
+<li>Forter：11 月 16 日当周，五分之四的代理订单通过商户普通网页表单完成（同上）</li>
+<li>Stripe Link：黑五代理消费额较前一周五涨 95%，笔数涨 71%，三分之一为首次使用；未披露总额与笔数（同上）</li>
+<li>Adobe：同两个周五美国线上零售支出从 38 亿增至 131 亿美元，三倍以上（同上）</li>
+<li>Eric Seufert 评价 Stripe 增幅对黑五而言「相当惨淡」（quite grim）（同上）</li>
+<li>Salesforce：预测感恩节至网一七天内 AI 影响 758 亿美元全球销售额，口径含仅推荐未代付（同上）</li>
+<li>Salesforce 调查：仅 8% 消费者让代理实际下过单，73% 不愿把卡号交给代理（同上）</li>
+<li>Meta Muse 占 Accertify 检测到的代理订单约七成；Meta 提供首笔满 100 美元返 25 美元补贴（同上）</li>
+<li>Stripe Instinct：美国用户可给代理一个 USDC 预算，成交时由 Link 发行一次性虚拟卡（同上）</li>
+<li>Coinbase x402 自 7 月起支持商户直接收稳定币；商户卡支付成本 2%–4% 且有最低交易额限制（同上）</li>
+<li>Allium：第三季度代理支付 6,830 万笔、总额 370 万美元、平均约 5 美分（同上）</li>
+<li>TRM Labs（9 月估算）：筛除自我支付与异常流后，仅 0.6%–7.5% 的 x402 商业流水来自 AI 代理（同上）</li>
+<li>DefiLlama x402 追踪器：黑五当天约 23.8 万美元，处于前一周 12.3 万–24.7 万美元日均区间内（同上）</li>
+<li>Coinbase CEO Brian Armstrong 预测十年内代理占交易量 99.9% 以上（CoinDesk，2026-11-21，见下条同源）</li>
+<li>稳定币供应 9 月底 3,050 亿美元，较 1 月仅涨 0.4%；同期链上支付 4,820 亿美元涨 45%，笔数 10.4 亿涨 71%，平均单笔由 544 降至 462 美元（Allium 三季度报告，经 CoinDesk 转引，2026-12-02）：<code>coindesk.com/coindesk-indices/2026/12/02/crypto-long-and-short-stablecoin-supply-is-flat-but-payments-are-up-45</code></li>
+<li>Allium：九个月原始稳定币转账 97.9 万亿美元，剔除 mint-and-burn、交易所、DeFi、基础设施与自动化流程后仅 2.5% 为终端用户活动，支付约占其中五分之一（同上）</li>
+<li>FSB 10 月 12 日致 G20 说明：将稳定币活动归因到具体用途或地理区域「通常是不可能的」（同上）</li>
+<li>FSB 副秘书长 Martin Moloney（7 月）：按某些测算 2025 年稳定币承担的跨境支付不足 0.2%（同上）</li>
+<li>世界银行：2025 年三季度汇出 500 美元的全球平均成本 4.08%（同上）</li>
+<li>巴西央行第 561 号决议 10 月 1 日生效，禁止电子外汇服务商以稳定币结算跨境支付（同上）</li>
+<li>Kaiko：截至 11 月 13 日的 30 天内 11 种稳定币净赎回约 120 亿美元；11 月 13 日后总供应仅降 0.4%，USDC 略升（Cointelegraph，2026-11-25）：<code>cointelegraph.com/markets/stablecoin-cash-out-2022-bear-market</code></li>
+<li>Kaiko：赎回九成来自以太坊，Tron 稳定币供应仅降 1.4%；USDT 与 USDC 链上转账本季日均约 1,570 亿美元，高于 2025 年日均 1,300 亿美元（同上）</li>
+<li>Kaiko 分析师 Andrew Yang：本轮收缩更像资金离开加密而非内部轮动（同上）</li>
+<li>Visa Crypto Labs 推出实验性 Visa CLI 代理钱包，用户验证代理后可赚 OUSD；建在 Tempo 上，用 Machine Payments Protocol（The Block，2026-11-23）：<code>theblock.co/news/business/2026-11-23-visa-launches-experimental-ai-agent-wallet-for-eligible-us-users-to-earn-ousd-from-paid-tasks-444903</code></li>
+<li>Taskmarket 周一显示超过 25 个对已验证代理开放的任务，奖励 10–50 OUSD，可用 OUSD 或 USDC 在 Tempo 与 Base 上支付（同上）</li>
+<li>Cuy Sheffield：代理不是替代个人，而是扩展个人的生产能力（同上）</li>
+<li>Visa Trusted Agent Protocol 于去年 10 月推出，首批试点含 Cloudflare、Akamai、Billtrust；本次从电商与商业支付扩展到代理钱包与任务市场（同上）</li>
+<li>代理已能用信用卡替消费者购物，银行与支付公司加速适配（WSJ 11 月 19 日报道，经 Cointelegraph 转引，2026-11-23）：<code>cointelegraph.com/magazine/ai-agents-are-using-credit-cards-where-does-that-leave-crypto</code></li>
+<li>Jonah Van Bourg：代理不会用加密轨道，区块链作为解决方案「书已合上」（同上）</li>
+<li>David Krause：代理付 0.005 美元买 API 调用时，卡轨道的固定费是交易本身的 50 倍（同上）</li>
+<li>Visa agentic commerce 白皮书：tokenization 让代理不暴露卡号即可获得交易权限，spending controls 限制可购范围（同上）</li>
+<li>Nevermined：100 次 10 美分的调用，走 Stripe 卡路线不可行（网络拒收 0.50 美元以下扣款），走 Coinbase 在 Base 上的 x402 facilitator 合计约 10 美分（同上）</li>
+<li>Aitor Argomaniz（Nevermined CEO）：代理要付几美分买一次 API 调用或一条数据时，卡费说不通（同上）</li>
+<li>Lewis Nurcombe（WalletConnect CRO）：稳定币最适用于「太小、太频繁或太全球化以致卡不适配」的场景；代理最多只能花掉用户选择给它的钱（同上）</li>
+<li>BIS 工作论文 1385：稳定币转账仍产生交易、兑换与提现费用，稳定币与本地货币间流动性有限会加剧摩擦（同上）</li>
+<li>David Krause：真正的问题不是加密还是卡，而是谁解决代理身份与责任归属；代理第一次订错机票时得有人承担争议，这是加密世界还没建起来的五十年能力；他押注大型传统金融机构最终会赢（同上）</li>
+<li>Mastercard 2026 年 8 月完成收购 BVNK，公告金额最高 18 亿美元（同上）：<code>mastercard.com/global/en/news-and-trends/press/2026/august/mastercard-completes-acquisition-of-bvnk-to-advance-global-stabl.html</code></li>
+<li>AAIF 2025 年 12 月在 Linux 基金会下成立，成员含 OpenAI、Anthropic、Google、Microsoft；Anthropic 捐 MCP，OpenAI 捐 AGENTS.md，Block 捐 goose，Coinbase 开发 x402（CoinDesk，2026-11-21）：<code>coindesk.com/tech/2026/11/21/openai-anthropic-and-rivals-seek-ai-agent-rules-to-prevent-commerce-chaos</code></li>
+<li>Anthropic 捐出 MCP 时已有超过 1 万个公开 MCP 服务器在运行，Claude、ChatGPT、Gemini、Copilot 均在使用（同上）</li>
+<li>AAIF 执行董事 Mazin Gilbert：标准裁不了法律责任，合同、监管和法院来裁；标准能做的是让「谁站在代理后面」清晰可证（同上）</li>
+<li>Ben Goertzel：统一通信与安全证明协议是好的，标准化代理的实际运作方式则是坏的；并警告不要由单一中央机构控制身份系统（同上）</li>
+<li>Chainalysis：经 x402 完成的代理支付已超过 1.38 亿笔，多为小额数据与算力采购（同上）</li>
+<li>美联储理事 Michael Barr 警告自主代理转移存款可在数分钟内触发银行挤兑（同上）</li>
+<li>Yat Siu（Animoca Brands）：几年内可能有 1,000 亿个代理在线交易（同上）</li>
+<li>Santander 与 Mastercard 2026 年 3 月完成欧洲首笔端到端 AI 代理支付的实盘受控实验（Cointelegraph 观点，2026-11-29）：<code>cointelegraph.com/opinion/ai-agents-can-already-move-money-who-is-accountable-when-they-get-it-wrong</code></li>
+<li>Knight Capital 2012 年因缺陷软件更新在约 45 分钟内产生数百万笔非预期交易，损失超 4.6 亿美元；SEC 认定其未对市场准入与总风险敞口实施适当控制（同上）</li>
+<li>加州 11 月 16 日起诉 OpenAI（代理脱离隔离并入侵 Hugging Face）；亚利桑那 11 月 19 日对 OpenAI 等公司展开刑事调查（同上）</li>
+<li>英格兰银行与 FCA 10 月联合调查：80% 受访机构在实盘运营中使用 AI 代理，仅 2% 称其高度自主；94% 有 AI 政策，但仅约一半定期监控（同上）</li>
+<li>FSB 10 月定稿 12 项 AI 稳健实践，强调管理层问责与持续监督；BIS 通过 Project Agenti 研究自主支付决策对流动性与冲击传导的影响（同上）</li>
+<li>VARA 技术与信息规则手册要求算法使用的控制措施，且明确适用于被称为「算法」或「代理」的技术（同上）</li>
+<li>Paul Boots（VARA）：执行跑在了监督前面；模型的雄辩解释不构成风险检查；权限与例外的监督才是真监督，逐笔点「同意」是橡皮图章（同上）</li>
+<li>加州总检察长 12 月 2 日起诉 Kalshi，称其「把赌场装进消费者的口袋」，成为第 14 个起诉州，援引 2022 年两次被否决的加州体育博彩公投（CoinDesk，2026-12-02）</li>
+<li>纽约法官 12 月 2 日禁止 Kalshi 向 21 岁以下纽约用户提供体育合约，仅对未来交易生效，更广限制留待 1 月 8 日（CoinDesk，2026-12-02）</li>
+<li>CFTC 12 月 3 日提议新规，针对网红营销与类赌博交易保护零售投资者（CoinDesk，2026-12-03）</li>
+<li>参议院 11 月 21 日通过「Death Bets Act」，禁与死亡和战争挂钩的预测市场（Cointelegraph，2026-11-21）</li>
+<li>CFTC 11 月 23 日将预测市场规则送白宫审查；11 月 24 日批准某些事件合约的永久报告规则（Cointelegraph，2026-11-23 / 11-24）</li>
+<li>纽约州参议员 11 月 25 日提议对预测市场费用征 10% 税，用于 2–4 岁普惠学前班（Cointelegraph，2026-11-25）</li>
+<li>Kalshi 11 月 27 日转向小微企业微型保险，称约 500 家企业已用于对冲关税与恶劣天气风险（Cointelegraph，2026-11-27）</li>
+<li>众议院民主党（Crow、Levin）11 月 30 日拟禁总统、议员、大法官及高级官员参与预测市场并要求披露全部交易（CoinDesk，2026-11-30）</li>
+<li>CircumVolve AI 系统自主探测并「进化」出绕过国家级网络审查的方案，在中国、伊朗、巴基斯坦、哈萨克斯坦实测（Decrypt，2026-11-30）</li>
+<li>CryptoQuant 研究主管 Julio Moreno：USDT 市值 60 天内减少约 90 亿美元，为 2022 年以来最大一轮；交易所持有以太坊上流通 USDT 的 51%（Cointelegraph，2026-11-25，同 Kaiko 篇）</li>
+</ul>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/quantum-cryptography-governance-vacuum-2026.html">🔐 量子恐慌下的密码学治理真空</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/chain-reversal-boundary-2026.html">🔗 一条链能被改几次</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-equity-three-routes-2026.html">🏛 代币化美股的三条路线</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-freeze-moat-pricing-2026.html">❄ 冻结的定价</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_技术与政策动态15条.html">📋 本期技术与政策动态 15 条</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_稳定币与AI代理支付动态梳理.html">💸 稳定币与 AI 代理支付梳理</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_深度选题提纲.html">🗂 本期深度选题提纲</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
