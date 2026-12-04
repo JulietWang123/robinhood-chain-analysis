@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>量子恐慌下的密码学治理真空</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">#后量子密码学</span><span class="tag">#比特币治理</span><span class="tag">#以太坊升级</span><span class="tag">#AI密码分析</span><span class="tag">#治理真空</span><span class="tag">#链上数据</span>
+            </div>
+            <h1 class="article-title">量子恐慌下的密码学治理真空</h1>
+            <p class="article-subtitle">谁有资格决定比特币的密码学未来</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年12月4日</span>
+                <span class="meta-sep">·</span>
+                <span>约 8,806 字 · 阅读约 22 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>本文依据 2026 年 11 月 21 日至 12 月 4 日期间抓取的 691 条公开报道（Cointelegraph 194、CoinDesk 190、The Block 163、Decrypt 140、Glassnode 4）整理，其中与量子安全、后量子密码学、AI 辅助密码分析直接相关的报道 123 条。
+所有时间均为报道发布日（UTC），价格与清算数据引用各家原始口径，不做二次平滑。
+凡是我没能追到一手确认的，文中会明确标出。</p>
+</blockquote>
+<div class="lead-block"><strong>核心结论：</strong> 12 月第一周，市场跌的不是「量子威胁」，是「权威信号的不一致」。一份没有说明影响范围的政府警告、四篇自称毫无现实意义的论文、一群自己组队成立的外部审查者、一个只说「月底前提案」的核心开发组，加上四个十七年没动过的地址，在四天里被压进了同一条叙事。BTC 从 61,000 跌到 52,000，清算超 20 亿美元，触及 2023 年 3 月以来的实现价格。但真正的信息不在跌幅里，在于这四天暴露出来的东西：这个网络没有主体，没有路线图，没有发言人，却在被要求「尽快完成密码学迁移」。当决策权没有归属时，风险承担者会自动变成决策者——Coinbase 的 Code Red 就是这句话的实证。</div>
+<h2>引言：一周之内的两次转身</h2>
+<p>先把这一周最反常识的部分说出来。</p>
+<p>12 月 1 日，Anthropic 发布四篇密码学论文，自己的定性是「a complete nothingburger」——一个彻头彻尾的空心汉堡。同一天，比特币从 58,000 反弹回 61,000，Zcash 涨 10%。市场用买入回应了「什么事都没发生」。</p>
+<p>12 月 2 日，美国国家安全局发出敦促，要求国家安全系统加速迁移到后量子密码学和 CNSA 2.0。12 月 3 日，比特币从 61,000 一路跌到 52,000，28 个月新低，24 小时跌幅 12.7%–15%（各家口径不同），清算总额超过 20 亿美元。</p>
+<p>也就是说：论文发布、明确说没事的那天，币涨了；政府发警告、没说具体影响什么的那天，币崩了。</p>
+<p>我一开始以为这是两条新闻被算法错配了时间，后来把 11 月 21 日到 12 月 4 日的 123 条相关报道按小时重排了一遍，才发现里面是一条完整的链，只是这条链的方向和媒体报道的方向是反的——不是「威胁被发现，所以市场恐慌」，而是「权威先转身，市场才去找理由」。</p>
+<p>这一周真正发生的事，是密码学治理的一次公开压力测试。测试对象不是量子计算机，是「谁有权决定比特币的密码学未来」这个问题本身。</p>
+<h2>一、把信号按时间排开，恐慌的形状就出来了</h2>
+<p>我不按主题讲，按时间讲，因为这一周的信息量全在时间顺序里。</p>
+<p>11 月 22 日，CoinDesk 发了一篇标题很长的稿子：比特币的量子安全挑战不止于比特币本身，还延伸到跨链桥、托管方和数百万枚币。这篇稿子的价值在于它换了提问方式——不问「量子计算机能不能破 ECDSA」，而问「如果破了，谁手上的币会先没」。同一天 Decrypt 报道了 Google 的 Willow 量子处理器在一个「四比特协调游戏」里突破了经典上限，但明确写了这是硬件测试，不是商用量子计算。</p>
+<p>11 月 23 日，CoinDesk 给出一个具体数字：约 720 亿美元等值的 ETH 存放在公钥已暴露的地址里。同一天，Base 的创建者 Jesse Pollak 说量子安全是 2027 年的优先事项，靠即将到来的 Everest 升级先把钱包准备好，但「还需要进一步改动」。</p>
+<p>11 月 24 日，以太坊基金会把协议安全团队规模翻倍，同时对媒体说了一句在当时被广泛引用、后来被广泛误读的话：AI 是比量子计算更紧迫的风险。</p>
+<p>11 月 25 日，以太坊基金会的研究者选定 Keccak-256 作为后量子升级的唯一哈希。The Block 的报道里有个细节值得记住：选它的理由是长期的密码分析记录和在以太坊里的既有角色，尽管它的证明速度比 BLAKE3 慢。同一天，以太坊基金会把抗量子的截止时间提前到 2028 年底。欧盟在同一天提出 547 亿美元的 AI 与量子基金。</p>
+<p>11 月 26 日，Zcash 的开发团队 Zakura 要求用户把约 3 亿美元、占 ZEC 供应量 2% 的资金从旧的 Sapling 池里迁出来，理由是「AI 辅助数学突破」的推测性担忧。Zakura 的说法被 The Block 引成了标题：准备密码学突破的时机，是在它发生之前。同日一位计算机科学家对 Cointelegraph 说，AI 实验室很可能正坐着一堆密码学「重磅炸弹」没公开。</p>
+<p>11 月 27 日，K33 泼了第一盆水：近期的数学进展没有证明比特币密码学被攻破，实际威胁未经证实。同一天以太坊开发者把 Glamsterdam 升级的 Hoodi 测试网定在 12 月 15 日，会上还讨论了一个更根本的问题——后量子准备是否应该压过原本排在 Hegotá 升级里的其他提案。</p>
+<p>11 月 29 日，一批顶尖密码学家组成了一个披露小组（Cryptography Incident Review Group）。The Block 的报道里有个容易被忽略的修正：这个组不是 Anthropic 成立的，是 Anthropic 的工程师 Steve Weis 把这个组的存在推到了公众视野里。</p>
+<p>11 月 30 日，密码学家 Nadim Kobeissi 出来定性：Anthropic 即将发布的结果是真的，而且「very significant」，但不涉及 RSA，也不威胁当前部署的比特币和以太坊。同一天，Localhost 提出了一套抗量子签名方案，允许用户在不暴露花费密钥的前提下监控余额、更私密地收款，代价是交易体积显著变大。LayerZero 宣布在做基于哈希的证明器，给 Zero 网络加第二条后量子路径。Tom Lee 的 Bitmine 宣布增持 1,250 万美元 ETH，理由是对「2048 位 RSA 这类加密可能被破解」的担忧。</p>
+<p>12 月 1 日，Anthropic 正式发布四篇论文，定性为对当天安全系统没有实际后果。一位以太坊研究者说这个发现反倒印证了比特币押注哈希的正确性。Blockstream 的研究者预计比特币的抗量子提案要到 2027 年。Fireblocks 公布了一套开源方案，把抗量子比特币交易的成本从约 60 美元降到约 3 美元。Coinbase、Bitget 等交易所呼吁行业继续测试密码学防线。</p>
+<p>12 月 2 日，NSA 敦促加速迁移 CNSA 2.0。Cointelegraph 补充了 Fireblocks 方案的两个限定词：未经审计，且用户必须把交易直接提交给愿意打包的矿工。</p>
+<p>12 月 3 日，全线崩塌。四个（另有口径说十六个）十七年未动的地址转出 50 BTC 一枚；Anthropic、Google、Microsoft 等八家科技公司联署支持加速后量子标准；Vitalik 批评「vagueposting」；Jameson Lopp 说恐惧跑在证据前面；Coinbase 宣布 Code Red；比特币核心开发者承诺 2027 年 1 月底前提出修复提案；Solana 把抗量子恢复密钥定在 2027 年 3 月；Starknet 宣布抗量子 L1 目标 2027 年 Q1，STRK 单日涨超 40%；Zcash 的 Bonsai 签名方案确认 12 月部署，ZEC 逆势涨 17%。</p>
+<p>把这段压缩成一张表，恐慌的形状就清楚了。</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>日期</th>
+<th>主体</th>
+<th>动作</th>
+<th>这句话的实际性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11/24</td>
+<td>以太坊基金会</td>
+<td>安全团队翻倍，称 AI 比量子更紧迫</td>
+<td>资源承诺，非威胁确认</td>
+</tr>
+<tr>
+<td>11/25</td>
+<td>以太坊基金会</td>
+<td>选定 Keccak-256，截止提前至 2028 年底</td>
+<td>有日期、有算法、有组织</td>
+</tr>
+<tr>
+<td>11/26</td>
+<td>Zakura（Zcash）</td>
+<td>要求迁移 2% 供应量的旧池资金</td>
+<td>预防性动作，理由是推测</td>
+</tr>
+<tr>
+<td>11/27</td>
+<td>K33</td>
+<td>称实际威胁未经证实</td>
+<td>反向信号，被大量忽略</td>
+</tr>
+<tr>
+<td>11/29</td>
+<td>独立密码学家</td>
+<td>自组披露小组，非 Anthropic 设立</td>
+<td>治理机构在体制外自发成形</td>
+</tr>
+<tr>
+<td>11/30</td>
+<td>Nadim Kobeissi</td>
+<td>结果真实、重大，但不涉及 RSA</td>
+<td>定性收窄，非扩大</td>
+</tr>
+<tr>
+<td>12/01</td>
+<td>Anthropic</td>
+<td>发布四篇论文，自称「空心汉堡」</td>
+<td>结论是「无实际后果」</td>
+</tr>
+<tr>
+<td>12/01</td>
+<td>Fireblocks</td>
+<td>抗量子交易成本 60 → 3 美元</td>
+<td>真正的工程进展</td>
+</tr>
+<tr>
+<td>12/02</td>
+<td>美国 NSA</td>
+<td>敦促国家安全系统加速迁移 CNSA 2.0</td>
+<td>未说明影响哪些系统</td>
+</tr>
+<tr>
+<td>12/03</td>
+<td>比特币核心开发者</td>
+<td>承诺 2027 年 1 月底前提案</td>
+<td>承诺「提案」，不是「完成」</td>
+</tr>
+<tr>
+<td>12/03</td>
+<td>Coinbase</td>
+<td>宣布 Code Red</td>
+<td>企业级响应，先于协议层</td>
+</tr>
+</tbody>
+</table>
+<p>这张表最该被盯住的是最后两行与倒数第三行的关系。</p>
+<p>12 月 1 日到 12 月 2 日，信息的实质内容是收窄的：论文说没事，密码学家说没事，K33 说未经证实。但 12 月 2 日 NSA 那份敦促，恰恰是在这套收窄之后发出的。CoinDesk 在 12 月 3 日的一篇稿子里把这个矛盾点破了，标题直接就是「比特币因为一份从没说清哪些系统有风险的密码学警告而下跌」。</p>
+<p>这句话我认为是本周最重要的一句评论。它的意思是：这次下跌的定价对象不是威胁，是<strong>警告本身的不完整性</strong>。</p>
+<p>一个说明范围的警告，市场可以计算。一个不说明范围的警告，市场只能按最坏情况算。这个差别在风险管理里有个很朴素的对应：不确定性折价。折价的幅度不取决于事件概率，取决于分布的形状。当分布形状未知时，理性做法是给最坏情形加权重。</p>
+<p>所以严格说，12 月 3 日那 20 亿美元清算，买的不是「量子计算机会破解比特币」这个判断，买的是「连 NSA 都不肯说清影响范围」这个事实。</p>
+<h2>二、无主体网络的承诺难题</h2>
+<p>现在把两条时间线并排放。</p>
+<p>以太坊这条线是这样走的：11 月 24 日宣布安全团队翻倍；11 月 25 日选定唯一哈希并公布截止时间 2028 年底；11 月 27 日把 Glamsterdam 的 Hoodi 测试网定在 12 月 15 日，并在会上讨论是否让后量子准备压过 Hegotá 里的其他提案。整个过程有主体（以太坊基金会）、有算法决策（Keccak-256）、有排期（测试网日期）、有截止（2028 年底）。</p>
+<p>比特币这条线是这样走的：12 月 1 日 Blockstream 的研究者说提案要等 2027 年；12 月 3 日核心开发者承诺 2027 年 1 月底前提出修复提案。</p>
+<p>请注意措辞的差别。以太坊给的是「2028 年底完成升级」，比特币给的是「2027 年 1 月底提出提案」。</p>
+<p>这不是同一个量级的东西。在比特币上，「提出提案」和「完成升级」之间隔着三道闸门，而且没有一道是开发者能单方面推开的。</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>维度</th>
+<th>以太坊</th>
+<th>比特币</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>决策主体</td>
+<td>以太坊基金会 + 核心研究者</td>
+<td>无主体；核心开发者只有提案权</td>
+</tr>
+<tr>
+<td>已给出的承诺</td>
+<td>2028 年底完成升级</td>
+<td>2027 年 1 月底前提出提案</td>
+</tr>
+<tr>
+<td>算法选择</td>
+<td>已定 Keccak-256（唯一哈希）</td>
+<td>未定；SHRINCS+、Localhost 方案并行</td>
+</tr>
+<tr>
+<td>排期机制</td>
+<td>命名升级 + 测试网日期（Hoodi 12/15）</td>
+<td>BIP 流程 → 矿工信号 → 节点采用</td>
+</tr>
+<tr>
+<td>资源投入</td>
+<td>协议安全团队规模翻倍</td>
+<td>无对应机构；靠 Blockstream、Fireblocks 等外部投入</td>
+</tr>
+<tr>
+<td>协调对象</td>
+<td>基金会、客户端团队、研究者</td>
+<td>客户端团队、矿工、节点运营者、托管方、交易所</td>
+</tr>
+<tr>
+<td>决策可否被单方推翻</td>
+<td>基金会可调整路线图</td>
+<td>任一客户端可拒绝合并；矿工可拒绝信号</td>
+</tr>
+</tbody>
+</table>
+<p>第一道闸是 BIP 流程。提案要写成文档，要有实现，要有审阅，要有 Rough Consensus。共识不是投票，共识是「没有持续的强烈反对」。这个标准在技术上很优雅，在时间上很糟糕——它没有办法给出截止日期，因为「没有反对」这件事只能等，不能催。</p>
+<p>第二道闸是矿工信号。软分叉需要矿工出块时打信号，达到阈值才激活。矿工的利益函数和持币人不一样，和开发者更不一样。</p>
+<p>第三道闸是节点采用。就算前两道都过了，还有大量不升级的节点留在旧规则上。比特币历史上的每一次升级，真正的时间成本都在这一层。</p>
+<p>所以那句「2027 年 1 月底前提案」，对开发者是完全可交付的承诺，对网络却不是。它是把一颗球从自己脚下踢出去，剩下的路程它管不了。</p>
+<p>这也解释了为什么 Blockstream 给出的时间点（2027 年出提案）和核心开发者给出的时间点（2027 年 1 月底出提案）几乎一致，却和「2028 年底完成」这个以太坊时间表不在一个维度上。有人拿这两个数字做对比说「比特币比以太坊慢」，这个说法站不住——一个说的是出提案，一个说的是完成升级，中间隔着两到三年的治理流程，本来就不该放在同一根时间轴上比。</p>
+<p>我自己更在意的是另一件事：这一周里，没有一个机构能代表比特币说「我们打算怎么做」。NSA 的敦促对象是「国家安全系统」，那是一个有清单的东西。比特币不在一份清单上，它没有一个能被指认的责任主体。</p>
+<p>一个没有发言人的网络，在一场需要公开表态的危机里，只能靠一堆互不隶属的个人零散发言来充当发言人。Vitalik 批评 vagueposting，说的是以太坊社区的事；Jameson Lopp 说恐惧跑在证据前，说的是比特币社区的事；CZ、Saylor、Winklevoss 兄弟说「不必恐慌，这是准备号召不是被攻破」，说的是各自公司的事。这些话加在一起，也不能构成一个官方立场，因为它们本来就不是。</p>
+<h2>三、沉睡地址：恐慌在链上留下的形状</h2>
+<p>12 月 3 日最有信息量的一条链上新闻，恰恰是各家媒体报得最不一致的一条。</p>
+<p>CoinDesk 的标题是：四个「中本聪时代」钱包在 NSA 量子警报后各转出 50 BTC，休眠近 17 年。按这个口径，总量是 200 BTC。</p>
+<p>Cointelegraph 的标题是：量子恐惧升温，800 BTC 在休眠近 17 年后移动。正文写的是 Whale Alert 标记了 16 个各持 50 BTC 的地址。按这个口径，总量是 800 BTC。</p>
+<p>Decrypt 的标题是：中本聪时代的比特币醒了，史上最老的休眠币发生移动。正文写的是周四有价值 4,700 万美元的早期挖矿奖励移动。</p>
+<p>三个数字：200 BTC、800 BTC、4,700 万美元。</p>
+<p>做个最简单的除法。4,700 万除以 800 约等于 58,750 美元一枚；4,700 万除以 200 约等于 23.5 万美元一枚。当天 BTC 的价格区间是 52,000 到 58,000 美元左右（各家报价略有差异，盘中低点一度到 52,000 附近）。</p>
+<p>所以 4,700 万美元对应的是约 800 BTC，也就是 16 个地址那个口径。CoinDesk 的「四个钱包」很可能是报道时点上已确认的一批，不是全部。这条我没能追到一手确认，只能说从算术上看，800 BTC 这个量级是站得住的。</p>
+<p>这个技术性的小分歧，恰好是整篇文章的缩影：一个可核对的数字，在三家媒体的头条里给了三个版本，而市场的反应是按最大的那个版本走的。</p>
+<p>但真正让我停下来的是 Decrypt 那篇稿子的最后一句：Galaxy Research 发现这批钱包之间有一个共同联系，而这个联系和 AI 的进展毫无关系。</p>
+<p>这句话把「知情者的预防性调整」这个解释打了个折。如果这些地址真的属于同一个早期实体（多方推测是同一个早期矿工或矿池），那么同一天集体移动最省事的解释不是「他怕量子计算机」，而是「他在做一次早就该做的资金整理」——比如把 P2PK 的币转到新格式，比如准备托管，比如遗产规划，比如任何一件和量子无关的事。</p>
+<p>我不能确定是哪一个。但有一点可以说清楚：为什么这批地址会成为量子叙事的最佳素材。</p>
+<p>早期比特币的 P2PK 输出，把公钥直接写在链上。今天常用的 P2PKH 和隔离见证地址，公钥要到花费时才暴露。这个区别在量子威胁模型里是决定性的——如果量子计算机能解离散对数，那么公钥已经暴露的地址，在被花费之前就是可攻击的；而公钥尚未暴露的地址，必须等到花费那一刻才暴露，攻击窗口只有几分钟到几小时，而且要抢在交易被打包之前。</p>
+<p>所以「数百万枚币暴露在已泄露公钥下」这个说法并不夸张，但它描述的是一个<strong>存量问题</strong>，不是一个<strong>增量问题</strong>。这堆币已经在那里十几年了，它们暴露的风险没有在今天早上突然变大——变大的只是人们对这个风险的注意力。</p>
+<p>而持有这批币的人，恰好是对「私钥可能在某天失效」这件事最敏感的一批人。他们不是投机者，他们是十六年没动过仓的人。他们对这条链的理解，比大多数做量化的人深。</p>
+<p>这就产生了一个有意思的推论：如果这批人真的因为量子风险而移动资金，那它是最强的知情信号；如果他们只是因为整理资金而移动，那它什么信号都不是。两种情况的链上表现完全一样，而外部观察者没有办法区分。</p>
+<p>我认为这正是这一周恐慌的真正来源。不是威胁本身，是<strong>我们没有办法从链上读出意图</strong>。一条透明的链，在最需要它传递信息的时候，传出来的全是噪音。</p>
+<h2>四、60 美元到 3 美元：真进展在成本曲线上</h2>
+<p>如果这一周只读一条新闻，我建议读 12 月 1 日 Fireblocks 那篇，而不是 12 月 3 日崩盘那篇。</p>
+<p>技术内容是这样的：Fireblocks 的研究员 Oren Yomtov 做了一套开源的抗量子签名方案（PQB），把一笔抗量子比特币交易的成本从大约 60 美元压到大约 3 美元，达到 NIST 的后量子基准，而且不需要修改比特币的共识规则。</p>
+<p>三个要素，每个都重要。</p>
+<p>第一，60 美元降到 3 美元，降幅 95%。这个数字和 Cointelegraph 第二天那条「Fireblocks 声称抗量子比特币计算成本降低 95%」对得上。它之所以重要，是因为在这之前，抗量子签名在比特币上的实际问题不是「做不到」，是「太贵」——后量子签名体积大得多，链上手续费按字节算，一笔交易几十美元，意味着这个方案在经济上只能给大额转账用，日常支付根本用不了。3 美元这个数字，第一次把这个方案拉进了「可以用」的区间。</p>
+<p>第二，达到 NIST 的后量子基准。这意味着用的不是自创的密码学，是被标准化过的假设。这一条比成本降幅更重要，因为它把方案从「有意思的实验」变成了「可以放进产品路线的候选」。</p>
+<p>第三，不需要修改共识规则。这是最关键的。前面说过，比特币改共识要过三道闸，任何一道都能拖两三年。一个不需要改共识的方案，绕开了整个治理流程。</p>
+<p>但必须把这个「绕过」说清楚，因为它有代价。Cointelegraph 在 12 月 2 日的报道里加了两条限定：方案未经审计；用户必须把交易直接提交给愿意打包的矿工。</p>
+<p>第二条限定被大多数转载漏掉了，但它是整个方案的阿喀琉斯之踵。所谓「提交给愿意打包的矿工」，意思是这笔交易不能走普通的公开内存池，得走带外通道找特定矿工。这就不叫「无需许可」了。它把一个协议层的性质，换成了一个商业关系：你得先找到一个愿意配合的矿工。</p>
+<p>所以严格说，Fireblocks 解决的是成本问题，没有解决可用性问题。它证明了抗量子交易在技术上便宜了，但没有证明它在无需信任的前提下便宜了。</p>
+<p>同一周里，市场对这个区别的反应很有意思。</p>
+<p>Zcash 的 Bonsai 签名方案拿到了广泛共识，12 月部署，ZEC 在比特币崩盘的同一天涨 17%。Starknet 宣布抗量子 L1，目标 2027 年 Q1，STRK 单日涨超 40%，同时还宣布 Nikita Bier 加入。Algorand 在崩盘日逆势两位数上涨。反过来，Coinbase 和 Strategy 的股价跟着比特币一起跌，Strategy 那天比特币触及了 2023 年 3 月以来的实现价格。</p>
+<p>资金在做什么，从这组对比里能读出来：它在区分「有可交付工程方案的链」和「只有抗量子叙事的链」。Zcash 和 Starknet 涨，不是因为它们更安全，是因为它们能在几周或几个季度内拿出一个能被验证的东西。比特币跌，不是因为它更不安全，是因为它拿不出时间表。</p>
+<p>这个区分标准很冷酷，但我认为它是对的。密码学这件事上，「我们正在研究」和「下个月部署」之间的距离，比「有没有被威胁」重要得多。</p>
+<h2>五、迁移的非对称成本</h2>
+<p>现在说这一周最容易被忽略的一层：同样一次密码学迁移，在有主体的网络和无主体的网络上，成本结构完全不同。</p>
+<p>在以太坊上，这是一次工程排期。基金会有安全团队可以翻倍，有研究者可以选算法，有命名升级可以装变更，有测试网日期可以对齐客户端。这些机制的存在，不保证迁移会顺利，但保证了一件事：<strong>如果迁移失败，你知道该问谁。</strong></p>
+<p>在比特币上，这是一次社会协调。没有机构可以宣布截止日期，没有主体可以承诺资源，没有发言人可以对 NSA 的敦促作出回应。所有推进都来自互不隶属的团队：Blockstream 做 SHRINCS+，Fireblocks 做 PQB，Localhost 做保留钱包特性的签名方案，核心开发者做 BIP 审阅。</p>
+<p>关于这种结构，常见的说法有两个：夸它抗俘获，嫌它慢。我认为这两个说法一个被高估了，另一个也没说到点上。</p>
+<p>被高估的优点是不容易被单点俘获。确实，没有一个机构能强迫比特币改密码学，这在防御监管压力时是优势。</p>
+<p>被低估的优点是多路径并行。这一周里至少有四种抗量子签名方案在同时推进，各自基于不同假设。在单一主体主导的迁移里，选错算法是系统性风险；在多路径并行的结构里，选错一次的代价小得多。以太坊 11 月 25 日选定 Keccak-256 是一次收敛，收敛提高了效率，也提高了单点错误的代价。The Block 的报道里那句「尽管它的证明速度比 BLAKE3 慢」，就是这个代价的注脚。</p>
+<p>被低估的缺点，是<strong>没有人对总进度负责</strong>。四套方案并行，谁来判定哪一套该进主网？谁来协调客户端之间的兼容？谁来告诉一个持有十万枚币的托管方「你该在什么时候准备好什么」？</p>
+<p>这一周里，回答这个问题的不是开发者，是 Coinbase。</p>
+<p>12 月 3 日，Coinbase 宣布 Code Red，CEO Brian Armstrong 下令员工加速后量子防护，同时明确说客户资产没有来自近期发现的即时威胁。同一天早些时候，Coinbase 和 Bitget 已经在呼吁行业继续测试密码学防线。</p>
+<p>这件事的性质值得说清楚。一家交易所宣布 Code Red，不是协议层的行为，是商业机构的行为。它改变不了比特币的密码学，但它能做三件协议层做不到的事：第一，给自己的托管资产加一层独立于协议的防护；第二，用客户资产安全需求向上游施压；第三，给市场提供一个「有人在负责」的信号。</p>
+<p>我认为第三件事被严重低估了。12 月 3 日那天，真正止住跌势的不是任何一份技术文档，是几条「不必恐慌」的表态和一份「1 月底前提案」的承诺，加上 Coinbase 的 Code Red。这三样东西的技术含量都很低，但它们填上了一个技术无法填补的洞：<strong>在治理真空里，人们需要知道有人在做决定。</strong></p>
+<h2>六、治理真空会被谁填上</h2>
+<p>回到标题那个问题：谁有资格决定比特币的密码学未来。</p>
+<p>这一周给出了三个候选答案，我一个一个说。</p>
+<p><strong>第一个候选：核心开发者的事实主导。</strong></p>
+<p>这是最符合直觉的答案。比特币核心开发者写代码、审 BIP、维护客户端，事实上决定了哪些变更有可能进入网络。12 月 3 日那份「2027 年 1 月底前提案」的承诺，就是这种事实权力的直接体现——媒体去问的不是某个机构，是「核心开发者」。</p>
+<p>但这个答案有个结构性缺陷：他们的权力是<strong>否决权，不是决定权</strong>。他们可以让一个提案永远停在审阅阶段，但没有办法让一个提案必然上线。矿工可以不打信号，节点可以不升级。所以严格说，核心开发者手里握的是「不让什么发生」的权力，不是「让什么发生」的权力。在需要主动推进的场景里，这种权力是不够用的。</p>
+<p><strong>第二个候选：矿工信号的实际否决。</strong></p>
+<p>这是最容易被忽略的答案。矿工在软分叉激活里握有关键一票。如果抗量子迁移需要软分叉（多数方案需要），矿工的配合就是必要条件。</p>
+<p>但矿工的利益函数在这里有个微妙的错配。抗量子签名体积更大，意味着同样的区块空间能装的交易更少——这对矿工的手续费收入是负面的。一个理性的矿工，在没有外部压力的情况下，没有动力主动支持一个降低自己收入的变更。</p>
+<p>这个错配在这一周里没有爆发，因为还没走到那一步。但它会在 BIP 进入激活阶段时爆发。</p>
+<p><strong>第三个候选：风险承担者的倒逼。</strong></p>
+<p>这是这一周实际发生的事，也是我认为最值得关注的。</p>
+<p>顺序是这样的：NSA 发警告 → 市场崩盘 → Coinbase 宣布 Code Red → 核心开发者承诺时间表。注意因果方向，不是技术成熟推动了监管关注，是市场事件推动了机构响应，机构响应又反过来给开发者施压。The Block 在 12 月 3 日那篇报道里写得很直白：分析师敦促比特币开发者尽快就如何升级网络达成一致。</p>
+<p>也就是说，在这条链上，推动密码学迁移的力量不来自技术共同体，来自<strong>持有资产的人</strong>。</p>
+<p>这个机制在短期内很有效——Coinbase 那种量级的托管方一旦把客户资产安全当成第一优先级，它的话语权比任何一篇 BIP 都大。但它有个长期问题：风险承担者的利益和网络的中立性不总是一致。托管方要的是可控、可审计、可向监管解释；网络要的是无需许可。当托管方成为实际决策者时，迁移方案会倾向于前者。</p>
+<p>这一周已经能看到这个倾向的苗头。Fireblocks 的方案「必须提交给愿意打包的矿工」，这个设计对托管方是优点（可控），对无需许可性是缺点。一个纯粹由风险承担者推动的迁移，会天然偏好这类方案。</p>
+<p><strong>我的判断是：这三条路径不会互相取代，会叠在一起。</strong> 核心开发者提供技术合法性，矿工提供激活条件，托管方提供时间压力。三者缺一，迁移就走不完。而当三者冲突时，最终拍板的不会是任何一方，是<strong>时间</strong>——威胁变成现实的那一天，所有争论都会结束，但那时也来不及了。</p>
+<p>这也解释了为什么这一周最值得记住的不是崩盘，是那个独立成立的披露小组。一批顶尖密码学家在 11 月 29 日自己组队，明确不是任何 AI 公司设立的，这件事的性质是：<strong>当正式治理结构缺位时，非正式的治理机构会自发长出来。</strong> 它没有法定权力，没有预算，没有章程，但它做的事情——判断一个密码学结果是否真的构成威胁、以及该怎么披露——恰好是这个生态最缺的那一环。</p>
+<p>Anthropic 的工程师把这个组推到公众视野里，而不是由 Anthropic 宣布成立这个组，这个细节很重要。它说明连发起方都清楚：这件事的合法性不能来自一家公司。</p>
+<h2>四个可以自己核对的信号</h2>
+<p>往后看，这一周留下的不是一个结论，是四个可以直接查证的观察点。</p>
+<p><strong>一、1 月底的那份提案，会不会给出激活机制而不只是算法。</strong></p>
+<p>「提出提案」和「给出激活路径」是两件事。如果 2027 年 1 月底公布的东西只有算法选型和实现，没有说明走软分叉还是硬分叉、信号阈值多少、激活时间窗口多长，那它离可执行还很远。反过来，如果激活机制一并给出，说明开发者已经在替矿工和节点运营者做前期协调了——那是治理能力的一次实质提升。</p>
+<p><strong>二、Fireblocks 那条「提交给愿意打包的矿工」的限定，会不会被工程化解决。</strong></p>
+<p>这是判断抗量子方案能不能进入日常使用的关键。如果出现一个不需要带外通道、能在公开内存池里正常打包的抗量子签名方案，成本曲线和可用性曲线才算真正交汇。目前 3 美元这个数字是真实的，但它的前提条件是商业关系，不是协议性质。</p>
+<p><strong>三、Coinbase 的 Code Red 会不会变成行业标准动作。</strong></p>
+<p>一家交易所的 Code Red 是表态。如果接下来几个月里，主要托管方陆续公布各自的抗量子迁移时间表，并且这些时间表互相之间能对上，那就意味着一个事实上的行业治理层在形成——它不在协议里，但它会在协议之外先把标准定下来。Binance、Kraken、BitGo 之后的公开表态值得盯。</p>
+<p><strong>四、以太坊 2028 年底那个截止，会不会被自己推迟。</strong></p>
+<p>以太坊已经把截止时间提前过一次（从更晚提到 2028 年底），提前是容易的，守住是难的。11 月 27 日开发者讨论的那个问题——后量子准备是否应该压过 Hegotá 里的其他提案——是这个截止时间的第一个真实压力测试。如果后量子被排到其他提案后面，2028 年底这个数字就要重新读。这个信息会出现在下一次 ACD 会议记录里，是公开的。</p>
+<p>最后说一句我自己的看法。</p>
+<p>这一周里被引用最多的说法是「量子威胁还很远」。我认为这句话是对的，但它回答的不是真问题。真问题是：<strong>当威胁真的到来时，这个网络需要多长时间才能完成迁移？</strong> 而这个问题的答案，在 12 月第一周被估算出来了——从「提出提案」到「完成升级」，按最乐观的治理流程算，两到三年；按比特币历史上的实际经验算，更长。</p>
+<p>量子计算机什么时候到来，我不知道，也没人有资格给出确定答案。但两到三年这个迁移周期是已知的。这两条时间线哪一条先到，才是真正该被定价的东西。</p>
+<p>而市场在 12 月 3 日定价的，是「我们连这两条时间线都没有人在管」这件事。</p>
+<hr />
+<p><strong>信息来源</strong></p>
+<ul>
+<li>比特币量子安全挑战延伸至跨链桥、托管方与数百万枚币（CoinDesk，2026.11.22）：<code>coindesk.com/tech/2026/11/22/bitcoin-s-quantum-security-challenge-extends-to-bridges-custodians-and-millions-of-coins</code></li>
+<li>Google Willow 量子处理器在四比特协调游戏中突破经典上限（Decrypt，2026.11.22）：<code>decrypt.co/383743</code></li>
+<li>约 720 亿美元 ETH 位于受未来量子攻击威胁的钱包（CoinDesk，2026.11.23）：<code>coindesk.com/markets/2026/11/23/ethereum-wallets-holding-usd72-billion-eth-are-under-threat-of-a-future-quantum-attack</code></li>
+<li>Base 将量子安全列为 2027 优先事项（Cointelegraph，2026.11.23）：<code>cointelegraph.com/interview/base-quantum-security-2027-priority-regulators-warn-risks</code></li>
+<li>以太坊基金会协议安全团队翻倍，称 AI 风险比量子更紧迫（The Block / Decrypt，2026.11.24）：<code>theblock.co/news/ecosystems/2026-11-24-ethereum-foundation-doubles-protocol-security-team-calls-ai-a-more-urgent-risk-than-quantum-445497</code></li>
+<li>以太坊基金会研究者为后量子升级选定唯一哈希 Keccak-256（The Block，2026.11.25）：<code>theblock.co/news/ecosystems/2026-11-25-ethereum-foundation-researchers-pick-one-hash-to-rule-them-all-for-post-quantum-upgrade-446125</code></li>
+<li>以太坊抗量子截止时间提前至 2028 年底（Decrypt Morning Minute，2026.11.25）：<code>decrypt.co/383945</code></li>
+<li>欧盟提议 547 亿美元 AI 与量子基金（CoinDesk / Cointelegraph，2026.11.25）</li>
+<li>计算机科学家称 AI 实验室可能持有未公开的密码学「重磅炸弹」（Cointelegraph，2026.11.26）</li>
+<li>Zcash 开发者要求迁移约 3 亿美元、占供应量 2% 的旧 Sapling 池资金（CoinDesk / Cointelegraph / The Block，2026.11.26）：<code>theblock.co/news/ecosystems/2026-11-26-the-time-to-prepare-for-a-cryptographic-breakthrough-is-before-it-happens-...-447000</code></li>
+<li>K33：AI 数学突破重启比特币安全担忧，但实际威胁未经证实（The Block / Decrypt，2026.11.27）：<code>theblock.co/news/ecosystems/2026-11-27-...-k33-447549</code></li>
+<li>以太坊开发者将 Glamsterdam Hoodi 测试网定于 12 月 15 日，并讨论后量子优先级（The Block，2026.11.27）：<code>theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051</code></li>
+<li>顶尖密码学家组成密码学事件审查组，非由 Anthropic 设立（CoinDesk / The Block，2026.11.29）：<code>theblock.co/news/ecosystems/2026-11-29-leading-cryptography-researchers-launch-group-for-disclosing-cryptographic-breaks-447622</code></li>
+<li>Nadim Kobeissi：Anthropic 结果真实且重大，但不涉及 RSA、不威胁当前部署的比特币与以太坊（The Block / Decrypt，2026.11.30）</li>
+<li>Localhost 提出保留钱包特性的抗量子签名方案（CoinDesk / Decrypt，2026.11.30）：<code>decrypt.co/384286</code></li>
+<li>LayerZero 开发基于哈希的证明器，为 Zero 网络增加第二条后量子路径（The Block，2026.11.30）</li>
+<li>Tom Lee 的 Bitmine 以「加密可能被破解」为由增持 1,250 万美元 ETH（Decrypt，2026.11.30）：<code>decrypt.co/384260</code></li>
+<li>Anthropic 发布四篇密码学论文，自称「a complete nothingburger」（The Block，2026.12.01）：<code>theblock.co/news/ecosystems/2026-12-01-a-complete-nothingburger-...-448218</code></li>
+<li>以太坊研究者称该发现印证比特币押注哈希的正确性（CoinDesk，2026.12.01）</li>
+<li>Blockstream 研究者预计 2027 年提出抗量子比特币提案，SHRINCS+（Cointelegraph，2026.12.01）</li>
+<li>Fireblocks 将抗量子比特币交易成本从约 60 美元降至约 3 美元，达 NIST 基准、无需修改共识规则（Decrypt / The Block，2026.12.01）：<code>decrypt.co/384288</code></li>
+<li>Fireblocks 方案未经审计、须提交给愿意打包的矿工（Cointelegraph，2026.12.02）</li>
+<li>NSA 敦促加速迁移 CNSA 2.0（The Block / Cointelegraph / Decrypt，2026.12.02）：<code>theblock.co/news/ecosystems/2026-12-02-nsa-urges-faster-post-quantum-shift-...-449534</code></li>
+<li>比特币因一份未说明哪些系统有风险的密码学警告下跌（CoinDesk，2026.12.03）：<code>coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk</code></li>
+<li>四个中本聪时代钱包各转出 50 BTC（CoinDesk，2026.12.03）；Whale Alert 标记 16 个各 50 BTC 地址、合计 800 BTC（Cointelegraph，2026.12.03）；早期挖矿奖励 4,700 万美元移动、Galaxy Research 发现与 AI 无关的共同联系（Decrypt，2026.12.03）：<code>decrypt.co/384507</code></li>
+<li>比特币单日跌 15%、清算超 20 亿美元（The Block，2026.12.03）：<code>theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627</code></li>
+<li>比特币触及 2023 年 3 月以来实现价格，Strategy 与 Coinbase 股价重挫（The Block，2026.12.03）</li>
+<li>Vitalik 批评 AI 威胁密码学议题上的「vagueposting」（Decrypt，2026.12.03）：<code>decrypt.co/384466</code></li>
+<li>Jameson Lopp：比特币的量子恐惧跑在证据前面（CoinDesk，2026.12.03）</li>
+<li>CZ、Saylor、Winklevoss 兄弟称「无需恐慌，这是准备号召而非被攻破」（The Block，2026.12.03）</li>
+<li>Anthropic、Google、Microsoft 等八家科技公司联署支持加速后量子标准（Cointelegraph，2026.12.03）</li>
+<li>Coinbase 宣布 Code Red，Armstrong 称客户资产无即时威胁（Cointelegraph / Decrypt，2026.12.03）：<code>decrypt.co/384535</code></li>
+<li>比特币核心开发者承诺 2027 年 1 月底前提出量子修复提案（CoinDesk，2026.12.03）：<code>coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027</code></li>
+<li>Solana 将抗量子恢复密钥定于 2027 年 3 月，Injective 计划采用 NIST 标准化格密码（Cointelegraph，2026.12.03）</li>
+<li>Starknet 抗量子 L1 目标 2027 年 Q1，STRK 单日涨超 40%（Cointelegraph / The Block，2026.12.03）</li>
+<li>Zcash Bonsai 签名方案确认 12 月部署，ZEC 逆势涨 17%（Decrypt，2026.12.03）：<code>decrypt.co/384534</code></li>
+<li>加密股大跌、网络安全与量子计算股上涨（Cointelegraph，2026.12.03）</li>
+<li>OpenAI 与 Anthropic 未攻破 RSA，RSA-2048 完好（Decrypt，2026.12.03）：<code>decrypt.co/384540</code></li>
+</ul>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/chain-reversal-boundary-2026.html">🔗 一条链能被改几次</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-equity-three-routes-2026.html">🏛 代币化美股的三条路线</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-freeze-moat-pricing-2026.html">❄ 冻结的定价</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_技术与政策动态15条.html">📋 本期技术与政策动态 15 条</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_稳定币与AI代理支付动态梳理.html">💸 稳定币与 AI 代理支付梳理</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-11-21_2026-12-04_深度选题提纲.html">🗂 本期深度选题提纲</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
