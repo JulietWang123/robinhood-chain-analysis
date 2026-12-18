@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 成为密码学攻击面</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">#AI密码分析</span><span class="tag">#后量子密码学</span><span class="tag">#椭圆曲线</span><span class="tag">#研究准入</span><span class="tag">#Ledger</span><span class="tag">#链上数据</span>
+            </div>
+            <h1 class="article-title">AI 成为密码学攻击面</h1>
+            <p class="article-subtitle">限制研究能替代修补曲线吗</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年12月18日</span>
+                <span class="meta-sep">·</span>
+                <span>约 7,639 字 · 阅读约 19 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>本文依据 2026 年 12 月 7 日至 12 月 18 日的公开报道整理，所有引用都标注来源与报道发布日。
+所有时间均为报道发布日（UTC）。
+凡是我没能追到一手确认的，文中会明确标出。</p>
+</blockquote>
+<div class="lead-block"><strong>核心结论：</strong> 12 月这一轮「椭圆曲线有严重弱点」的说法，和 12 月 7 日 NSA 想给 AI 密码学研究设安全许可，是同一件事的两端——造出攻击的门槛正在被模型往下拉，于是「限制谁能做这个研究」被当成一种政策工具。这道工具绕不过一个副作用：被暂停的研究里，有相当一部分本身就是修补曲线的活。眼下真正能分出优先级的其实是另一条线：实现层的漏洞已经发生过、已经造成损失，算法层的攻击目前只有成本估算没有时间表。把这两层混着谈，是这个月最常见的误判。</div>
+<p>要说明的是，本文不讨论「网络里没有官方发言人时密码学决策权落在谁手里」这个治理结构问题——那部分在另一篇里已经写过。这里问的是反方向的一句：当治理本身缺位，而造出攻击的能力正在向个体扩散，新的政策工具会长成什么样。</p>
+<h2>引言：一份没人签字的名单，和一种新出现的手段</h2>
+<p>12 月 8 日早上，我先看到的是 The Block 转纽约时报的那条：Anthropic 和 OpenAI 发现椭圆曲线密码学存在「严重」弱点。同一篇里有一句话很容易被读到末尾就滑过去——严重性当时还没有确定。当天晚些时候 Decrypt 补的细节更具体：出问题的是「较弱版本的椭圆曲线密码学」，不需要量子计算机就能利用，但严重程度和到底影响哪些曲线，都还不清楚。</p>
+<p>这两条放在一起，本身就构成一个不好收场的局面。有人在 12 月 8 日就知道了一件可能影响加密产业的事，但没人能告诉你那条曲线是哪条。偏偏就在前一天，12 月 7 日 Cointelegraph 发了一篇 BN254 的解释性报道，提到数十个加密协议、网络和开发工具此前或当前都在某种程度上依赖 BN254。曲线没被点名，意味着这些依赖方连自己是否在名单里都判断不了。这不是保密工作做得好的表现，这是披露还没到可以定性的阶段。</p>
+<p>而同一天，另一条新闻的级别其实更高：NSA 在考虑对 AI 驱动的密码学研究设限制，而按路透社的转述，Google、OpenAI 和 Anthropic 已经应 NSA 的要求暂停了某些密码学研究。Decrypt 把这件事的定位说得更直接——这会是 1990 年代以来美国对密码学最严格的一轮约束。</p>
+<p>一边是「模型在没被允许的情况下逼近了一项基础密码学结果」，一边是「行政上把这条研究路径先按住」。这个月所有其他新闻，都挂在这两端之间。</p>
+<h2>一、同一天的两组数字，说的不是同一件事</h2>
+<p>12 月 9 日出现了两条报道，常被并列引用。Google 的研究者给出一个量子攻击场景：用联网的量子计算机在 21 秒内恢复一个比特币私钥。Decrypt 的标题写的是 13 台，Cointelegraph 的标题写的是最多 37 台。</p>
+<p>我得承认，这两个数字差得不小，而我没办法把它抹平。两篇报道都只是转述结论，没有给出 13 与 37 分别对应什么场景参数——是「够用的最低规模」还是「上限情形」，我没追到一手确认。我能确认的是两条报道里都出现的那句限定语，而且这才是重点：所需硬件目前不存在。Decrypt 的标题甚至直接把「但有个大前提」写进了标题里。</p>
+<p>把这两条放在 12 月 8 日「不需要量子计算机」的声明旁边，会得出一个听起来很刺耳的对比：</p>
+<ul>
+<li>12 月 8 日那一组，是<strong>不需要</strong>量子计算机的椭圆曲线弱点，但严重性未定、受影响曲线未点名、也没有可复现的公开方法；</li>
+<li>12 月 9 日那一组，是<strong>需要</strong>量子计算机的椭圆曲线攻击，硬件不存在，场景参数只在研究者的假设里成立。</li>
+</ul>
+<p>理论层面，它们指向的是同一个攻击面——椭圆曲线离散对数问题。工程层面，它们的门槛差了十几个数量级，一个是「研究者把攻击复杂度降下来了」，另一个是「你得先把还不存在的机器造出来」。这两件事被混在一起读，是这个月最大的误判来源。</p>
+<p>我一开始也以为是两条互相削弱的新闻：一家说「不用量子机也能破」，另一家说「用量子机要 13 台」。后来才反应过来，它们根本不构成反驳关系，因为它们量的东西不是同一个。</p>
+<p>12 月 16 日又来了两条，把「不需要量子计算机」这条线拉得更长。Decrypt 的报道说，一位清华研究者用 OpenAI 的 GPT-6.3 Astra（原文拼写如此）提出了针对比特币所用密码学的攻击，明确不需要量子计算机，但速度仍然慢于现有的攻击方法。同一天 The Block 报道的是一篇「主要由 OpenAI 的 Codex 生成」的研究，声称在破解比特币使用的椭圆曲线密码学上取得理论进展，但方法仍不实用。Cointelegraph 的处理方式是强调它是经典算法，没有实际捷径，同时指出它动摇了长期以来的安全假设。</p>
+<p>这里有件事我没能确认：这三家处理的到底是不是同一份材料。The Block 说是 Codex 生成的，Decrypt 说是清华研究者用 GPT-6.3 Astra 做的工作，署名主体不一样。我不能断言它们是一篇论文的三种表述，所以文中分开对待。</p>
+<p>但方向是一致的。从 12 月 8 日到 12 月 16 日，短短八天里出现了至少三组「不需要量子计算机、在理论层面逼近椭圆曲线」的结果。它们的共同结构是：<strong>理论上有推进，工程上不能用，严重性待定</strong>。这套描述在未来一段时间里大概会反复出现，被反复误读成「密码学要完」或者「纯属学术噪音」——两种读法都不对。</p>
+<p>顺手把一个我读到时就觉得站不住的推论摆出来。12 月 17 日 Decrypt 的 Morning Minute 提到，尽管有这些发现，比特币隔夜还涨了 4%。有人拿这个数字说「市场用脚投票，说明没事」。这个说法站不住：12 月 7 日 Decrypt 的 Morning Minute 里写得很清楚，上一轮下跌很大程度上就是被「密码学被破」的传闻带下去的。同一条传闻，一周内先让价格崩一轮，又让价格涨 4%，说明它定价的是情绪而不是技术评估。用币价判断攻击严重性，两头都不靠。</p>
+<h2>二、成本估算是这一段里唯一能定量的东西</h2>
+<p>整个 12 月，围绕椭圆曲线的所有说法里，唯一给出了数字、且数字被具名引用的，只有一项。</p>
+<p>12 月 10 日，密码学家 Nadim Kobeissi 给出了成本区间：一次这样的椭圆曲线攻击，代价「数亿到数十亿美元」。他的结论是，这个数字超出了普通攻击者的能力范围，但落在国家级行为体能够承受的区间内。</p>
+<p>这个数字为什么重要，我得说清楚。它不是「有没有攻击」的答案，它是「谁付得起」的答案。如果攻击只需要几千美元的算力和一张显卡，那「限制研究准入」这种手段从一开始就是空转的——能力早已扩散，闸门关不上。Kobeissi 的估算把威胁从「全民可破」拉回了「非国家级不可」，这反而让「限制研究」在逻辑上第一次变得有意义：既然造出攻击的门槛还没有低到人人可及，那么在门槛上设一道闸，理论上能挡一点东西。</p>
+<p>我怀疑很多人在读这条新闻时把方向读反了。一个「数亿到数十亿美元」的报价，听起来像是放松警惕的理由——太贵了，没人做得到。但从政策角度它恰恰是收紧的理由：一个有能力被看见、却又不至于扩散到个人的威胁，正好落在可以由行政手段处理的那一格里。如果它便宜到个人可做，行政手段根本无从下手；如果它贵到没人能做，也没必要设闸。</p>
+<p>在成本数字确定之后，防守方的选择空间其实被压缩成了两个：</p>
+<ul>
+<li><strong>换曲线</strong>：把老曲线换掉，或者把签名方案换掉。比特币开发者在 12 月 8 日提的那套高层设计就是这个路子——两套新签名方案，主推 SHRINCS，并把 P-521 椭圆曲线保留为一个降低采用阻力的选项，还加了一个「绊线」，一旦相关椭圆曲线被破，就用它禁用其中一套方案。这套设计里最耐人寻味的就是那个绊线：设计者自己承认他们不确定这些曲线会不会被打穿，所以提前埋了应急开关。</li>
+<li><strong>缩短能做出攻击的人的名单</strong>：不动算法，动人的准入。NSA 的安全许可、Anthropic 的禁令，都属于这一格。</li>
+</ul>
+<p>Vitalik Buterin 在 12 月 15 日推的 160 位目标，横在两者之间。他说以太坊应该追求至少 160 位的安全强度，因为 AI 会让密码学标准的攻破变容易，而 128 位可能撑不到未来；The Block 记下了他的一句限定——超过 160 位是「过度杀伤」，而且会迫使网络改变地址格式。也就是说，他把「换参数」和「不改地址格式」这两个约束同时摆上了桌。他用的说法是「把创可贴一把撕掉」，这个措辞里既有动作的决心，也有承认现在这层是创可贴的意思。</p>
+<p>而 The Block 在报道这一提案时，标题里用了「AI 免疫」这个词——「使网络对 AI 免疫」。这是「缩短名单」那条路的极端形态：不去做无限加固，而是把安全裕度设到 AI 一时半会儿够不着的刻度上。同一个词在 12 月 15 日也出现在 Cointelegraph 的报道里。我对这个词保持一点保留：160 位是一个对计算难度的断言，而「免疫」是一个对未来的断言，两者的证据强度不一样。把它当目标值读没问题，当保证读就过头了。</p>
+<h2>三、研究准入：NSA 想给 AI 密码学研究加一道行政门槛</h2>
+<p>把 12 月 7 日这条读细一点，它其实包含两层。</p>
+<p>第一层是许可：NSA 在考虑给 AI 密码学研究设安全许可要求，Decrypt 的定性是 1990 年代以来美国对密码学最严格的约束。第二层是事实：Google、OpenAI、Anthropic 已经应 NSA 的要求暂停了某些密码学研究。第二层比第一层重得多——这说明管制动用的不是将来时的立法，而是当下就生效的「要求」，而且三家前沿实验室都配合了。</p>
+<p>为什么说这是新手段，得从它的逻辑找。出口管制的思路是管能力的流向：谁把什么技术卖给谁。它处理的是已经存在的技术在被转移时的风险。而这次要管的是<strong>尚未产生</strong>的东西——研究过程本身。基础研究不做成品，不做交付，只产出论文和一个理解。把许可制度套在它上面，等于要求研究者先证明自己有资格「知道」，再决定他能不能「发现」。</p>
+<p>这个逻辑搬到密码学上尤其别扭，因为密码学研究的产出是双面的。同一篇论文里的同一个方法，正着用是找漏洞，反着用是补漏洞。Anthropic 在 12 月 8 日宣布禁止用 Claude 开发新的破解密码学方法，随后 12 月 9 日 Cointelegraph 补充说明，限制同样适用于经过审查的安全专业人士。这条补充很关键：如果连已经被认证的安全研究者也要受限，那么闸门挡的就不再只是恶意行为体，还有防守方自己。</p>
+<p>代价必须写明白。被暂停的这批研究里，有相当一部分正是修补曲线的工具——用来检查现有实现是否安全、用来评估某个候选方案够不够硬、用来提前发现某个参数设置的问题。把这类研究按住，短期内曲线不会因为被研究而变安全，长期的修补速度反而会慢下来。而且这个代价是隐性的：它不会以「某天某人攻破了什么」的方式显现，只会以「某个修补本来该在 2026 年底做完，结果 2027 年还没开始」的方式显现。这类损失很难追责，也几乎不会出现在事后复盘里。</p>
+<p>还有一个容易被忽略的时序问题。NSA 的动作发生在 12 月 7 日，而「Anthropic 和 OpenAI 发现了严重弱点」的报道是 12 月 8 日。这中间不存在因果关系可以下断言——我没有任何材料能说明 NSA 的动作是为了应对 12 月 8 日那个发现，也不能反过来说那个发现是因为研究被限制才浮出水面。能说的只是这两件事在同一周内发生，且都指向同一个方向：模型参与密码学研究这件事，已经越过了「学术界内部事务」的边界，进入了国家安全议题。</p>
+<p>12 月 10 日 CrowdStrike 的那条报道，是另一侧的注脚。它提到一个叫 Artex 的免费 AI 工具，被一个与中国有关联的组织用来在约 60 个国家攻击约 290 家机构，时间跨度从 10 月起。这条新闻讲的攻击对象是企业，不是密码算法本身，可它给「AI 让攻击门槛下降」这个说法提供了一个可量化的样本。当免费工具都能把一个组织的能力放大到 290 家机构的规模，讨论「谁有资格研究密码学」时只盯着前沿实验室，覆盖面显然不够。</p>
+<h2>四、企业自律能不能替代准入：Anthropic 的禁令边界在哪里</h2>
+<p>12 月 8 日 Anthropic 宣布，禁止用 Claude 开发新的破解密码学方法。这条禁令出现在它自己参与「发现 ECC 弱点」的报道同一天，时机上很难说是巧合。</p>
+<p>我真正关心的是这条禁令的边界画在哪。用模型去读一份已发布的密码学论文、找出其中的错误，算不算「开发新的破解方法」？用模型扫描一个钱包软件的随机数生成器、发现它输出的随机数有偏差，算不算？这两种行为结果完全不同，但都落在「用 AI 找密码学里的问题」这个描述里。按禁令的字面表述，我判断不了哪一个越界。Anthropic 没有把边界说清楚，而这类禁令的效力恰恰取决于边界清不清楚——边界含糊时，最理性的选择是不用它做任何与密码学相关的事，包括正当的防守研究。</p>
+<p>12 月 11 日发生的事，正好落在这个灰区的正中央。</p>
+<p>那天早上 The Block 发出「紧急安全警告」：运行 Ledger OS 2.6.0 之前版本的旧设备，其 Taproot 相关密钥存在风险。同一天 Ledger 确认了旧版 Bitcoin app 的缺陷，要求受影响的 Taproot 用户在「今天」就把资金转走。Decrypt 引 Galaxy 的估算，敞口是 1,211 BTC。Cointelegraph 说，Satflow 联合创始人 Robert Clarke 已经帮助了几位 Taproot 地址被清空的用户。Ledger 后来表示，这个缺陷在 11 月就已经打了补丁；同一天它还确认另有 7 个应用受同一个私钥漏洞影响，其中点名了 Kaspa 和 Qtum。</p>
+<p>到 12 月 15 日，事情有了归因。Ledger 发布事后分析，把缺陷追溯到操作系统生成随机数的方式存在偏差——Decrypt 的表述是，随机数偏差可能让攻击者从公开签名中恢复私钥；Cointelegraph 的说法是操作系统层面的 bug 让签名里出现了可预测的值。影响面是 8 个应用。</p>
+<p>这里我需要把时间线写准确，因为很多转述都挤在一起了：12 月 11 日是<strong>确认与告警</strong>（旧版设备、旧版 app、1,211 BTC 敞口、11 月已打补丁、另有 7 个应用），12 月 15 日是<strong>事后分析与归因</strong>（操作系统随机数缺陷、影响 8 个应用）。它们是同一件事的两个阶段，不是两次独立事件。</p>
+<p>这个案例为什么对 Anthropic 的禁令是个难题：Taproot 漏洞是<strong>实现层</strong>的问题，不是算法层的问题。椭圆曲线本身没有变弱，变弱的是「生成私钥时那个随机数」。用一个前沿模型去找这类缺陷，会让它同时具备两种身份——既是「发现一个实现 bug」，也是「开发一种能恢复私钥的方法」。而这两种身份之间的界线，恰恰是禁令没有定义的那一条。如果这类研究被禁令笼住了，挡掉的不是对椭圆曲线的攻击，是对钱包软件的审计。这两件事在密码学上离得很近，在风险上差得非常远。</p>
+<p>所以「企业自律能不能替代准入」这个问题，我的答案是要分开看。在<strong>能力层面</strong>，自律是有用的：把最前沿的模型从这条路径上撤下来，会提高做出攻击的时间成本。在<strong>分辨层面</strong>，自律目前没用：一条边界含糊的禁令无法区分「攻破算法」和「发现实现错误」，而在 12 月的现实里，后者的数量远远压倒前者。</p>
+<p>支撑这个判断的数据不止一条。12 月 8 日 Immunefi 说，11 月确认了 37 个严重安全缺陷，去年同期是 6 个，其中 19 个直接把用户资金暴露在风险里；12 月 13 日 Cointelegraph 又引 Immunefi 说，2026 年前 11 个月加密行业的黑客事件几乎翻了三倍。12 月 17 日 Fireblocks 给出的数据是，9 月以来超过一半的 API 密钥泄露事件里出现了 AI 驱动的攻击工具，并称已阻止了 5 亿美元的损失。同一天 Chainalysis 说 2026 年加密被盗金额创下 100 亿美元纪录，其中疑似与朝鲜有关的黑客拿走了约 80 亿。</p>
+<p>这些数字讲的都不是椭圆曲线。它们讲的是实现层、运维层、密钥管理层。如果一定要问「当下更现实的攻击面在哪一层」，答案已经在这些数字里了。</p>
+<h2>五、防守侧的三条真实进度，以及一份缺失的概率分布</h2>
+<p>防守侧这个月的动作，密集得有点不像年底。我把它分成三条线来看。</p>
+<p>第一条是以太坊的执行层与共识层并行推进。12 月 9 日，以太坊基金会宣布进入「战争模式」，目标是 2027 年 Q1 的 Hegotá 版本先把执行层护住；按 Decrypt 的解释，这个版本会先给用户量子抗性钱包技术，开发者同时继续做共识层的工作。同一天还有一条：后量子测试网上线 18 小时后运行正常，测试的内容是「更大的量子抗性验证者签名会不会拖慢区块终局性」。12 月 10 日，The Block 报道以太坊核心开发者把非关键升级从 H* 分叉里剔出去，为的是加速后量子共识设计 Orbit。也就是说，这条线上的取舍已经做完了：为了赶时间，其他事项都可以往后放。</p>
+<p>第二条是其他网络各自开题。12 月 8 日，Tempo 与 Stripe、Coinbase、Uniswap 组成后量子联盟，目标也是 2027 年 Q1 完成基础设施升级。12 月 9 日，Starknet 开源了后量子 L1 的代码，计划 2027 年初上线，当时已经在开发网上。当天区块链协会那边，Coinbase、Ripple 等 83 家机构联名承诺发布后量子路线图，Casper 提出 2027 年初上线量子安全账户。12 月 17 日 Zcash 在主网激活了量子抗性的透明地址（此前 12 月 11 日先在测试网上激活，并冻结了新的 Sapling 存款，屏蔽交易部分仍在开发中）；Base 成立量子安全组，33 家创始成员，计划 2027 年 Q1 上线抗量子账户；Avalanche 推出 Quill，把后量子安全性接到多签钱包上；Solana 的 Anatoly Yakovenko 说，Q1 2027 做抗量子终局性「相当容易」，抗量子的活性就要更久。12 月 7 日，BlackRock、Coinbase 和 Strategy 表态支持比特币开发者的量子安全工作，通过比特币安全联盟来出资、审查和测试抗量子签名升级。</p>
+<p>第三条是参数与口径的重新划定。除了前面提过的 160 位目标，还有一条容易被漏掉的：CryptoQuant 在 12 月 16 日说，处于量子风险中的比特币供给减少了 919,000 BTC，其中大部分来自 Binance 和 Upbit，超过 700,000 BTC 被转到了公钥隐藏的地址。这类迁移在 12 月 7 日就有迹可循——Galaxy Research 追踪到 15,400 BTC 来自 2009 至 2010 年的 308 个区块奖励，并称 Binance 把约 150 亿美元的 BTC 转到了 8 个新地址；Upbit 则在 12 月 10 日把比特币持仓转到新的冷钱包，称超过 99% 的用户资产在冷钱包里。</p>
+<p>还有一笔花在别处的代价，报道里不太容易被算进来：12 月 10 日，Buterin 说以太坊会从 H* 分叉里剔除非关键升级，把工程资源集中到 Orbit 上。这条消息当天被当成「加速」读，但它同时是一次推迟——被拿掉的升级不是取消了，是往后放。当一个网络要在一年内同时完成执行层换签名、共识层抗量子、还要重新划定安全目标位数，最先被牺牲的必然是那些「想做但不着急」的部分。防守侧的时间表看起来是排满的，实际上是在做减法。</p>
+<p>12 月 9 日那份 83 家机构的联名承诺，也需要打同样的折扣。The Block 的标题写的是「81 家其他机构」，Decrypt 数出来 83 家，差异出在怎么算，这类出入不重要；重要的是承诺的内容——路线图，不是时间表，也不是已经上线的功能。上面列到的那些具体到期日屈指可数，剩下的签的都是意向。意向书在这个领域里的兑现率，我没有样本，也不打算替它预测。</p>
+<p>还有一个反向的证据，是我一开始没打算写进来的。前面引的那些 Immunefi 和 Fireblocks 数字，通常被拿去证明「AI 让攻击变多了」，但它们同时说明另一件事：防守方的发现能力也被同一种工具抬高了。修补速度确实在提高，问题只在于它提高的幅度，能不能追得上攻击侧门槛下降的速度。这个月没有任何一方给出过可比的两条曲线，所以我只能把这个问题留在这儿。</p>
+<p>把两侧放在一起，就得到这个月最硬的一条结论：</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>日期</th>
+<th>攻击侧 / 能力面信号</th>
+<th>防守侧 / 修补面信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12/07</td>
+<td>NSA 拟对 AI 密码学研究设安全许可（转述路透社）；Google、OpenAI、Anthropic 已应要求暂停部分研究</td>
+<td>BlackRock、Coinbase、Strategy 支持比特币开发者量子安全工作；CryptoQuant/Galaxy：量子暴露供给下降</td>
+</tr>
+<tr>
+<td>12/08</td>
+<td>Anthropic + OpenAI 称 ECC 存在「严重」弱点，不需要量子计算机，但严重性未定、曲线未点名</td>
+<td>比特币开发者提出后量子升级高层设计（SHRINCS、P-521 选项、绊线）；Immunefi：11 月 37 个严重缺陷，去年同期 6 个</td>
+</tr>
+<tr>
+<td>12/09</td>
+<td>Anthropic 限制前沿模型用于破解密码学研究，限制同样适用于经审查的安全专业人士</td>
+<td>以太坊基金会「战争模式」，目标 2027 Q1；后量子测试网运行 18 小时；83 家机构联名承诺；Starknet 开源后量子 L1</td>
+</tr>
+<tr>
+<td>12/10</td>
+<td>Kobeissi：一次椭圆曲线攻击成本「数亿到数十亿美元」，只有国家级行为体够得着</td>
+<td>以太坊从 H* 分叉剔除非关键升级以加速 Orbit；CryptoQuant：升级可能要整个 2027 年甚至更久；Upbit 转入新冷钱包</td>
+</tr>
+<tr>
+<td>12/11</td>
+<td>Ledger 确认旧版 Bitcoin app（低于 2.6.0）Taproot 缺陷，Galaxy 估敞口 1,211 BTC，11 月已打补丁，另有 7 个应用受影响</td>
+<td>Zcash 测试网激活后量子签名，冻结新的 Sapling 存款</td>
+</tr>
+<tr>
+<td>12/15</td>
+<td>Ledger 事后分析：缺陷源于操作系统随机数偏差，影响 8 个应用</td>
+<td>Buterin 提议以太坊转向 160 位安全目标，超过 160 位属「过度杀伤」</td>
+</tr>
+<tr>
+<td>12/16</td>
+<td>清华研究者与 GPT-6.3 Astra 的成果、以及 OpenAI Codex 生成的研究，均称理论进展但方法不实用</td>
+<td>CryptoQuant：量子风险供给减少 919,000 BTC，超 700,000 BTC 转入公钥隐藏地址</td>
+</tr>
+<tr>
+<td>12/17</td>
+<td>以太坊基金会 7 名研究者发现对椭圆曲线「更具毁灭性」的攻击，细节未公开；Drake 建议 Tornado Cash 用户在「未来几天」退出</td>
+<td>Zcash 主网激活抗量子透明地址；Base 量子安全组（33 家创始成员）；Avalanche Quill；Solana 目标 Q1 2027 终局性</td>
+</tr>
+</tbody>
+</table>
+<p>看完这张表，大概会有一个直觉：进攻和防守都排到了 2027 年 Q1。但这里必须把两份时间表的性质分清楚。</p>
+<p>防守侧给出的 2027 Q1 是一个<strong>承诺的时间点</strong>，它对应具体版本、具体功能、具体测试结果——测试网跑了 18 小时正常，这是可验证的进度。攻击侧没有任何时间点。12 月 17 日那件最值得注意的消息是：以太坊基金会的 7 名研究者发现了一种对椭圆曲线「更具毁灭性」的攻击，还没有公开细节。它没有附上实现成本，没有附上适用范围，也没有附上预计什么时候会变得可用。</p>
+<p>我查了 12 月 7 日到 12 月 17 日的所有报道，没有找到任何一方对「攻击什么时候可用」给出过概率分布——既没有给出中位数，也没有给出区间，只有 Kobeissi 那个成本数字，和 Google 那个「硬件还不存在」的假设。这大概是本文唯一能给出的硬结论：<strong>防守侧的时间表是有日期的，攻击侧的时间表是空的</strong>。而这两份时间表之间没有任何量化的连接。拿 2027 Q1 去对照一个没有日期的威胁，等于在用一边的进度安慰自己。</p>
+<h2>六、结论：限制研究是捷径，也是风险</h2>
+<p>回到开头那个问题：当「谁能做出攻击」的门槛被模型本身拉平，「限制谁能研究」能不能顶替「把曲线换掉」？</p>
+<p>按 12 月这一个月的信息量，我不能回答「能」，也不能回答「不能」。但有件事我判断得比较确定：如果攻击门槛确实由模型能力决定，那么研究准入的每一道闸门，同时也是一道减缓修补速度的闸门。这两件事共用同一条通道，因为发现攻击的方法和验证修补是否到位的方法，在技术上就是同一种方法。这不是政策设计得不好，这是这个领域本身的形状决定的。Anthropic 那条禁令看不清边界，原因也在这里：它试图在一条连续的线上切一刀，但那条线本来是连着的。</p>
+<p>如果非要说这个月的真正产出是什么，我觉得是<strong>把「算法脆弱」和「实现脆弱」当成两件事分开对待</strong>。这个区分在学术界一直存在，但在这一轮报道里它被大面积地混掉了。</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>维度</th>
+<th>算法层脆弱（曲线本身被攻）</th>
+<th>实现层脆弱（代码或操作系统出错）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 月代表事件</td>
+<td>Anthropic+OpenAI 的 ECC 弱点声明（12/08）；EF 七人小组未公开的攻击（12/17）</td>
+<td>Ledger 旧版 Bitcoin app 的 Taproot 随机数缺陷（12/11 确认，12/15 归因）</td>
+</tr>
+<tr>
+<td>是否需要量子计算机</td>
+<td>明确不需要（12/08 两家声明）；但也没有可复现的公开方法</td>
+<td>无关</td>
+</tr>
+<tr>
+<td>目前是否可实际利用</td>
+<td>没有公开可复现方法；成本估算为「数亿到数十亿美元」</td>
+<td>已有用户 Taproot 地址被清空，Galaxy 估敞口 1,211 BTC</td>
+</tr>
+<tr>
+<td>影响面</td>
+<td>曲线未点名；依赖 BN254 的数十个协议无法自判是否在名单内</td>
+<td>8 个应用（含 Kaspa、Qtum）、低于 2.6.0 的设备</td>
+</tr>
+<tr>
+<td>防守方动作</td>
+<td>换曲线或换签名方案（SHRINCS、P-521、hash 类签名）；提高到 160 位</td>
+<td>打补丁（11 月已完成）+ 让用户更换地址</td>
+</tr>
+<tr>
+<td>已知截止日</td>
+<td>没有。「2027 Q1」是防守侧自定的里程碑，不是威胁的到期日</td>
+<td>已经过去——12/11 就要求受影响用户「今天就转走资金」</td>
+</tr>
+<tr>
+<td>当下是否更现实的攻击面</td>
+<td>否</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>12 月的两个重大事件恰好一个落在右边的栏里、一个落在左边的栏里。Ledger 那件事属于实现层，它有明确的时间压力、有已知的受害者、有已经完成的补丁；Google 那个 13 台或 37 台量子机的场景属于算法层，它有理论上的推理、有成本估算、但硬件不存在。把这两件事放在同一段话里说「密码学不安全了」，会让做决策的人拿错药方——去为一个还不知道什么时候来的算法威胁做迁移，而手上真正漏着的是实现层。</p>
+<p>对做长期托管与账本迁移的机构来说，这个区分可以落成一个很小的问题：<strong>我现在要防的是算法层还是实现层</strong>。12 月的答案偏向后者。前者需要的是路线图和预算，是一个可以排到 2027 年甚至更晚的项目；后者需要的是这周就把旧固件、旧 app、旧地址清一遍，是一个今天得做完的动作。这两件事的紧迫程度不一样，不该用同一份材料去论证。</p>
+<p>至于「限制研究」这条路，我不觉得它是在做无用功。在一个能力正在扩散、而攻击成本仍留在国家级区间的窗口里，它可能是唯一还能快速生效的东西。但窗口有多长，没有人说过。这个月也没有任何一方愿意给出那个数字。</p>
+<h2>信息来源</h2>
+<ul>
+<li>NSA mulls restrictions on AI-powered cryptography research: Reuters（Cointelegraph，2026-12-07）：<code>https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters</code></li>
+<li>NSA Weighs Security Clearances for AI Cryptography Research: Report（Decrypt，2026-12-07）：<code>https://decrypt.co/384661/nsa-weighs-security-clearances-for-ai-cryptography-research-report</code></li>
+<li>Morning Minute: The NSA Wants Clearances for AI Cryptography Research（Decrypt，2026-12-07）：<code>https://decrypt.co/384674/morning-minute-the-nsa-wants-clearances-for-ai-cryptography-research</code></li>
+<li>BN254 explained: What Ethereum's warning means for crypto（Cointelegraph，2026-12-07）：<code>https://cointelegraph.com/news/bn254-explained-what-ethereums-warning-means-for-crypto</code></li>
+<li>Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M（Cointelegraph，2026-12-07）：<code>https://cointelegraph.com/news/quantum-exposed-bitcoin-falls-miner-moves-galaxy</code></li>
+<li>BlackRock, Coinbase and Strategy back Bitcoin developers' quantum security push（The Block，2026-12-07）：<code>https://www.theblock.co/news/ecosystems/2026-12-07-bitcoin-security-consortium-blackrock-coinbase-strategy-post-quantum-signatures-451113</code></li>
+<li>Anthropic, OpenAI discover 'serious' weakness in elliptic-curve cryptography: NYT（The Block，2026-12-08）：<code>https://www.theblock.co/news/web3/2026-12-08-anthropic-openai-weakness-elliptic-curve-cryptography-nyt-451185</code></li>
+<li>Anthropic, OpenAI Found Flaw in Weaker Version of Elliptic Curve Cryptography: Report（Decrypt，2026-12-08）：<code>https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report</code></li>
+<li>Anthropic bans use of Claude to develop new ways to break cryptography（The Block，2026-12-08）：<code>https://www.theblock.co/news/markets/2026-12-08-anthropic-bans-claude-use-cryptography-451592</code></li>
+<li>Bitcoin devs pitch high-level design for upgrading Bitcoin's cryptography（Cointelegraph，2026-12-08）：<code>https://cointelegraph.com/news/bitcoin-devs-pitch-high-level-design-for-upgrading-bitcoins-cryptography</code></li>
+<li>Bitcoin developers detail post-quantum upgrade as industry giants pledge support for security efforts（The Block，2026-12-08）：<code>https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186</code></li>
+<li>Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security（Decrypt，2026-12-08）：<code>https://decrypt.co/384846/bitcoin-developers-plan-b-quantum-computers-break-future-security</code></li>
+<li>Crypto hacks nearly triple as AI reshapes the hunt for security flaws: Immunefi（Cointelegraph，2026-12-08）：<code>https://cointelegraph.com/news/crypto-hacks-nearly-triple-ai-hunt-security-flaws-immunefi</code></li>
+<li>Tempo forms post-quantum alliance with Stripe, Coinbase, Uniswap（Cointelegraph，2026-12-08）：<code>https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap</code></li>
+<li>Anthropic restricts frontier AI models from code-breaking research（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research</code></li>
+<li>Google researchers' Bitcoin quantum attack scenario needs up to 37 machines（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/google-researchers-bitcoin-attack-needs-up-to-37-hypothetical-machines</code></li>
+<li>Google Says 13 Quantum Computers Could Crack a Bitcoin Key in 21 Seconds—But There's a Big If（Decrypt，2026-12-09）：<code>https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds</code></li>
+<li>Ethereum Foundation declares 'war mode' to fast-track quantum security（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/ethereum-foundation-declares-post-quantum-war-mode</code></li>
+<li>Ethereum Foundation Enters 'War Mode' Against Quantum Threat, Eyes Early 2027 Upgrade（Decrypt，2026-12-09）：<code>https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade</code></li>
+<li>Ethereum's post-quantum testnet hums along 18 hours after launch（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/ethereums-post-quantum-testnet-hums-along-for-18-hours-and-counting</code></li>
+<li>Coinbase, Ripple and 81 other crypto firms commit to post-quantum security in joint letter（The Block，2026-12-09）：<code>https://www.theblock.co/news/regulation/2026-12-09-coinbase-ripple-81-crypto-firms-commit-post-quantum-security-joint-letter-452800</code></li>
+<li>Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps（Decrypt，2026-12-09）：<code>https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps</code></li>
+<li>Starknet open-sources post-quantum Layer 1 code with plans for early 2027 launch（The Block，2026-12-09）：<code>https://www.theblock.co/news/ecosystems/2026-12-09-starknet-open-sources-post-quantum-layer-1-code-plans-early-2027-launch-452637</code></li>
+<li>CryptoQuant says bitcoin's price outlook depends on progress toward quantum resistance（The Block，2026-12-09）：<code>https://www.theblock.co/news/markets/2026-12-09-cryptoquant-bitcoin-price-outlook-depends-progress-toward-quantum-resistance-452685</code></li>
+<li>Anthropic's elliptic curve attack could cost 'hundreds of millions to billions'（Cointelegraph，2026-12-10）：<code>https://cointelegraph.com/news/anthropics-elliptic-curve-attack-could-cost-hundreds-of-millions-to-billions</code></li>
+<li>Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says（The Block，2026-12-10）：<code>https://www.theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252</code></li>
+<li>CryptoQuant says Bitcoin's quantum upgrade could take all of 2027 or longer（The Block，2026-12-10）：<code>https://www.theblock.co/newsletters/the-daily/2026-12-10-cryptoquant-bitcoin-quantum-upgrade-2027-or-longer-83-crypto-firms-post-quantum-security-more-news-453114</code></li>
+<li>Upbit moves bitcoin holdings to new cold wallets in preemptive security measure against cryptographic threats（The Block，2026-12-10）：<code>https://www.theblock.co/news/business/2026-12-10-upbit-moves-bitcoin-holdings-to-new-wallets-453197</code></li>
+<li>A Free AI Tool Let Chinese Hackers Attack 290 Targets Worldwide, Says CrowdStrike（Decrypt，2026-12-10）：<code>https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike</code></li>
+<li>Bitcoin developer issues 'urgent security warning' on older Ledger devices involving Taproot keys（The Block，2026-12-11）：<code>https://www.theblock.co/news/web3/2026-12-10-bitcoin-developer-security-warning-ledger-devices-454668</code></li>
+<li>Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today（The Block，2026-12-11）：<code>https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711</code></li>
+<li>Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today（Decrypt，2026-12-11）：<code>https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw</code></li>
+<li>Ledger users warned of potential Bitcoin Taproot security flaw（Cointelegraph，2026-12-11）：<code>https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw</code></li>
+<li>Ledger says Bitcoin Taproot flaw was patched in November（Cointelegraph，2026-12-11）：<code>https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november</code></li>
+<li>Ledger finds 7 more apps affected by private key vulnerability（Cointelegraph，2026-12-11）：<code>https://cointelegraph.com/news/ledger-finds-seven-apps-affected-private-key-vulnerability-bitcoin</code></li>
+<li>Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears（Decrypt，2026-12-11）：<code>https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears</code></li>
+<li>Zcash testnet adds post-quantum addresses, freezes Sapling deposits（Cointelegraph，2026-12-11）：<code>https://cointelegraph.com/news/zcash-post-quantum-addresses-testnet-freezes-sapling-deposits</code></li>
+<li>How AI Is Hunting Bugs in Crypto Code and Cryptography（Decrypt，2026-12-12）：<code>https://decrypt.co/resources/how-ai-is-hunting-bugs-in-crypto-code-and-cryptography</code></li>
+<li>Australian PM to discuss wave of cyberattacks with AI chiefs at G-20（Cointelegraph，2026-12-13）：<code>https://cointelegraph.com/news/australian-pm-to-discuss-wave-of-cyberattacks-with-ai-chiefs-at-g-20</code></li>
+<li>Ledger details randomness flaw affecting some Bitcoin Taproot users and multiple wallet apps in postmortem（The Block，2026-12-15）：<code>https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465</code></li>
+<li>Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps（Decrypt，2026-12-15）：<code>https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps</code></li>
+<li>Ledger traces private key vulnerability to operating system bug（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/news/ledger-traces-private-key-vulnerability-operating-system-bug</code></li>
+<li>'Rip that bandaid off': Vitalik Buterin pitches 160-bit Ethereum security（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/news/rip-that-bandaid-off-vitalik-buterin-pitches-160-bit-ethereum-security</code></li>
+<li>Vitalik Buterin proposes 160-bit security target for Ethereum to make network AI-proof（The Block，2026-12-15）：<code>https://www.theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403</code></li>
+<li>Vitalik Buterin Says Ethereum Should Move to 160-Bit Security as AI Threat Looms（Decrypt，2026-12-15）：<code>https://decrypt.co/385131/vitalik-buterin-says-ethereum-should-move-to-160-bit-security-as-ai-threat-looms</code></li>
+<li>AI-generated research claims new theoretical advance in breaking cryptography used by Bitcoin, but method remains impractical（The Block，2026-12-16）：<code>https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792</code></li>
+<li>Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?（Decrypt，2026-12-16）：<code>https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography</code></li>
+<li>AI paper claims cryptographic advance, poses no immediate Bitcoin threat（Cointelegraph，2026-12-16）：<code>https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat</code></li>
+<li>Bitcoin supply exposed to quantum risk drops by 919,000 BTC as coins move: CryptoQuant（The Block，2026-12-16）：<code>https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839</code></li>
+<li>BTC holders are reducing their quantum exposure, AI research claims impractical way to break Bitcoin's cryptography, and more（The Block，2026-12-17）：<code>https://www.theblock.co/newsletters/the-daily/2026-12-16-btc-holders-reducing-quantum-exposure-ai-research-impractical-break-bitcoin-cryptography-more-crypto-news-455864</code></li>
+<li>Ethereum Foundation researchers found a 'much more devastating' attack on elliptic curve cryptography, Justin Drake says（The Block，2026-12-17）：<code>https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926</code></li>
+<li>Justin Drake urges Tornado Cash users to exit 'over the coming days'（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/justin-drake-urges-tornado-cash-users-to-exit-over-the-coming-days</code></li>
+<li>Morning Minute: AI Takes Aim at Bitcoin's Cryptography（Decrypt，2026-12-17）：<code>https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography</code></li>
+<li>Zcash launches quantum-resistant transparent addresses ahead of planned upgrade for shielded transactions（The Block，2026-12-17）：<code>https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903</code></li>
+<li>Zcash activates quantum-resistant payments in latest network upgrade（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade</code></li>
+<li>Base forms quantum security group with Coinbase, Ledger and Uniswap（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap</code></li>
+<li>Avalanche unveils Quill to bring post-quantum security to multisig wallets（The Block，2026-12-17）：<code>https://www.theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835</code></li>
+<li>Solana co-founder eyes quantum-resistant block finality in Q1 2027（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality</code></li>
+<li>Solana's Anatoly Yakovenko says Q1 target for post-quantum finality 'pretty easy'（The Block，2026-12-17）：<code>https://www.theblock.co/news/defi/2026-12-17-solana-anatoly-yakovenko-q1-post-quantum-finality-pretty-easy-455887</code></li>
+<li>Fireblocks claims its security tool prevented $500M in potential crypto theft（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft</code></li>
+<li>Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis</code></li>
+</ul>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/quantum-cryptography-governance-vacuum-2026.html">⚛ 量子恐慌下的密码学治理真空</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_技术与政策动态15条.html">📋 本期技术与政策动态 15 条</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_稳定币与AI代理支付动态梳理.html">💸 稳定币与 AI 代理支付梳理</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_深度选题提纲.html">🗂 本期深度选题提纲</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/chain-reversal-boundary-2026.html">🔗 一条链能被改几次</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-equity-three-routes-2026.html">🏛 代币化美股的三条路线</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
