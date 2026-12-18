@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>两天赎回窗口</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">#稳定币</span><span class="tag">#GENIUS法案</span><span class="tag">#FDIC</span><span class="tag">#OCC牌照</span><span class="tag">#储备久期</span><span class="tag">#资产负债表</span>
+            </div>
+            <h1 class="article-title">两天赎回窗口</h1>
+            <p class="article-subtitle">一个条款如何改写稳定币资产负债表</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年12月18日</span>
+                <span class="meta-sep">·</span>
+                <span>约 7,286 字 · 阅读约 18 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>本文依据 2026 年 12 月 7 日至 12 月 18 日的公开报道整理，所有引用都标注来源与报道发布日。
+所有时间均为报道发布日（UTC）。文中凡是我自己做的算术，都会写明假设，那不是监管机构或发行方披露的数字。
+凡是我没能在窗口内找到文本的部分，文中会明确标出。</p>
+</blockquote>
+<div class="lead-block"><strong>核心结论：</strong> 12 月 11 日 FDIC 把「1:1 储备」和「两天赎回窗口」写进了同一份最终规则，12 月 14 日 OCC 打开了约五周的牌照与豁免受理窗口，12 月 15 日的报道把「40% 储备集中度上限」放到了台面上。这三个条款约束的其实是同一张表的三个位置：名义价值、变现速度、集中度。当赎回被限定在 48 小时以内，发行方失去的不是「随时兑付」这句宣传语，而是靠资产自然到期慢慢兜底的自由；久期上界由「超额储备能吸收多少价差」决定，不是规则给一个日历天数。40% 的上限把储备至少拆成三个篮子，压低加权收益率，也压缩了给渠道的分成空间。至于「储备按企业存款获得保险待遇」，它保护的是银行里那笔存款在银行倒闭时的顺位，不是代币持有人。供应在 12 月 16 日被报道为 2025 年以来最低——但这一周没有任何数据能把这条下降归因给规则，我只能说两件事同时发生了。</div>
+<p>先把边界说清楚。冻结能力怎么被定价，写在《冻结的定价》里；储备为什么最终落在国债上，写在《稳定币的尽头是美债》里——那篇已经写过「两日赎回 → 资产端必须 2 日内可清算 → 久期被压到极短端」这条传导链，这篇不再论证「为什么是国债」。折扣率、资本要求那一套，在《2% 折扣率》里。这篇只做一件事：给定这几个约束，一个持牌发行人的资产负债表还能摆成什么样，哪些科目会被挤，哪些数字今天根本算不出来。</p>
+<h2>引言：六天，三个条款，三个空缺</h2>
+<p>把时间排一遍。12 月 9 日，美联储加息 25 个基点，并预计 2027 年还有加息。12 月 11 日，FDIC 董事会通过实施 GENIUS Act 的最终规则，摘要里三句话：1:1 储备、两天赎回窗口、储备按企业存款获得保险待遇。12 月 14 日星期一一早，OCC 开始受理稳定币牌照申请与豁免，对现有发行人的说法是「临时豁免」，Decrypt 给的时间口径是约五周，对准 1 月 18 日的生效截止。12 月 15 日，Cointelegraph 报道一条新的 40% 储备集中度上限，说它可能把 Circle 推向收益更高的国债、同时削掉 SoFi 作为银行的一项竞争优势。12 月 16 日，The Block 的数据与洞察栏目挂出一条标题：稳定币供应处于 2025 年以来最低。</p>
+<p>六天里四个动作，两个在美国的监管机构，一个在媒体，一个在数据栏目。它们之间不需要假设有因果关系就可以放在一起看，因为它们落在同一张资产负债表上。</p>
+<p>我手上有三个空缺，先摆出来。</p>
+<p><strong>空缺一：临时豁免的期限。</strong> 三家媒体都写了「临时豁免」，没有一家给出有效期的文本、条件、能不能续。所以本文不会写「豁免到某个日期」，也不会推算豁免到期那天会发生什么——那不是留白，那是编。<strong>空缺二：40% 挂在哪一头上。</strong> 报道的句子是「a new 40% reserve concentration limit」，没有说是单一资产不超过 40%，还是单一交易对手不超过 40%。这两种读法在算术上后果不同，我两种都写。<strong>空缺三：两天赎回的适用口径。</strong> 窗口内的报道没有说 48 小时里要兑付的是「提出申请的持有人」还是「全部流通量」的一部分，有没有单日限额。凡是需要口径的地方，我下面用比例说话，不用绝对金额。</p>
+<h2>一、两天赎回窗口：一个软承诺被打上了日期</h2>
+<p>以前的「随时兑付」是一句软承诺。软的意思是节奏由发行人掌握：赎回来了，发行人排出时间表，短债自然到期、回购滚动，钱一天天回来。对手方也知道这一点，但只要没有明文，价格里就没有一个可以计算的违约触点。更早的规则草案里就出现过「两日」这个数字，我当时写过一句：这是一条期限约束的雏形。到 12 月 11 日，FDIC 的最终规则把它写死了——草案和最终规则的区别，说到底是「还有得等」和「没得等」。</p>
+<p>这里有一个很容易被跳过的细节：48 小时真正卡住的不是到期日，是<strong>价差</strong>。一张三十天到期的国债，48 小时内卖得掉；一张一年到期的国债，48 小时也卖得掉。到期日差了将近一年，在两天这个窗口里，两者的差别不在「能不能卖」，而在「卖的时候认不认亏」。一旦赎回条款把时点固定，资产端就得回答一个问题：在这两天里，如果必须卖出，我愿意吃多少亏损？</p>
+<p>让我把这个算术摊开。修正久期的近似式是 ΔP/P ≈ −D × Δy。拿它去算收益率上行 50 个基点时的账面损失（假设平价债券、小幅变动、线性近似，以下都是我自己估的，不是任何一家机构的披露）：隔夜回购的修正久期约 0.003，损失约 0.0014%；3 个月期国债久期约 0.25，损失约 0.125%；1 年期国债久期约 0.98，损失约 0.49%。同一张资产清单，久期从 0.003 拉到 0.98，两天的价格后果差了三百多倍。</p>
+<p>数字很小，但请注意分母。1:1 是<strong>名义</strong>的：储备的面值等于代币的面值，一块钱代币背后是一块钱面值的资产。任何按市价的亏损没有别的地方可去，只能由超额储备或者发行方自有的权益吸收。如果发行方把每一分钱的面值都配满，账面浮亏一出现，1:1 就破了功，储备掉到 0.99 几。规则要的是 1:1 在任何时点成立，那么它就只剩下三条路：把久期压到接近零、留出足够吃下浮亏的超额储备、或者用自己的权益顶住。</p>
+<p>超额储备能顶多少，是一个干净的除法。设超额储备占代币流通量的比例是 b，收益率上行的幅度是 Δy，能容忍的修正久期上界大致是 D ≤ b / Δy。还是按 50 个基点算：</p>
+<ul>
+<li>b = 0.05%，可容忍久期约 0.1 年；</li>
+<li>b = 0.1%，可容忍久期约 0.2 年；</li>
+<li>b = 0.5%，可容忍久期约 1 年。</li>
+</ul>
+<p>换句话说，发行方不是在「两天」和「一年」之间选，而是在「留多少缓冲」和「久期能到多长」之间选。缓冲越薄，久期越接近零。这也解释了为什么「两天赎回」和「只能持有极短端资产」之间不是同义反复：中间隔着超额储备这个变量，而这个变量先天的成本，取决于短端和长端的利差。</p>
+<p>顺带说一句加息。12 月 9 日美联储加了 25 个基点，还给了 2027 年继续加息的预测。这件事在这个窗口里对发行方不是坏消息，因为它在两个方向上同时发力：收益率上行的日子里，恰恰是 48 小时窗口最容易绷紧的日子——你要卖的那天，就是你要认亏的那天；而同一轮加息又把隔夜流动性的机会成本压薄了一层，零久期资产「贵」的那部分被削掉了一块。这两股力量相抵之后剩多少，取决于收益率曲线的形状，而这一点我在这周的报道里没有找到可用的曲线数据，所以不做数字结论。</p>
+<p>最后留一个口径上的空白。我本来想算一个具体的东西：把上期梳理里的「30 天赎回 120 亿美元」换算成 48 小时要动员的现金。但赎回在时间轴上从来不是均匀分布，挤兑集中在窗口的前半段，如果真按 2/30 去折算，得到的其实是下界，不是中位数。所以我不把它当成任何一个数来用。上期梳理也写得很清楚，存量与流量不能相减或者相除，这一期没有同口径的新数。</p>
+<h2>二、质量是静态的，变现能力是动态的</h2>
+<p>储备质量是一个可以打勾的清单：是不是国债，是不是银行存款，评级多少，对手方是不是大行。变现能力不是清单，它是在一个具体的 48 小时窗口里，面对一个具体的市场深度，把资产变成现金会不会亏本的问题。清单在某个时点成立，变现能力沿一条路径成立。规则的改动，是把后者的权重提上来了。</p>
+<p>举个不用任何数据的例子。两家发行方，同样 200 亿美元的储备，同样 100% 国债，同样在纸面上 1:1。一家的国债是 3 个月到期，另一家是 1 年期。在「储备质量」那一栏，两家一模一样，填表都过关。一旦 48 小时窗口撞上 50 个基点的上行，第一家要认的亏约是 2500 万美元（200 亿 × 0.125%），第二家是 9800 万美元（200 亿 × 0.49%）。质量还是同一个质量，损失差了将近四倍。这就是那条区分：<strong>质量是静态的，变现能力是动态的。</strong></p>
+<p>再往下一层，变现能力还有一个对手方的问题。48 小时内卖出国债，卖得掉的前提是有人接；卖得越大，价格冲击越明显。窗口内的报道没有给任何一家发行方的储备持仓和交易对手数据，所以我只能停在机制上：越是临到窗口才卖，价格越不利，这条 48 小时的路径上本身就带着一个滑点项。它和久期那项不是一回事：久期是利率变了导致的估值损失，滑点是流动性不足导致的价格让利。前者靠缩短久期解决，后者靠交易深度解决，而交易深度恰恰是「把储备全放在一两个篮子」时最差的那一项。</p>
+<p>需求端在同一周给出了一个反方向的信号。12 月 7 日，Cointelegraph 报道 NYSE 的母公司 ICE 将允许 USDC 作为加密期货的抵押品，规则 12 月 21 日生效，支持近实时的保证金调用，并且覆盖隔夜和期末周末。这句话的含义是，一个外部交易所正在把 USDC 当作「随时可动的现金」来定价。它对发行方资产负债表的要求，落点在变现能力，不在收益率上：别人把你的代币当成现金，你的储备就必须在任何一个 48 小时窗口里都能变出现金来。同一周里，ICE 这么用 USDC，Kraken 拿 USDC 做链上放贷的抵押（12 月 14 日，The Block），日本三大行接近获得稳定币交易批准（12 月 17 日，Cointelegraph），Kbank 与 SBI 做稳定币汇款（12 月 14 日）。需求端在加杠杆，资产端的标准在同一天收紧——这是这一周最容易被忽略的对撞。</p>
+<h2>三、40% 上限：三个篮子，和一条被压扁的收益曲线</h2>
+<p>12 月 15 日 Cointelegraph 的那一句话我读了不止一遍：「A new 40% reserve concentration limit could steer Circle toward higher-yielding Treasurys while eroding one of SoFi's competitive advantages as a bank.」句子里有两个东西值得拆开：一个是 40% 这个上限本身，另一个是「或推」（could steer）——这是报道的推断，不是已经发生的定论。我把它当报道转述，不当事实陈述。</p>
+<p>先说上限本身。100 ÷ 40 = 2.5，所以无论挂在哪一头上，储备至少要拆成三个合格的篮子；如果只开三个，最省的摆法是 40 / 30 / 30。这是这个条款唯一的硬算术，其余全是后果。</p>
+<p><strong>读法一，挂在交易对手上。</strong> 那么储备里的银行存款至少要在三家银行之间分摊，且任何一家不能超过 40%。这对议价能力是有直接影响的：银行知道你给不了它超过 40%，它所面对的不再是一个大客户，而是一个被配额约束的客户。存款利率的谈判从「量换价」变成「配额下的价」，方向是往下走的。更微妙的是，第四节的保险待遇只对「放在银行里的那部分储备」有效——想多拿保险待遇，就得多放存款；多放存款，就撞上这个 40%，还得分散到三家以上。两个条款往相反方向拉同一笔钱。</p>
+<p><strong>读法二，挂在单一资产上。</strong> 那么资产类别也要凑够三个，最省事的组合是短端国债、隔夜回购、银行存款。把存款换成国债正好就是报道里「或推 Circle 转向国债」的方向。但这里得立刻补上另一半：48 小时窗口同时又要求这些国债必须很短。两个条款叠起来的交集是「短端国债 + 隔夜回购 + 少量现金」，不是在长端里找收益。也就是说，报道里说的「转向国债」是<strong>在短端里换篮子</strong>，不是拉长久期。这一点很容易被读成「发行方被规则推着去买长债」，方向正好相反：如果报道的推断成立，Circle 拿到的是一份更分散、但久期更短的资产清单。</p>
+<p>收益率被压多少，做一个示意性的算术。加权收益率是各篮子权重与收益率的和。假设把 20% 的仓位从收益最高的篮子挪到次优篮子，两个篮子利差 20 个基点，加权收益就掉 4 个基点。放在 100 亿美元的储备上，一年是 400 万美元。数值本身只是示意（利差是我为了演示填的，不是数据），它想说明的是量级：4 个基点听起来微小，但它是<strong>长期、确定、每年都要掉</strong>的一块。</p>
+<p>为什么这几亿美元重要？因为发行方的损益表是「储备收益 − 渠道分成 − 运营成本 = 净利差」。渠道分成就是获客预算。收益率降下来，要么降分成（获客变难），要么降净利差。这条链条上，本期窗口没有给出任何通道成本的新数据，所以我在这里一个分成比例的数字都不给，只做机制推演。同一周里 MetaMask 说要承接工资入账（12 月 8 日，Decrypt），Euroclear 与法国央行在 3220 亿美元的债务市场上发行代币化债务（12 月 15 日，Cointelegraph），The Block 的标题写着代币化国债的收益已经高过 Aave（12 月 10 日）。渠道在铺，替代品在抬价，储备端的收益率却往下走——发行方的获客预算被两头夹。</p>
+<p>发行方也确实在找储备以外的收益。12 月 8 日，The Block 报道 Ethena 将允许以比特币、以太坊和黄金为抵押借出 USDT，同一天 Cointelegraph 报道 Tether 计划入股 Ethena Labs；12 月 14 日 Kraken 上线以比特币抵押的链上 USDC 贷款。这些是把代币而不是储备拿去生息，风险落在一个和储备完全不同的账本里。读起来像是同一个压力的两个出口：储备收益率被 40% 上限和 48 小时窗口压着，就在资产负债表的另一侧找补。</p>
+<p>把三个条款的约束方向并排放在一起，看得更清楚：</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>条款</th>
+<th>约束的是哪一头</th>
+<th>直接改动的资产负债表科目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:1 储备</td>
+<td>资产的名义价值下限</td>
+<td>储备资产面值合计、超额储备（缓冲）</td>
+</tr>
+<tr>
+<td>48 小时赎回</td>
+<td>变现速度与可承受价差</td>
+<td>现金与隔夜回购占比、加权修正久期、资产端的交易对手深度</td>
+</tr>
+<tr>
+<td>40% 集中度上限</td>
+<td>单一资产或单一对手方的占比</td>
+<td>篮子数量、加权收益率、渠道分成预算</td>
+</tr>
+</tbody>
+</table>
+<h2>四、企业存款的保险待遇，保的是银行里的那笔钱</h2>
+<p>FDIC 那条摘要里的第三句最容易被读错：「corporate deposit insurance treatment for stablecoin reserves」。它说的是储备，不是代币。把法律链条写出来，位置就清楚了：代币持有人对发行人有债权；发行人把储备存进银行，对银行有存款债权；银行倒闭时，那笔存款按企业存款的顺位受存款保险的保护。保险只作用在链条的第三段。代币持有人不是那笔存款的存款人——窗口内的报道没有任何一句说代币持有人直接受保，我也不会替它补上。</p>
+<p>这跟上期梳理里的一个说法对不上吗？此前梳理里引过 FDIC 主席 Travis Hill 的一句：「存款保险基金不应覆盖未投保的稳定币发行银行」。两句讲的是不同的法律主体：Hill 讲的是<strong>机构</strong>，一家没有投保的、发稳定币的银行本身要不要进存款保险体系；12 月 11 日讲的是<strong>那笔储备存款</strong>在银行倒闭时的顺位。它们方向上是一致而不是冲突的：一家未投保的发行人银行不进保险体系，不妨碍它存在银行里的客户存款按企业存款受保。市场把它们读成矛盾，是因为两次都用了「存款保险」四个字，而中文里这四个字很容易被当成人。</p>
+<p>这一条落到资产负债表上，有两个后果。</p>
+<p>一个是覆盖范围有限。只有真的放在银行里的那部分储备才吃得到这条待遇，全买国债的储备一分钱都吃不到。这跟第三节的 40% 上限恰好对着拉：想多用保险待遇，就得多留存款；多留存款，就得多拆篮子、接受更低的存款利率。发行方最终会怎么分，取决于它把「保险待遇」折算成多少信用溢价——这个数在窗口里没有。</p>
+<p>另一个后果更重要：<strong>保险是后端的，不是 48 小时的。</strong> FDIC 接管、清算、按顺位赔付，这一整套程序不可能在两天里走完。所以这条待遇提高的是「发行人倒闭之后储备的回收率」，对「48 小时内拿出 100 块现金」这件事一点帮助都没有。它甚至可能带来一个错觉：既然储备有保险，是不是就可以少留流动性缓冲？不是。保险解决的是倒闭之后，赎回窗口解决的是倒闭之前，两件事不在同一条时间轴上。</p>
+<p>我得承认，这一节我手里的文本很薄。窗口内能确认的只有摘要里的那一句，FDIC 最终规则的正文细节——保险上限是多少、是否要求存款必须在美国境内的机构、储备托管结构怎么规定——我都没有找到。所以这一节只做到「说清楚它保的是谁」，再往下就不写了。</p>
+<h2>五、五周受理窗口：它解决的是「谁还能继续营业」</h2>
+<p>12 月 14 日周一，OCC 开始受理稳定币牌照的申请与豁免。三家媒体的口径拼起来：The Block 说 OCC 在催发行人在接下来几周内提交联邦牌照申请，并称这会带来一个假期前的冲刺；Cointelegraph 说 OCC 向现有发行人提供临时豁免，让它们在 GENIUS Act 于 1 月 18 日生效之后可以继续运营；Decrypt 给的是「约五周」，局长 Jonathan Gould 的机构周一开始接件，截止对准 1 月 18 日。</p>
+<p>这里有一个时间结构上的常识值得写下来：<strong>五周是一个递交窗口，不是一个审批周期。</strong> 证据就在同一周的另一条稿子里。12 月 9 日 The Block 报道 Gould 说 OCC 正在「恢复」公信力，后面跟了一句数字：2025 年以来 OCC 收到 56 份 de novo 银行牌照申请，批准 28 份，否决 2 份。56 份申请对应的是过去一年多的时间，平均下来不是一个能在五周内走完的流程。所以到 1 月 18 日为止，能让现有发行人「不停业」的那样东西，几乎只能是豁免，不是牌照。窗口的实际功能是让文件进系统，不是让机构在生效日之前拿到一张新牌照。</p>
+<p>审批节奏还有两个不受五周窗口控制的政治变量。12 月 15 日，The Block 报道几位参议员就 World Liberty Financial 的银行牌照向 OCC 施压，背景是 WLFI 代币大幅下跌；12 月 16 日，Robinhood 申请 OCC 全国信托银行牌照，要去做加密托管。两周里一边是申请人在排队，一边是参议员在敲门，而 Gould 在 12 月 9 日自己说，「公信力」是一个需要恢复的东西。这种氛围下，五周的窗口能保证的是「被受理」，保证不了「被批准」。</p>
+<p>然后是那个空缺。<strong>临时豁免的期限、条件、能不能续，窗口内没有任何文本。</strong> 所以我不写「豁免到某月某日」，也不写「豁免期间发行方可以如何」。我只能说清它在时间轴上的位置：豁免解决的是 1 月 18 日之后「谁还能开着门」；它不解决「豁免到期那天还没拿到牌怎么办」。这是这一整套安排里风险最集中的地方，也是我在这篇文章里唯一一处明说「不知道为什么」的地方——因为我确实不知道，而且我怀疑写报道的人也不知道。</p>
+<p>同一周，另外两个法域在处理同一件事，口径完全不同。英国这边，12 月 15 日英格兰银行拿出了最终框架：保留 400 亿英镑的发行上限，附严格的储备要求和赎回义务；Cointelegraph 同一日写的是「513 亿美元的发行上限与储备收益限制」，并说发行人可以获得央行流动性。400 亿英镑和 513 亿美元是同一个数字的两种表述，不是两个上限，别把它们加在一起。收益限制这一条和美国的 1:1 是两种不同的打法：美国管的是储备里有什么、多久能变现，英国管的是发行人能从储备里拿多少收益。12 月 14 日，英国议会启动对稳定币、数字英镑和代币化的公开调查，面向 2027 年的新规评估收益与安全风险。欧盟走得更慢也更远：12 月 10 日，欧洲议会与理事会就数字欧元法律框架达成协议，报道说已经谈定了持有上限与处理费如何确定，但正式的立法批准还要走完流程，目标是 2027 年试点；12 月 9 日拉加德说数字欧元「远好于」稳定币；12 月 12 日又传出 ECB 在考虑用密码敏捷性让数字欧元适配后量子。12 月 8 日 Qivalis 还在以太坊上线了欧元稳定币的初步版本。</p>
+<p>三套框架摆在一起是这样的：</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>维度</th>
+<th>美国</th>
+<th>英国</th>
+<th>欧盟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本周落地的东西</td>
+<td>FDIC 12 月 11 日最终规则；OCC 12 月 14 日开放牌照与豁免受理</td>
+<td>英格兰银行 12 月 15 日最终框架；议会 12 月 14 日启动公开调查</td>
+<td>议会与理事会 12 月 10 日就数字欧元法律框架达成协议</td>
+</tr>
+<tr>
+<td>赎回安排</td>
+<td>两天赎回窗口写入最终规则</td>
+<td>最终框架包含赎回义务</td>
+<td>报道未提赎回安排</td>
+</tr>
+<tr>
+<td>储备与收益</td>
+<td>1:1 储备；储备按企业存款获得保险待遇；报道称新增 40% 集中度上限</td>
+<td>严格储备要求；对储备收益设限；发行人可获央行流动性</td>
+<td>报道称已谈定持有上限与处理费的确定方式</td>
+</tr>
+<tr>
+<td>规模上限</td>
+<td>窗口内报道未提</td>
+<td>400 亿英镑（Cointelegraph 换算约 513 亿美元）</td>
+<td>报道未提发行规模上限</td>
+</tr>
+<tr>
+<td>时间表</td>
+<td>1 月 18 日生效；受理窗口约五周；现有发行人获临时豁免（期限未公布）</td>
+<td>面向 2027 年新规前的评估</td>
+<td>目标 2027 年试点，正式立法批准仍待完成</td>
+</tr>
+</tbody>
+</table>
+<p>把这张表读一遍，会发现一件很朴素的事：三条路里，只有美国在这一周给「现有发行人」发了一张带日期的排队号。英国在定上限和收益，欧盟连立法批准都还没走完。时间差意味着同一家发行人在不同法域会被不同的约束挤，而我最想知道的那个约束——豁免的期限——恰好是唯一没有公开的一项。</p>
+<h2>六、规则变确定的那一周，存量在退</h2>
+<p>12 月 16 日，The Block 的数据与洞察栏目挂出一条标题：稳定币供应处于 2025 年以来最低。我得把话说清楚：我能确认的只有这句标题和栏目里的一句引语，正文摘录讲的是 Hyperliquid 的交易量，不是稳定币。所以数值、口径（是发行量还是流通量）、统计时点，我都不知道，不编。</p>
+<p>能参照的只有上期梳理里的口径：11 月 21 日至 12 月 4 日，供应走平，支付量同比 +45%，30 天赎回 120 亿美元。存量与流量不能相减，也不能相除；这一期没有同口径的新数。所以我手上能说的只有一句：存量在退，退到了 2025 年以来的低点。</p>
+<p>能不能把这条下降归给规则？不能。这一个窗口里至少有三个互相独立的解释，每一个都站得住。</p>
+<p>规则确定说的是，12 月 11 日到 12 月 14 日之间，「规则会长什么样」这件事从不确定变成了确定。我的读法是，合规成本的位置因此变了：此前它是以「风险溢价」的形态压在估值上——没有人知道规则什么时候来、长什么样，于是所有发行方都被打了一个折价；现在它以「运营成本」的形态进入损益表——三个篮子、更短的久期、一堆缓冲、还有一份要递交的申请。风险溢价是一次性的估值折价，抑制的是进入；运营成本是每年都要付的开支，抑制的是留存。这两种抑制对存量数字的作用方向不一样。12 月 16 日这个数字如果真反映了什么，我认为更可能是「进入」端的沉默，而不是「退出」端的挤兑。注意这是我自己的读法，没有任何数据支持，我把它标出来。</p>
+<p>利率说的是，12 月 9 日美联储加息 25 个基点，并且预计 2027 年还有加息。持有一个零息的美元代币，机会成本随政策利率上升；同一周 The Block 的标题写着代币化国债的收益高过 Aave，链上的生息资产能直接在同一个钱包里和零息稳定币抢同一笔钱。这一条和规则一点关系都没有，却能单独解释存量下降。</p>
+<p>价格说的是，12 月 16 日 Coinbase 和 Circle 的股价同时创下 52 周新低，ARK 在当天买入（The Block 与 Decrypt 都做了报道，Decrypt 给出的数字是 1600 万美元）。这条是价格，不是供应，不能拿来互相证明，也不能说「市场在给规则定价」——股价里有太多别的东西。</p>
+<p>三个解释同时在，没有分解数据，我不选边。如果一定让我说这一周留下了什么，我会说两件并排的事实：规则的确定性在上升，存量在退；需求侧在同一天还在加码——日本的大行接近获批稳定币交易，韩国的银行在做汇款对接，欧洲在债务市场上做代币化，三条前后脚。需求在扩张、存量在收缩的组合，可以同时说明很多事，也可以什么都不说明。我不给结论。</p>
+<p>同一周，美联储的 Waller 说「DeFi crypto bros」逃不开对信任的需要。这句话放在这里挺合适：把「信任」写进条款，价格就是这一周的那几个百分比——1:1 的亏空由谁认、2 天能拿出多少现金、40% 的篮子怎么分。这些条款没有让信任变得便宜，只是让它变成了可以被审计的东西。</p>
+<p>接下来我会盯三样东西。第一是临时豁免的文本，期限、条件、可不可以续；第二是 40% 到底挂在资产还是对手方上，以及它有没有起算日；第三是第一份按新规则披露的储备构成，要看到篮子明细和久期分布，而不是一句「短期国债为主」。在这三样东西出现之前，这篇文章里能算的都只是比例，不是金额——就像 48 小时的窗口，它真正改变的是挤兑那两天的价格路径，而不是发行方报表上的某一栏。</p>
+<h2>信息来源</h2>
+<ul>
+<li>FDIC board approves final rule implementing GENIUS Act for payment stablecoins（The Block，2026-12-11）：<code>https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693</code></li>
+<li>OCC opens stablecoin license window ahead of GENIUS Act, setting up holiday crunch for issuers（The Block，2026-12-14）：<code>https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353</code></li>
+<li>US regulator kicks off stablecoin licensing under new federal rules（Cointelegraph，2026-12-14）：<code>https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules</code></li>
+<li>Stablecoin Issuers Have Five Weeks to Beat the GENIUS Act Deadline as OCC Opens Its Doors（Decrypt，2026-12-14）：<code>https://decrypt.co/385114/stablecoin-issuers-five-weeks-genius-act-deadline-occ-opens-doors</code></li>
+<li>OCC’s Gould says agency is ‘restoring’ credibility as Democratic oversight looms（The Block，2026-12-09）：<code>https://www.theblock.co/news/regulation/2026-12-09-occs-gould-says-agency-is-restoring-credibility-as-democratic-oversight-looms-452669</code></li>
+<li>Senators press OCC over World Liberty Financial bank charter after WLFI token fall（The Block，2026-12-15）：<code>https://www.theblock.co/news/regulation/2026-12-15-senators-press-occ-over-world-liberty-financial-bank-charter-after-wlfi-token-fall-455693</code></li>
+<li>Robinhood seeks OCC national trust bank charter to provide crypto custody（The Block，2026-12-16）：<code>https://www.theblock.co/news/regulation/2026-12-16-robinhood-seeks-occ-national-trust-bank-charter-provide-crypto-custody-455856</code></li>
+<li>Robinhood joins crypto firms seeking US national bank charters（Cointelegraph，2026-12-16）：<code>https://cointelegraph.com/news/robinhood-joins-crypto-firms-seeking-us-national-bank-charters</code></li>
+<li>US stablecoin rules could push Circle and SoFi toward Treasurys（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/news/us-stablecoin-rules-could-push-circle-and-sofi-toward-treasurys</code></li>
+<li>Stablecoin Supply Lowest Level Since 2025（The Block，2026-12-16）：<code>https://www.theblock.co/newsletters/data-and-insights/2026-12-16-stablecoin-supply-lowest-level-since-2025-455785</code></li>
+<li>Bank of England keeps £40 billion cap in final UK stablecoin framework（The Block，2026-12-15）：<code>https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499</code></li>
+<li>Bank of England lays out final terms for sterling stablecoins（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/news/bank-of-england-final-rules-systemic-sterling-stablecoins</code></li>
+<li>UK launches inquiry into stablecoins, digital pound and tokenization（Cointelegraph，2026-12-14）：<code>https://cointelegraph.com/news/uk-inquiry-stablecoins-britcoin-tokenization</code></li>
+<li>EU institutions reach digital euro deal, paving way for 2027 pilot（The Block，2026-12-10）：<code>https://www.theblock.co/news/regulation/2026-12-10-eu-digital-euro-deal-453187</code></li>
+<li>EU Council and Parliament reach agreement on digital euro rules（Cointelegraph，2026-12-10）：<code>https://cointelegraph.com/news/eu-council-parliament-reach-deal-digital-euro-rules</code></li>
+<li>EU Strikes Deal to Create Digital Euro, Ban 'No Cash' Signs（Decrypt，2026-12-10）：<code>https://decrypt.co/384930/eu-strikes-deal-to-create-digital-euro-ban-no-cash-signs</code></li>
+<li>Lagarde calls digital euro ‘much better’ than stablecoins as EU talks advance（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/lagarde-digital-euro-much-better-stablecoins-eu-cbdc</code></li>
+<li>ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says（Cointelegraph，2026-12-12）：<code>https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says</code></li>
+<li>Qivalis begins euro stablecoin rollout on Ethereum with select partners（Cointelegraph，2026-12-08）：<code>https://cointelegraph.com/news/qivalis-euro-stablecoin-rollout-ethereum-partners</code></li>
+<li>Fed raises rates by 25 basis points, projects further hikes in 2027（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook</code></li>
+<li>Fed Raises Interest Rates by 25 Basis Points as Bitcoin Again Trades Above $50K（Decrypt，2026-12-09）：<code>https://decrypt.co/384918/fed-raises-interest-rates-25-basis-points-bitcoin-price</code></li>
+<li>Bitcoin, ether walk back gains as Fed raises rates despite Trump demands for cuts（The Block，2026-12-09）：<code>https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807</code></li>
+<li>Tokenized Treasuries Now Pay More Yield Than Aave（The Block，2026-12-10）：<code>https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595</code></li>
+<li>NYSE parent ICE to allow USDC as collateral for crypto futures（Cointelegraph，2026-12-07）：<code>https://cointelegraph.com/news/nyse-parent-ice-usdc-as-collateral-crypto-futures</code></li>
+<li>Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment（The Block，2026-12-08）：<code>https://www.theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491</code></li>
+<li>Tether plans stake in Ethena Labs to widen its DeFi reach（Cointelegraph，2026-12-08）：<code>https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin</code></li>
+<li>Crypto exchange Kraken launches onchain USDC loans backed by bitcoin（The Block，2026-12-14）：<code>https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241</code></li>
+<li>Ark Invest buys Coinbase and Circle shares as both hit fresh 52-week lows（The Block，2026-12-16）：<code>https://www.theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746</code></li>
+<li>Cathie Wood Buys the Dip Again: ARK Adds $16M of Coinbase and Circle at One-Year Lows（Decrypt，2026-12-16）：<code>https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle</code></li>
+<li>Japan’s megabanks near stablecoin trading approval: Report（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report</code></li>
+<li>South Korea’s Kbank partners with SBI Holdings for stablecoin remittance system: reports（The Block，2026-12-14）：<code>https://www.theblock.co/news/business/2026-12-14-kbank-partners-sbi-stablecoin-remittance-455087</code></li>
+<li>Japan’s SBI and Upbit’s banking partner eye cross-border stablecoin payments（Cointelegraph，2026-12-14）：<code>https://cointelegraph.com/news/japans-sbi-upbit-banking-partner-cross-border-stablecoin-payments</code></li>
+<li>Euroclear, French central bank launch tokenized debt in $322B market（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/news/euroclear-french-central-bank-tokenized-debt</code></li>
+<li>MetaMask Wants to Be Where Your Paycheck Lands—Starting in Brazil and the US（Decrypt，2026-12-08）：<code>https://decrypt.co/384792/metamask-paycheck-stablecoins-brazil-us</code></li>
+<li>Fed’s Waller says ‘DeFi crypto bros’ can’t escape the need for trust（The Block，2026-12-11）：<code>https://www.theblock.co/news/defi/2026-12-11-feds-waller-says-defi-crypto-bros-cant-escape-the-need-for-trust-454916</code></li>
+<li>Prediction markets, digital dollar face new curbs in Senate defense bill（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/prediction-markets-digital-dollar-cbdc-curbs-senate-defense-bill</code></li>
+</ul>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/ai-cryptanalysis-research-access-2026.html">🔐 AI 成为密码学攻击面</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-tbill-coupling-2026.html">📑 稳定币的尽头是美债</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-haircut-capital-gate-2026.html">📐 2% 折扣率与资本关</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-freeze-moat-pricing-2026.html">❄ 冻结的定价</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-landscape-october-2026.html">🌍 2026 年 10 月稳定币格局</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_技术与政策动态15条.html">📋 本期技术与政策动态 15 条</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_稳定币与AI代理支付动态梳理.html">💸 稳定币与 AI 代理支付梳理</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_深度选题提纲.html">🗂 本期深度选题提纲</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
