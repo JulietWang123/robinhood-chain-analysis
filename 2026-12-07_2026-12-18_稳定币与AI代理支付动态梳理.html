@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年12月7日–12月18日 稳定币与 AI 代理支付：政策与行业动态重点梳理</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">稳定币</span><span class="tag">AI代理支付</span><span class="tag">GENIUS法案</span><span class="tag">FDIC</span><span class="tag">OCC</span><span class="tag">数字欧元</span><span class="tag">英国央行</span><span class="tag">储备集中度</span><span class="tag">代理钱包</span><span class="tag">专项梳理</span>
+            </div>
+            <h1 class="article-title">2026年12月7日–12月18日 稳定币与 AI 代理支付：政策与行业动态重点梳理</h1>
+            <p class="article-subtitle">FDIC 交出最终规则、OCC 打开约五周窗口；稳定币供应退到 2025 年以来最低，而代理的用量与支出仍然错位</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年12月18日</span>
+                <span class="meta-sep">·</span>
+                <span>约 6,137 字 · 阅读约 15 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>配套文件：<code>2026-12-07_2026-12-18_技术与政策动态15条.md</code>
+本文只做三件事：把本期窗口（2026-12-07 至 2026-12-18，素材库共 443 条）内稳定币与 AI 代理支付的信息按层级拆开；给出可以直接引用的判断与待观察指标；标出与上期（2026-11-21 至 2026-12-04）相比发生方向变化的地方。
+全部日期取原文发布日（素材库 <code>published</code> 字段，UTC，未做时区换算），美国事件个别本地日可能早一天。
+窗口内 CoinDesk 无产出（上一窗口 190 条），本期的美国监管条目主要来自 The Block、Decrypt、Cointelegraph，同一事件多有两条以上互相印证。</p>
+</blockquote>
+<hr />
+<h2>核心结论（先看这六句）</h2>
+<ol>
+<li>
+<p><strong>上期「细则能不能赶上 1 月 18 日」的问题，本期有两个机构给出了答案，而且是同一个方向。</strong> 12 月 11 日 FDIC 董事会通过实施 GENIUS Act 的最终规则，明确 <strong>1:1 储备、两天赎回窗口、储备按企业存款获得保险待遇</strong>；12 月 14 日 OCC 开放稳定币牌照窗口，<strong>当周一开始受理申请，窗口约五周</strong>，同时给现有发行人临时豁免。上期记录的是「美联储一家警告赶不上、另外三家说按期推进」的分裂，本期变成「两家最关键的落地机构把规则交了出来」。本窗口内未检索到美联储侧稳定币细则的新进展。</p>
+</li>
+<li>
+<p><strong>储备的监管焦点从「够不够」变成「集中在哪」。</strong> 12 月 15 日 Cointelegraph 报道新的 <strong>40% 储备集中度上限</strong>，并推断这会推动 Circle、SoFi 一类发行方把手里的储备更多转向国债。上上期（11-07 至 11-20）谈的是储备质量，上期谈的是流通份额的购买成本，本期新增的变量是<strong>储备的集中度约束</strong>——它直接改变发行人的资产负债表摆布方式，而不只是改变他们的获客方式。</p>
+</li>
+<li>
+<p><strong>英国用「额度上限 + 流动性通道」换稳定币进入央行体系。</strong> 12 月 15 日英国央行发布英镑稳定币最终框架，保留 <strong>400 亿英镑上限</strong>（同一数字被另一种表述写成约 <strong>513 亿美元</strong>），发行人可以获取央行流动性，但储备收益受限。这是一次明确的取舍：<strong>拿到央行背书，放弃储备收益</strong>。12 月 14 日英国还启动了稳定币、数字英镑与代币化的公开调查，说明这个上限本身仍是待议参数。</p>
+</li>
+<li>
+<p><strong>欧盟在同一条赛道上又一次选择绕开稳定币。</strong> 12 月 10 日欧洲议会与理事会就数字欧元法律框架达成协议，为 <strong>2027 年试点</strong>铺路（持有上限与处理费如何定已谈定，正式立法批准仍待走完）；此前 12 月 9 日拉加德称数字欧元「远好于」稳定币，12 月 8 日欧央行定 <strong>2027 年 5 月</strong>测试 Pontes DLT、<strong>34 家</strong>机构参与。日本走的是另一条路——12 月 17 日日本三大行接近获得稳定币交易批准，目标 <strong>2027 年 3 月</strong>商用。同一周里，欧洲在给稳定币找替代品，日本在给稳定币开闸。</p>
+</li>
+<li>
+<p><strong>规则落地与存量收缩同时发生。</strong> 12 月 16 日 The Block 报道<strong>稳定币供应处于 2025 年以来最低</strong>。上期的口径是「供应走平、支付量同比 +45%、30 天赎回 120 亿美元」，本期存量这一端继续退，规则这一端却密集推进。这两件事不矛盾：<strong>规则确定之后，合规成本从不确定的风险溢价变成确定的运营成本</strong>，此前观望的存量会先撤，再决定要不要进来。</p>
+</li>
+<li>
+<p><strong>AI 代理支付本期最硬的量化事实是「用量与支出错位」。</strong> 12 月 9 日 Decrypt 报道 AI Agents 已驱动 OpenRouter 近 <strong>80%</strong> 的 token 用量，但它们贡献的<strong>支出占比远小得多</strong>。12 月 18 日 Coinbase 的 Brian Armstrong 把 <strong>agentic finance</strong> 列为新的战略重心，称 Coinbase「不再只是一家加密公司」，并已上线应用内 AI 代理、允许用户把自建代理接入交易应用。两件事放在一起：<strong>推理侧的消耗已经指数级上来，支付侧的金额还没跟上</strong>；平台于是选择在「谁持有代理的账户」这一层先站住。</p>
+</li>
+</ol>
+<hr />
+<h2>一、稳定币政策：三条监管线在同一周收口</h2>
+<h3>A. 美国：FDIC 交出最终规则，OCC 打开牌照窗口</h3>
+<p>12 月 11 日，FDIC 董事会通过实施 GENIUS Act 的最终规则。三个要素值得逐条看：</p>
+<ul>
+<li><strong>1:1 储备</strong>：这是法律文本里的要求，规则层把它落成了可检查的标准。</li>
+<li><strong>两天赎回窗口</strong>：这是本期最容易被忽略、但对商业模式影响最大的一条。它把「发行方随时兑付」的软承诺，变成了一个有明确时限的硬义务；发行方的流动性摆布因此不能只靠短端国债的自然到期来兜。</li>
+<li><strong>储备按企业存款获得保险待遇</strong>：这一条与上期 FDIC 主席 Travis Hill「存款保险基金不应覆盖未投保的稳定币发行银行」的表态方向一致——保护的是<strong>储备那笔钱</strong>（银行倒闭时的存款人顺位），而不是<strong>代币持有人</strong>。两句话并不矛盾，但市场经常把它们读成矛盾。</li>
+</ul>
+<p>12 月 14 日，OCC 开放稳定币牌照窗口：当周一开始受理申请与豁免，窗口约<strong>五周</strong>，明确对准 GENIUS Act 的 <strong>1 月 18 日</strong>截止；同时对现有发行人给出临时豁免。</p>
+<p>两条消息拼起来，1 月 18 日之前的实际图景是：<strong>牌照通道开了一段有限的窗口，未拿到牌照的现有发行人靠临时豁免过渡。</strong> 这解释了一个此前无解的问题——如果 1 月 18 日硬边界真的到来，已经发了币却还没进联邦体系的发行人该怎么办。临时豁免是答案的一部分，但它没有回答豁免到期之后的状态。</p>
+<h3>B. 英国：400 亿英镑上限，换央行流动性通道</h3>
+<p>12 月 15 日英国央行发布英镑稳定币最终框架。两个方向同时出现：</p>
+<ul>
+<li><strong>保留 400 亿英镑上限</strong>（约 513 亿美元）：这个上限在讨论阶段曾被认为可能被取消或大幅提高，最终框架选择保留。上限的存在意味着一件事：英镑稳定币<strong>不可能靠规模取胜</strong>，它的商业模型必须建立在单位资产的收益率或场景垄断上，而在同一个框架里，<strong>发行人的储备收益被限制</strong>。</li>
+<li><strong>发行人可获央行流动性</strong>：这是真正的新东西。拿到央行流动性通道，等于英镑稳定币在极端赎回时有了一个市场之外的锚，对机构采用的意义大于对散户的意义。</li>
+</ul>
+<p>合起来就是一次清晰的交换：<strong>背书换取额度和收益。</strong></p>
+<p>需要同时注意的是 12 月 14 日英国启动的公开调查，方向涵盖稳定币、数字英镑与代币化。最终框架与调查并行，说明 400 亿英镑这个数字在英国内部仍是待议参数，而非终点。</p>
+<h3>C. 欧盟：数字欧元先拿到法律框架，稳定币继续等</h3>
+<p>12 月 10 日欧洲议会与理事会就数字欧元法律框架达成协议。已谈定的是<strong>持有上限与处理费如何确定</strong>，仍待的是<strong>正式立法批准</strong>。目标是 <strong>2027 年试点</strong>。</p>
+<p>这条线在本窗口内的密度相当高：</p>
+<ul>
+<li>12 月 8 日，欧央行定 <strong>2027 年 5 月</strong>测试 Pontes DLT，<strong>34 家</strong>机构参与；</li>
+<li>12 月 9 日，拉加德称数字欧元「远好于」稳定币；</li>
+<li>12 月 12 日，Cointelegraph 报道数字欧元可通过<strong>密码敏捷性</strong>（cryptographic agility）适配后量子；</li>
+<li>12 月 15 日，欧盟监管敦促用户避开未授权的服务商。</li>
+</ul>
+<p>把这四条并排，欧洲的态度没有被本窗口内美国的密集动作改变：<strong>合法渠道由央行自己持有，私人稳定币在渠道之外</strong>。「密码敏捷性」这条尤其值得记下——数字欧元在被设计时就预留了算法更换的接口，这与本窗口里以太坊、Circle、币安各自赶工后量子迁移形成了直接反差。</p>
+<h3>D. 本层判断：三条监管线各自收口</h3>
+<p>三条监管线在本窗口内各自收口，但收口的方式完全不同：<strong>美国是「规则先于牌照」，英国是「额度换通道」，欧盟是「通道先建」。</strong> 对发行方而言，美国那套最立即可用，英国那套最受限但背书最强，欧盟那套在 2027 年之前不构成可用通道。</p>
+<p>一个必须保留的谨慎：<strong>1 月 18 日之后美国稳定币的实际状态，取决于临时豁免的期限文本</strong>，而窗口内的报道没有给出这个期限。这一点应作为下期第一优先跟踪对象。</p>
+<hr />
+<h2>二、稳定币市场结构：存量继续退，机构仍在下注</h2>
+<h3>A. 存量端：供应处于 2025 年以来最低</h3>
+<p>12 月 16 日 The Block 报道稳定币供应处于 2025 年以来最低。这个数字需要与上一期的三个数字合起来读：</p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>口径</th>
+<th>上期（11-21 至 12-04）</th>
+<th>本期（12-07 至 12-18）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>供应</td>
+<td>走平</td>
+<td>处于 2025 年以来最低</td>
+</tr>
+<tr>
+<td>支付量</td>
+<td>同比 +45%</td>
+<td>本期无同口径新数据</td>
+</tr>
+<tr>
+<td>现金流</td>
+<td>30 天赎回 120 亿美元</td>
+<td>本期无同口径新数据</td>
+</tr>
+</tbody>
+</table>
+<p>必须强调口径隔离：<strong>赎回是流量，供应是存量，两者不能相减</strong>。上期 120 亿美元的 30 天赎回是流量口径，本期「2025 年以来最低」是存量口径。能说的只有一句：<strong>存量在退，且退到了两年低点。</strong></p>
+<h3>B. 抵押与流动性：稳定币开始进入期货抵押品</h3>
+<p>12 月 7 日 ICE 允许 <strong>USDC</strong> 作为加密期货的抵押品。这类消息不构成叙事，但它是「稳定币从支付工具变成金融基础设施部件」的典型一步：一旦某家衍生品清算所接受稳定币作为保证金，稳定币的信用就与清算体系的信用挂上了钩。</p>
+<p>同窗口的关联动作还有 12 月 8 日 Ethena 借入 USDT、以及 Tether 计划入股那笔安排。稳定币发行人从「卖币」转向「持股合作伙伴」，是本期另一条没人讨论的变化。</p>
+<h3>C. 亚太：日本开闸，韩国走汇款</h3>
+<ul>
+<li><strong>日本</strong>：12 月 17 日 The Block 报道日本三大行接近获得稳定币交易批准，目标 <strong>2027 年 3 月</strong>进入商用。这是三大行同时动作，且给出了明确的商用时间点。</li>
+<li><strong>韩国</strong>：12 月 14 日 Kbank 与 SBI 合作推进稳定币汇款。</li>
+</ul>
+<p>把两条放在英国的框架旁边：亚太落地的是<strong>场景</strong>（汇款、银行代币），欧洲落地的是<strong>替代品</strong>（数字欧元），美国落地的是<strong>规则</strong>（Final Rule + 牌照窗口）。<strong>同一资产的四种政策取向，在同一周里同时存在。</strong></p>
+<h3>D. 本层判断：确定性上升，存量下降</h3>
+<p>这一层的核心矛盾只有一个：<strong>监管确定性在上升，存量规模在下降。</strong> 两个方向都没有被本窗口内的证据推翻。</p>
+<p>一个需要明确否定的推断：不能把「供应降到 2025 年以来最低」归因于监管落地。窗口内没有给出因由的分解数据，这种因果链无法用素材库内容证实。</p>
+<hr />
+<h2>三、AI 代理支付：用量先跑，支出没跟上</h2>
+<h3>A. Coinbase 的战略转向：从加密公司到「代理金融」</h3>
+<p>12 月 18 日 The Block 报道 Brian Armstrong 把 <strong>agentic finance</strong> 列为新战略重心，并称 Coinbase「不再只是一家加密公司」。可核实的动作有两条：<strong>已上线应用内 AI 代理</strong>、<strong>允许用户把自建代理接入交易应用</strong>。</p>
+<p>这条要接上本窗口内另外两句 Armstrong 的表态：12 月 12 日 Cointelegraph 报道他称加密将成为 AI 的首选货币，理由是<strong>数学证明与保证</strong>。把「首选货币」与「不再只是一家加密公司」放在一起读，Coinbase 的定位变化就很清楚：<strong>它要占的是代理的账户层，而不是代币的现货层。</strong></p>
+<p>同期另一条对照来自 ConsenSys：12 月 14 日 Decrypt 报道 Joe Lubin 称「你很快会和你的 MetaMask 说话」，把 AI 当作加密产品的用户界面。</p>
+<h3>B. OpenRouter 的 80%：用量与支出的背离</h3>
+<p>12 月 9 日 Decrypt 给出本期最重要的一组量化事实：</p>
+<ul>
+<li>AI Agents 已驱动 OpenRouter 近 <strong>80%</strong> 的 token 用量；</li>
+<li>但它们贡献的<strong>支出占比远小得多</strong>。</li>
+</ul>
+<p>把这组数字与本窗口内的代理支付基础设施动作对照：</p>
+<ul>
+<li>12 月 14 日 Decrypt 报道 OpenAI 的 <strong>Skydive</strong> 语音控制桌面，最快 26 倍；</li>
+<li>12 月 8 日 Decrypt 报道 MetaMask 想做「工资到账地」，先打巴西与美国两个市场，接入 MoonPay，并引导用户进入生息稳定币余额；</li>
+<li>12 月 14 日 Joe Lubin 的「对话式钱包」。</li>
+</ul>
+<p>合起来读：<strong>代理的用量已经接近饱和在推理侧，而付费侧仍然由人类行为主导。</strong> 这恰好与本站已发布长文《触达 55%，成交不到 1%》测得的方向一致——代理并不缺触达，缺的是能把金额交出去的那一步。本期新增的证据是：<strong>这个缺口在推理用量暴涨之后依然没有被填上</strong>，甚至被放大（用量上去了，平均单体支出下来了）。</p>
+<p>必须注意的界定：<strong>OpenRouter 的 token 用量与「代理支付的交易额」是完全不同的口径</strong>，前者不能换算成后者。素材库没有给出任何可以换算的中间数据，两者只能并列陈述。</p>
+<h3>C. 规则侧：自托管钱包与经纪活动的界线被列为优先</h3>
+<p>12 月 10 日 The Block 报道，SEC 交易与市场司把「<strong>区分自托管钱包与经纪活动</strong>」列为优先事项。报道给出的署名人物是该司司长 <strong>Jamie Selway</strong>；12 月 17 日 The Block 另一条报道记下 Selway 在 <strong>12 月 9 日</strong>的政策峰会上给出过代币化证券的<strong>两年计划</strong>。</p>
+<p>这两条之所以属于本专题，原因在于：<strong>代理要能付钱，必须先被定义成什么。</strong> 如果用户自建、用户授权的代理钱包被归入经纪活动，它就必须持牌；如果不被归入，它就能以工具身份存在。这个界线决定了代理钱包的形态，而不只是决定了它的合规成本。</p>
+<p>同日另有一条方向相似的消息：12 月 16 日 The Block 报道 SEC 明确某些 DeFi 借贷池<strong>不需要注册</strong>。</p>
+<p>需要注意的日期错位：<strong>12 月 10 日的报道，引用的峰会是 12 月 9 日</strong>。报道发布日与事件发生日不同，在引用时必须分开写。</p>
+<h3>D. 本层判断：没有起量信号，只有三件基础事</h3>
+<p>AI 代理支付在本窗口内没有出现新的产品级「起量」信号。出现的是三件更基础的事：<strong>平台选边（Coinbase 把代理金融列战略）、口径暴露（OpenRouter 的 80% 用量与支出错位）、规则划线（自托管钱包与经纪活动）</strong>。</p>
+<p>按本站已发布长文的三篇分工（《授权缺口》《五方否决权》《触达 55% 成交不到 1%》），本期新增的独立事实只有一条：<strong>策略层第一次由一家上市加密公司把「代理」写成战略重心，而不只是产品功能。</strong> 这一条是否成立，取决于该公司下一期财报是否单列相关收入——目前素材库没有这项数据。</p>
+<hr />
+<h2>四、横向合规条目：本期窗口内与稳定币 / 代理支付间接相关</h2>
+<p>这一节收的是「不属于三条主线、但写文章时可能被引用」的条目。它们共同的特征是<strong>约束的是通道与账户，而不是资产本身</strong>。</p>
+<h3>A. 通道侧：执法与冻结能力在本窗口继续被行使</h3>
+<ul>
+<li><strong>12 月 14 日</strong>：The Block 报道 Tether 在 2026 年内冻结超过 <strong>3,800 个钱包</strong>，累计冻结规模约 <strong>72 亿</strong>。这条与本站已发布长文《冻结能力如何被定价》属于同一条线索，本期的新数据点是<strong>年度冻结的钱包数量</strong>——它把「发行方是否愿意冻结」这个理论争论换成了一个可数的执行记录。</li>
+<li><strong>12 月 17 日</strong>：The Block 报道 Cash App / Block 就反洗钱事项达成和解，金额接近 <strong>9.64 亿美元</strong>。这条的归属不是稳定币，而是<strong>支付通道</strong>：一家托管稳定币与法币出入金通道的公司在 AML 项下的处罚上界。对做代理支付的团队而言，这是「通道合规成本」最直白的一个锚。</li>
+<li><strong>12 月 17 日</strong>：The Block 报道欧盟第 <strong>22</strong> 轮对俄罗斯制裁首次针对加密公司（含 KuCoin 一类交易平台）。这条说明<strong>制裁正从钱包地址层面下沉到平台实体层面</strong>，与冻结机制的演进方向一致。</li>
+</ul>
+<h3>B. 司法与税务：三则彼此独立的判例性消息</h3>
+<ul>
+<li><strong>12 月 11 日</strong>：华盛顿州一名法官裁定 Coinbase 的<strong>质押不构成证券</strong>。这条对稳定币的直接意义有限，但它属于「什么不需要注册」的清单，与 12 月 16 日 SEC 明确某些 DeFi 借贷池不需注册属同一方向——<strong>监管正在用「逐类划出不需牌照的清单」来替代统一规则</strong>。</li>
+<li><strong>12 月 16 日</strong>：荷兰参议院决定保留未实现利得税的相关安排。对持有稳定币生息产品的欧盟居民，这是税务侧的落地变量。</li>
+<li><strong>12 月 17 日</strong>：美国多州起诉，试图阻止 CFTC 的预测市场相关规则。这条归入「联邦与州的权限争夺」，与稳定币牌照窗口属同一层级的监管冲突，但主体不同。</li>
+</ul>
+<h3>C. 香港与越南一类的「吸引力侧」动作</h3>
+<ul>
+<li><strong>12 月 10 日</strong>：香港通过加密税收优惠法案。这条与本期英国 18 项代币化承诺、欧盟的数字欧元立法是三块不同的拼图：<strong>英国给排期表、欧盟给央行通道、香港给税收优惠</strong>。对发行方与做市机构而言，选择落点时的比较维度因此从「牌照」扩展到「税」。</li>
+<li>上一期（11-21 至 12-04）记录过香港金管局的代币化债券平台（10 家银行），本期没有同题的新进展。<strong>不应把 12 月的税收优惠与 11 月的债券平台写成同一件事的连续步骤</strong>——两者主体不同（特区政府立法与金管局平台），窗口内没有证据显示它们有先后设计关系。</li>
+</ul>
+<h3>D. 本层判断：收钱的规则跑在写规则之前</h3>
+<p>这一层最值得引用的一句是：<strong>通道侧的合规成本正在变得可计量（9.64 亿美元、3,800 个钱包、第 22 轮制裁），而资产侧的规则还在制定（美国牌照窗口、英国额度上限、欧盟立法待批）。</strong> 也就是说，<strong>已经在收钱的规则比还在写的规则跑得更快</strong>。这个判断对代理支付尤其重要——代理要付钱，钱必须先过通道，而通道的规则已经是一部有判例和罚单的法，不是草案。</p>
+<hr />
+<h2>五、数据与口径附录（写文章时可直接引用）</h2>
+<p>本节把窗口内所有可引用的量化事实按主题列出，并标注口径风险。<strong>标 ⚠️ 的行是有明确口径陷阱、不可外推的。</strong></p>
+<h3>A. 稳定币条款类（硬约束）</h3>
+<table class="compare-table">
+<thead>
+<tr>
+<th>事实</th>
+<th>日期</th>
+<th>主体</th>
+<th>来源</th>
+<th>口径风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最终规则含 <strong>1:1 储备、两天赎回窗口、储备按企业存款获保险待遇</strong></td>
+<td>12/11</td>
+<td>FDIC 董事会</td>
+<td>The Block</td>
+<td>无。条款级事实</td>
+</tr>
+<tr>
+<td>OCC 开放牌照窗口，<strong>约五周</strong>，当周一受理，对准 1/18</td>
+<td>12/14</td>
+<td>OCC</td>
+<td>The Block、Decrypt、Cointelegraph 三家互证</td>
+<td>无</td>
+</tr>
+<tr>
+<td>对现有发行人给予<strong>临时豁免</strong></td>
+<td>12/14</td>
+<td>OCC</td>
+<td>Cointelegraph</td>
+<td>⚠️ 窗口内未给出豁免期限文本，不可断言「豁免到某日」</td>
+</tr>
+<tr>
+<td>新增 <strong>40% 储备集中度上限</strong></td>
+<td>12/15</td>
+<td>监管侧</td>
+<td>Cointelegraph</td>
+<td>⚠️ 报道为「或推」Circle/SoFi 转向国债，属推断非定论</td>
+</tr>
+<tr>
+<td>英国保留 <strong>400 亿英镑上限</strong>（≈ <strong>513 亿美元</strong>）</td>
+<td>12/15</td>
+<td>英国央行</td>
+<td>The Block、Cointelegraph</td>
+<td>⚠️ 两个数字是<strong>同一个数字的两种表述</strong>，不是一个上限加一个下限</td>
+</tr>
+<tr>
+<td>英国发行人可获央行流动性、但限储备收益</td>
+<td>12/15</td>
+<td>英国央行</td>
+<td>Cointelegraph</td>
+<td>无</td>
+</tr>
+<tr>
+<td>数字欧元法律框架达成协议，目标 <strong>2027 试点</strong></td>
+<td>12/10</td>
+<td>议会+理事会</td>
+<td>The Block、Cointelegraph</td>
+<td>正式立法批准仍待走完</td>
+</tr>
+<tr>
+<td>欧央行定 <strong>2027 年 5 月</strong>测 Pontes DLT、<strong>34 家</strong>参与</td>
+<td>12/08</td>
+<td>ECB</td>
+<td>Cointelegraph</td>
+<td>无</td>
+</tr>
+<tr>
+<td>日本三大行接近获稳定币交易批准，目标 <strong>2027 年 3 月</strong>商用</td>
+<td>12/17</td>
+<td>三大行</td>
+<td>The Block</td>
+<td>⚠️ 是「接近获得」，非已获批</td>
+</tr>
+</tbody>
+</table>
+<h3>B. 存量与流量（口径隔离表）</h3>
+<table class="compare-table">
+<thead>
+<tr>
+<th>事实</th>
+<th>日期</th>
+<th>口径</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稳定币供应处于 <strong>2025 年以来最低</strong></td>
+<td>12/16</td>
+<td><strong>存量</strong></td>
+<td>The Block</td>
+</tr>
+<tr>
+<td>支付量同比 <strong>+45%</strong>、30 天赎回 <strong>120 亿美元</strong></td>
+<td>11-21 至 12-04（上期）</td>
+<td>流量</td>
+<td>上期梳理</td>
+</tr>
+<tr>
+<td>AI Agents 驱动 OpenRouter 近 <strong>80%</strong> token 用量，支出占比远小得多</td>
+<td>12/09</td>
+<td><strong>用量，非金额</strong></td>
+<td>Decrypt</td>
+</tr>
+<tr>
+<td>Tether 2026 年内冻结超 <strong>3,800 个钱包</strong>、累计约 <strong>72 亿</strong></td>
+<td>12/14</td>
+<td>累计存量</td>
+<td>The Block</td>
+</tr>
+<tr>
+<td>Cash App / Block AML 和解近 <strong>9.64 亿美元</strong></td>
+<td>12/17</td>
+<td>一次性金额</td>
+<td>The Block</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ 上述「存量」与「流量」两列<strong>在任何情况下不可相减或相除</strong>。上期的 120 亿美元是 30 天赎回流量，本期的「2025 年以来最低」是存量水位，两个数字之间没有可计算关系。</p>
+<h3>C. 被本期明确否证的推断</h3>
+<p>写文章时应主动排除的三条：</p>
+<ol>
+<li><strong>不能用「供应降到 2025 年以来最低」论证「监管落地压制了稳定币需求」。</strong> 窗口内没有任何因由分解数据，这个因果链无法证实。</li>
+<li><strong>不能把 12/11 的「储备按企业存款获保险待遇」读成「代币持有人获得存款保险」。</strong> 受保主体是储备那笔银行债权，不是代币。这与上期 FDIC 主席的表态方向一致，不构成矛盾。</li>
+<li><strong>不能用 OpenRouter 的 80% token 用量去推演代理支付的交易额。</strong> 两个口径没有换算桥梁，素材库未给出任何中间数据。</li>
+</ol>
+<hr />
+<h2>📌 上期 → 本期：三个方向变化</h2>
+<table class="compare-table">
+<thead>
+<tr>
+<th>主题</th>
+<th>上期（11-21 至 12-04）</th>
+<th>本期（12-07 至 12-18）</th>
+<th>变化性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国 GENIUS Act 实施</td>
+<td>美联储一家警告赶不上，另三家称按期推进；FDIC 主席呼吁修法</td>
+<td>FDIC 交出最终规则（1:1 储备、两天赎回、储备按企业存款保险）；OCC 开放约五周牌照窗口并给现有发行人临时豁免</td>
+<td><strong>由分歧转为落地</strong></td>
+</tr>
+<tr>
+<td>储备与收益</td>
+<td>储备质量是焦点；收益边界在 MiCA 项下被讨论</td>
+<td>新增 <strong>40% 储备集中度上限</strong>；英国保留 400 亿英镑上限并限制储备收益</td>
+<td><strong>由质量转向集中度与收益</strong></td>
+</tr>
+<tr>
+<td>存量与规则的关系</td>
+<td>供应走平、支付量 +45%，规则还在等</td>
+<td>规则密集落地，供应退到 2025 年以来最低</td>
+<td><strong>反向</strong></td>
+</tr>
+<tr>
+<td>欧盟路径</td>
+<td>Pablo Hernández de Cos 称倾向代币化银行存款而非稳定币</td>
+<td>数字欧元法律框架达成协议、目标 2027 试点；拉加德称其「远好于」稳定币</td>
+<td><strong>由表态转为立法进程</strong></td>
+</tr>
+<tr>
+<td>AI 代理支付</td>
+<td>触达半数商户、订单不足 1%；OpenAI/Anthropic 主动要规则；Visa 扩到代收</td>
+<td>OpenRouter 近 80% token 用量但支出占比远小；Coinbase 把 agentic finance 列战略；SEC 优先区分自托管钱包与经纪活动</td>
+<td><strong>由渗透率缺口转为账户层与规则划线</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔭 待观察指标（可直接用于下期跟踪）</h2>
+<ol>
+<li><strong>OCC 牌照窗口的结果</strong>：约五周的窗口在 1 月 18 日前关闭，实际获得受理与豁免的发行人数是这一轮实施的核心读数。</li>
+<li><strong>临时豁免的期限文本</strong>：窗口内未给出具体期限，这决定 1 月 18 日之后未持牌发行人的状态。</li>
+<li><strong>美联储稳定币细则是否出现</strong>：上期是四家进度不一中的掉队方，本期窗口内未检索到其新进展。</li>
+<li><strong>40% 储备集中度上限的最终形式</strong>：若落地，Circle、SoFi 一类发行方的储备构成是否真的转向国债。</li>
+<li><strong>英国 400 亿英镑上限会不会在调查后上调</strong>：最终框架已定，公开调查仍开，说明这个数字仍是活的。</li>
+<li><strong>稳定币供应的存量拐点</strong>：「2025 年以来最低」之后是否回升，比任何牌照宣布都更能反映真实需求。</li>
+<li><strong>代理支付是否出现「支出」口径的数据</strong>：OpenRouter 给出的是 token 用量，缺的是金额。谁先给出代理支付的金额级数据，谁就定义了这条赛道的刻度。</li>
+<li><strong>SEC 自托管钱包与经纪活动的界线如何表述</strong>：这条线决定代理钱包的产品形态，比代币化证券的两年计划更影响代理支付。</li>
+<li><strong>日本三大行的 2027 年 3 月商用节点是否保住</strong>：这是亚太唯一给出明确商用时间的银行系安排。</li>
+</ol>
+<hr />
+<p><strong>信息来源</strong>：The Block、Decrypt、Cointelegraph、Glassnode Insights（素材库 <code>crawler/data/articles.db</code>，窗口 2026-12-07 至 2026-12-18，共 <strong>443 条</strong>；该窗口 CoinDesk 无产出）；政策原文与公司公告以条目内链接为准。</p>
+<p><strong>编制日期</strong>：2026-12-18</p>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_技术与政策动态15条.html">📋 本期 15 条动态</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/quantum-cryptography-governance-vacuum-2026.html">🔐 量子恐慌与治理真空</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-freeze-moat-pricing-2026.html">❄️ 冻结的定价</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-tbill-coupling-2026.html">📜 稳定币的尽头是美债</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-haircut-capital-gate-2026.html">✂️ 2% 折扣率这道资本关</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-equity-three-routes-2026.html">🏛️ 代币化美股的三条路线</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/tokenized-equity-issuer-consent-2026.html">✍️ 发行人同意权</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/alpaca-finra-clearing-absorption-2026.html">🧾 清算层被收编</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/ai-agent-payment-authorization-gap-2026.html">🔑 授权缺口</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
