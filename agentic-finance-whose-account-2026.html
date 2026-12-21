@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账户是谁的</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8fafc;
+            --bg2: #f1f5f9;
+            --bg3: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text2: #334155;
+            --text3: #64748b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --tag-bg: #e0f2fe;
+            --tag-text: #0369a1;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ── Nav Bar ── */
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(248,250,252,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: .5px;
+        }
+        .nav-brand:hover { opacity: .8; }
+        .nav-links-list {
+            display: flex; gap: 20px; list-style: none;
+        }
+        .nav-links-list a {
+            font-size: .82em; color: var(--text3);
+            text-decoration: none; transition: color .2s;
+        }
+        .nav-links-list a:hover { color: var(--accent); }
+
+        /* ── Article Wrapper ── */
+        .article-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* ── Article Header ── */
+        .article-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+        .article-tags {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tag {
+            font-size: .72em; font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            letter-spacing: .3px;
+        }
+        .tag.gold {
+            background: var(--gold-light);
+            color: var(--gold);
+        }
+        .article-title {
+            font-size: 2em; font-weight: 800;
+            line-height: 1.3; color: var(--text);
+            margin-bottom: 12px;
+            letter-spacing: -.3px;
+        }
+        .article-subtitle {
+            font-size: 1.05em; color: var(--text3);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+        .article-meta {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: 16px; font-size: .8em; color: var(--text3);
+        }
+        .meta-author {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .author-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7em; font-weight: 700;
+        }
+        .meta-sep { color: var(--border); }
+
+        /* ── Lead Block ── */
+        .lead-block {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 18px 22px;
+            margin: 32px 0;
+            font-size: .95em;
+            color: var(--text2);
+            line-height: 1.75;
+        }
+        .lead-block .cite {
+            display: block; margin-top: 10px;
+            font-size: .82em; color: var(--text3);
+        }
+        .lead-block .cite a {
+            color: var(--accent); text-decoration: none;
+        }
+        .lead-block .cite a:hover { text-decoration: underline; }
+
+        /* ── Body Typography ── */
+        .article-body h2 {
+            font-size: 1.35em; font-weight: 700;
+            color: var(--text);
+            margin: 44px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+            position: relative;
+        }
+        .article-body h2::before {
+            content: '';
+            position: absolute; bottom: -2px; left: 0;
+            width: 48px; height: 2px;
+            background: var(--accent);
+        }
+        .article-body h3 {
+            font-size: 1.08em; font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+        }
+        .article-body h4 {
+            font-size: .95em; font-weight: 700;
+            color: var(--accent);
+            margin: 22px 0 8px;
+        }
+        .article-body p {
+            margin-bottom: 18px;
+            color: var(--text2);
+            line-height: 1.85;
+        }
+        .article-body p:first-of-type {
+            font-size: 1.05em;
+        }
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .article-body em {
+            color: var(--text3);
+        }
+        .article-body a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .article-body a:hover { text-decoration: underline; }
+
+        /* ── Tables ── */
+        .article-body table, .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 32px;
+            font-size: .88em;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        }
+        .article-body thead, .compare-table thead {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: #fff;
+        }
+        .article-body thead th, .compare-table thead th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .article-body tbody tr:nth-child(odd), .compare-table tbody tr:nth-child(odd) {
+            background: var(--bg2);
+        }
+        .article-body tbody tr:nth-child(even), .compare-table tbody tr:nth-child(even) {
+            background: #fff;
+        }
+        .article-body tbody tr:hover, .compare-table tbody tr:hover {
+            background: var(--accent-light);
+        }
+        .article-body td, .compare-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text2);
+        }
+        .article-body td:first-child, .compare-table td:first-child {
+            font-weight: 600; color: var(--text);
+        }
+        .hl-good { color: #059669; font-weight: 600; }
+        .hl-neutral { color: var(--gold); font-weight: 600; }
+
+        /* ── Lists ── */
+        .article-body ul, .article-body ol {
+            margin: 16px 0;
+            padding-left: 1.6rem;
+            color: var(--text2);
+        }
+        .article-body li {
+            margin: 6px 0;
+            line-height: 1.7;
+        }
+
+        /* ── Blockquote ── */
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 14px 20px;
+            margin: 24px 0;
+            background: var(--accent-light);
+            border-radius: 0 8px 8px 0;
+            color: var(--text2);
+            font-style: italic;
+        }
+
+        /* ── Highlight Box ── */
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .highlight-box h4 {
+            font-size: .9em; font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .highlight-box ul {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .highlight-box ul li {
+            font-size: .88em; color: var(--text2);
+            padding-left: 18px; position: relative;
+            line-height: 1.6;
+        }
+        .highlight-box ul li::before {
+            content: '▸';
+            position: absolute; left: 0;
+            color: #6366f1; font-size: .8em; top: 2px;
+        }
+
+        /* ── Feature Cards Grid ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0 32px;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .feature-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37,99,235,.1);
+        }
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        .feature-name {
+            font-size: .88em; font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .feature-desc {
+            font-size: .8em; color: var(--text3);
+            line-height: 1.6;
+        }
+
+        /* ── Protocol Map Grid ── */
+        .protocol-map {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .protocol-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .protocol-name {
+            font-size: .85em; font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: var(--font-mono);
+        }
+        .protocol-role {
+            font-size: .78em; color: var(--text3);
+            line-height: 1.5;
+        }
+        .protocol-item.highlight-protocol {
+            border-color: #059669;
+            background: #ecfdf5;
+            box-shadow: 0 2px 8px rgba(5,150,105,.12);
+        }
+        .protocol-item.highlight-protocol .protocol-name {
+            color: #047857;
+        }
+        .protocol-item.highlight-protocol .protocol-role {
+            color: #065f46;
+        }
+
+        /* ── Horizontal Rule ── */
+        .article-body hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 36px 0;
+        }
+
+        /* ── Code ── */
+        .article-body code {
+            background: var(--bg2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .88em;
+            font-family: var(--font-mono);
+            color: #4338ca;
+        }
+
+        /* ── Sources Section ── */
+        .sources-section {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .sources-section h3 {
+            font-size: .9em; font-weight: 700;
+            color: var(--text3);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        .sources-list {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .sources-list li {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .source-num {
+            min-width: 22px; height: 22px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .7em; font-weight: 700;
+            margin-top: 1px; flex-shrink: 0;
+        }
+        .source-content {
+            font-size: .82em; color: var(--text3);
+            line-height: 1.6;
+        }
+        .source-content a {
+            color: var(--accent); text-decoration: none;
+            word-break: break-all;
+        }
+        .source-content a:hover { text-decoration: underline; }
+
+        /* ── Cross-nav ── */
+        .cross-nav {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .cross-nav a {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .84em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .2s;
+        }
+        .cross-nav a:hover {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--border);
+            font-size: .78em; color: var(--text3);
+        }
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .article-title { font-size: 1.5em; }
+            .article-wrap { padding: 32px 16px 60px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .protocol-map { grid-template-columns: 1fr; }
+            .article-body table, .compare-table { font-size: .78em; }
+            .article-body table th, .article-body table td,
+            .compare-table th, .compare-table td
+            { padding: 8px 10px; }
+            .nav-bar { padding: 10px 16px; }
+            .nav-links-list { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── Nav Bar ── -->
+    <nav class="nav-bar">
+        <a class="nav-brand" href="https://julietwang123.github.io/erc8211-analysis/">⛓ BlockChain 研报</a>
+        <ul class="nav-links-list">
+            <li><a href="https://julietwang123.github.io/blockchain-2025-report/">年度报告</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-legislation-defi/">稳定币立法</a></li>
+            <li><a href="https://julietwang123.github.io/stablecoin-chain-competition/">公链竞争</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── Article Wrapper ── -->
+    <div class="article-wrap">
+        <!-- Header -->
+        <header class="article-header">
+            <div class="article-tags">
+                <span class="tag">#agentic finance</span><span class="tag">#自托管钱包</span><span class="tag">#经纪活动</span><span class="tag">#SEC</span><span class="tag">#MetaMask</span><span class="tag">#Coinbase</span>
+            </div>
+            <h1 class="article-title">账户是谁的</h1>
+            <p class="article-subtitle">agentic finance 的托管账户、自托管钱包与经纪活动界线</p>
+            <div class="article-meta">
+                <span class="meta-author">
+                    <span class="author-avatar">鉴</span>
+                    <strong>鉴叔</strong>
+                </span>
+                <span class="meta-sep">·</span>
+                <span>2026年12月18日</span>
+                <span class="meta-sep">·</span>
+                <span>约 7,667 字 · 阅读约 19 分钟</span>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body">
+            <blockquote>
+<p>本文依据 2026 年 12 月 7 日至 12 月 18 日的公开报道整理，所有引用都标注来源与报道发布日期。
+所有日期均为报道发布日（UTC）。窗口内报道没有写清的口径，文中直接标出来，不做补全。
+凡是需要区分「报道说的」和「我推的」，我会分开写。</p>
+</blockquote>
+<div class="lead-block"><strong>核心结论：</strong> 12 月 18 日 Coinbase 把 agentic finance 写进战略，12 月 10 日 SEC 交易与市场司把「区分自托管钱包与经纪活动」列为优先，这两件事问的是同一个问题的两面：代理下单时，那个被操作的账户在法律上归谁。托管路径里，权限边界由平台在接口层实现，责任留在平台，代价是用户只能在平台允许的范围内动钱；自托管路径里，权限边界必须由钱包自己实现，责任随私钥一起回到用户，好处是不需要任何人批准。这条界线决定的不是合规成本，是产品形态：同一套代理代码，接在交易所账户上是平台的延伸，接在自己钱包上是一件工具。窗口内没有任何一份规则给出答案，能确定的只有一件事——这个选择必须在权限设计的第一天做完，晚改要迁移全部已授权用户。</div>
+<p>先把边界说清楚。这个问题之前，本系列已经用四篇文章处理过「为什么代理付不出钱」：《代理支付的授权缺口》（<code>ai-agent-payment-authorization-gap-2026</code>）算过 1.38 亿笔之后的额度、撤销、退款、责任与 KYA 五个缺口；《五方否决权》（<code>ai-agent-payment-five-vetoes-2026</code>）解释过为什么打通需要五家同时点头；《触达 55%，成交不到 1%》（<code>agent-payment-real-penetration-2026</code>）拆过三层分母；《代理支付的承保缺口》（<code>ai-agent-payment-underwriting-gap-2026</code>）找过第一份保单会从哪儿来。这四条都在回答同一个问题：钱为什么还没流起来。本文不回答那个问题，本文假设它已经流起来了，改问一件更靠前、也更少被写的事：<strong>钱从哪个账户出，这个账户归谁，谁在监管上对这个账户负责。</strong> 这是形态学问题，不是渗透率问题。代币化许可那一组文章（<code>tokenized-permission-as-commodity-2026</code> 等）讨论的是发行端和权利层，与账户端没有交集，本文只在必要处引用，不重论。</p>
+<h2>引言：一笔订单里藏着三个「谁」</h2>
+<p>12 月 18 日 The Block 的标题引了 Coinbase 首席执行官 Brian Armstrong 的话：公司「不再只是一家加密公司」，agentic finance 被列为新的战略重心。12 月 10 日 The Block 的另一条报道里，SEC 交易与市场司把「区分自托管钱包与经纪活动」列为优先项。两条报道相隔八天，讲的是同一件事的两头：一头在造产品，一头在问这个东西该怎么归类。</p>
+<p>把一笔订单拆开，会看到三个「谁」。</p>
+<p>谁下的单——代理。谁的钱——用户。谁的账户——这才是窗口里没有人正面回答的那个。</p>
+<p>在 Coinbase 的路径上，代理是应用内的一项功能，或者一个被用户接进交易应用的外部程序；下单指令来自它，钱来自用户的账户余额，而账户记在 Coinbase 的账本上。出问题要调记录，调的是用户的实名信息，不是代理的。换成自托管钱包，同一笔买入变成一条链上交易：代理签名，广播，确认，链上只留下一个地址和一笔金额。没有人能替你把钱划回来，也没有人能替你查「当时是谁让我这么点的」。</p>
+<p>同一笔买卖，两个世界里的责任链长度不一样。本文要做的，就是把这条链一节一节量出来，看它在哪一节断掉。</p>
+<h2>一、两条正在分岔的路径</h2>
+<p>Coinbase 在 agentic finance 这条线上，窗口内能核的只有两条。12 月 18 日 The Block 报道：应用内的 AI 代理已经上线；允许用户把自己搭的代理接进交易应用的功能也已经上线。Armstrong 的表述是这家公司「不再只是一家加密公司」。这两句话放在一起，意思很具体——代理不是 Coinbase 自己雇的一个客服机器人，用户可以带自己的代理进场。</p>
+<p>MetaMask 那条线在窗口内有两条事实，方向一致。12 月 8 日 Decrypt 报道，这个自托管钱包接上了 MoonPay 的通道，让巴西和美国的用户把工资和客户付款直接收进一个生息稳定币余额，报道用的说法是它想做成「工资到账地」。同一方向的另一端在 12 月 11 日：Cointelegraph 报道 Mesh 通过收购 Aurex 借 Pix 网络进入巴西，做的是同一个市场的收款管道。12 月 14 日 Decrypt 报道，Joe Lubin 说机器智能会让加密对下一个十亿用户可用，起点是自己的钱包，「你很快会和你的 MetaMask 说话」。要补一个窗口外的产品背景：2026 年 8 月 6 日 Decrypt 报道过 MetaMask 的自托管 AI 钱包 Agent Wallet，口径是「让 AI 代理在用户设定的限额内执行链上交易」。这条只用来对齐产品形态，不作为本期证据。</p>
+<p>把两条线摆在一起，分岔点不在技术栈，而在「权限边界画在哪一层」。</p>
+<p>Coinbase 的路径里，账户在平台账本上。代理的权限是平台发的一把钥匙：能下什么单、单笔多少、能不能提币、能不能跨品种，全部由平台在接口层定义，也由平台在接口层收回。平台改一次规则，所有代理立刻受新规则约束——这是它的效率来源。</p>
+<p>MetaMask 的路径里，账户是一串助记词。代理要动钱，就得拿到私钥或者签名能力。交易一旦广播出去，没有任何第三方能撤回。窗口内唯一能事后干预链上资金的是稳定币发行人——12 月 14 日 The Block 报道 Tether 在 2026 年冻结了 3,800 多个钱包，累计 10,100 多个钱包、72 亿美元 USDT——但那是发行人的执法权，不是钱包的权限机制。把这两件事混成一件，会得出一个危险的推断：以为钱包那一侧也有一个「冻结」按钮可用。</p>
+<p><strong>表 1：两条路径在权限、责任、合规三个维度上的对照</strong></p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>维度</th>
+<th>平台托管路径（Coinbase）</th>
+<th>自托管钱包路径（MetaMask）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账户的位置</td>
+<td>平台账本上的账户余额</td>
+<td>链上地址，钥匙在用户手里</td>
+</tr>
+<tr>
+<td>代理的权限从哪来</td>
+<td>平台发的钥匙：应用内用代理，或把自建代理接进交易应用（12-18）</td>
+<td>私钥或签名能力；窗口外 2026 年 8 月的 Agent Wallet 口径是「用户设定的限额」</td>
+</tr>
+<tr>
+<td>权限边界由谁实现</td>
+<td>平台，在接口层，可以远程收回</td>
+<td>钱包，在客户端；限额写在钱包里，不写在链上</td>
+</tr>
+<tr>
+<td>出了问题谁被追</td>
+<td>平台：有牌照、有资本、有反洗钱义务（12-18 报道的 9.64 亿美元罚单即这一类追责）</td>
+<td>用户：广播后没有第三方能撤回；能事后冻结的是发行人（12-14 Tether）</td>
+</tr>
+<tr>
+<td>监管上归入什么</td>
+<td>经纪交易商／交易所，已有框架，正在变细（12-08 提案）</td>
+<td>未定：SEC 交易与市场司把它列为优先项（12-10）</td>
+</tr>
+<tr>
+<td>改这个决定的代价</td>
+<td>改接口与条款，用户授权关系不变</td>
+<td>改钱包的权限机制，已授权用户要迁移</td>
+</tr>
+</tbody>
+</table>
+<p>表里最要紧的一行是第三行。我在窗口内没有找到任何一家自托管钱包公开说明自己代理权限的撤销机制。MetaMask 窗口外那条 Agent Wallet 的报道口径是「用户设定的限额」——限额写在钱包客户端里，不写在链上，因此它是一个产品承诺，不是一层协议约束。这句话是我推的：报道只写了「user-defined limits」，没有说这层限制怎么执行、由谁校验、能不能被绕过。</p>
+<p>平台侧的权限本来就是服务条款的一部分，写不写进代码都要执行。钱包侧的权限如果是产品承诺，它的执行强度就取决于那家公司的工程水平和事故记录。窗口内刚好有一串这样的记录：12 月 15 日 Decrypt 报道 Ledger 把比特币 Taproot 的私钥缺陷追溯到一次随机数缺陷，影响八个应用；12 月 14 日 The Block 报道 Trezor 因物流合作方的泄露扩大到 11.4 万名客户（同一天 Decrypt 也报道了这件事）；12 月 17 日 Decrypt 报道 Ledger 又因评价供应商泄露了客户数据；12 月 8 日 The Block 报道 Block 的 Bitkey 有 8,708 个客户邮箱经由 AfterShip 的接口被访问。</p>
+<p>这几条要分成两类看。客户数据泄露不直接动链上余额，它提供的是冒充客服的素材——骗子知道你在哪一年买了哪一款。Taproot 那条是密码学缺陷，直接影响签名安全。两类叠在一起，才说明「把钥匙交给代理」这个提议是发生在什么年份。这不是说自托管不能做，是说这一层的容错空间比托管路径小很多。</p>
+<p>也要说清另一头：托管路径的权限控制不是把用户绑住，它让一批今天做不到的事变得可能。平台的接口可以给代理设单笔上限、日累计、品种白名单；可以按需作废一把钥匙而不用用户换地址；可以只在特定条件下把二次验证升级成一次性授权。这些在托管账户里是配置项，在自托管钱包里每一项都要重新设计一遍，还要说服用户去用。批评托管的话很多，把这份便利写下来的人很少。它换来的是「用户交出了什么」：一部分控制权，以及出事时能找回的可能性。这个代价应不应该付，取决于你怎么看前面的那串事故记录。</p>
+<h2>二、为什么「账户归属」在今年才被问</h2>
+<p>12 月 10 日 The Block 报道，SEC 交易与市场司司长 Jamie Selway 表示该部门会优先建立一套框架，用来区分自托管钱包与经纪活动。这条报道的链接日期是 2026-12-09，发布时间是 12 月 10 日 03:17（UTC），文中一律记作 12 月 10 日。</p>
+<p>12 月 17 日 The Block 的 tokenization 通讯里还有一条相关记录：Selway 在 12 月 9 日的一场政策峰会上说，他的议程集中在市场的两个部分。报道没有写清是哪两个部分，我不补。</p>
+<p>为什么是今年？三件事在同一年碰了头。</p>
+<p>代理从「调一次 API」变成「能下单」。12 月 18 日那条 Coinbase 报道里，用户可以把自建的代理接进交易应用——这句话在 2023 年是不成立的，那时候代理只能读数据、算东西、发邮件，它没有下最后那一笔单的权限。</p>
+<p>账户入口从点击变成对话。12 月 14 日 Lubin 说你要和钱包说话，同一天 Decrypt 报道 OpenAI 发布 Skydive，让 ChatGPT 用语音操作桌面应用、动作速度比上一代 computer-use 快最多 26 倍、准确度相当。12 月 8 日 MetaMask 的工资到账地是这个变化的商业面：钱进来，停在生息余额里，要动它不必打开 App。</p>
+<p>监管的问题从「管不管」变成「按哪一类管」。12 月 8 日 The Block 与 Cointelegraph 报道 SEC 提案把经纪交易商财务责任规则延伸到加密资产，含 20% 与 2% 两档折扣率测试；12 月 9 日 Cointelegraph 的解读是华尔街已经有加密想要的客户，这套规则会降低现有券商提供加密服务的成本。12 月 16 日 The Block 报道 SEC 澄清某些借贷池不在证券注册要求内。12 月 11 日 The Block 报道华盛顿州法官裁定 Coinbase 的质押服务不构成证券。<strong>需要提醒的是，20% 与 2% 两档折扣率本身在别处已经写过（<code>stablecoin-haircut-capital-gate-2026</code>），这里只把它当作「有牌照那一侧正在变细」的证据用，不重论。</strong></p>
+<p>代理以前是 API。API 的账户是参数：你传一个账户标识，账户本身不因为被调用而改变法律属性。但代理能自主发起支付、用户能把代理接进交易账户之后，账户就从参数变成了主体——它需要被回答「是不是客户」「是谁的客户」「谁对它做记录保存」「谁对它的行为负责」。这四个问题以前都有现成答案，因为它们指向的是「自然人或者机构」；指向一段代码的时候，答案要靠规则补，而规则现在没有。</p>
+<p>这条界线落在哪儿，改变的不在成本表上，在产品形态上。若代理钱包被归入经纪活动，它就得持牌、有净资本、有记录保存义务，做钱包那家公司就从工具供应商变成交易对手方；若不被归入，它就是一件工具，用工具的人对结果负责。同一个软件，两种身份，差别不在费率表，在它能做什么、不能做什么、出事时谁赔。</p>
+<p>把可能的归类摊开，只有三种，而目前只有一种有公司愿意公开选。第一种是把代理操作的账户当成客户资产、平台当托管人：Coinbase 现在做的落在这里——账户的主体是用户，平台是记录方与执行方，12 月 8 日那份提案正在把这一侧的托管与资本要求写细。第二种是把代理钱包本身当成一个提供中介服务的实体：这时它要回答自己是不是经纪交易商、要不要按客户指令撮合、要不要做适当性判断。第三种是把它当纯工具：钱包只做签名设备，不持余额，不代客决策。</p>
+<p>三种归类对应三种完全不同的公司。第一种要牌照和资本；第二种要牌照、要净资本，还要销售行为规范；第三种可以只有一支工程团队。产品形态的差别不是比喻：在第三种归类里，代理权限是设备权限；在前两种归类里，代理权限是金融服务权限，得有审计日志、得有撤销、得有对账单。表 1 里「权限边界由谁实现」那一行之所以最要紧，就是因为同一个技术动作在这三种归类里会落到三个不同的责任人头上。</p>
+<p>时间顺序也值得留意：先把有牌照的那一侧做细，再处理不持牌的那一侧。12 月 8 日的提案是前者，12 月 10 日的优先项是后者。这个顺序对做产品的人意味着：牌照那一侧的门槛会先变清楚，而「要不要牌照」这个问题会在门槛清楚之后才被回答。</p>
+<h2>三、OpenRouter 的 80% 是被误读的数字</h2>
+<p>12 月 9 日 Decrypt 报道：AI 代理已经驱动 OpenRouter 近 80% 的 token 用量，但它们在支出里的占比「considerably smaller」，原因是开发者在找更便宜的方式跑越来越复杂的任务。</p>
+<p>这是两个口径。token 用量计量的是推理，付钱的是开发者；代理支付的金额计量的是交易，授权的是用户。两笔钱进的是不同主体的报表：一笔记在模型账单上，一笔记在资金账本上。素材库在这个窗口里没有任何可换算的中间数据——没有每 token 的平均单价，没有按代理归集的支付笔数，没有两者的交叉表。所以我不会把 80% 折算成任何金额，也不会说它「相当于」。</p>
+<p>能说的只有背离本身。用量与支出背离，用一句话概括就是「代理很忙，但没花钱」。它不是代理支付即将爆发的先行指标，它更像是「代理类产品的成本结构已经在向规模倾斜，但结算没跟上」。这两件事可以同时为真，也可以互不相干——素材库里没有能把它们连起来的读数。</p>
+<p>误读的路径也值得写下来：把一个路由器平台上的 token 计量当成全网的金额口径，一步就把「用量占比」变成了「市场占比」。Decrypt 原文自己写明了支出占比小得多；二手转述把这个限定删掉，80% 就变成了一个看起来像市占率的东西。窗口内我没有找到任何权威口径把两者对起来，也没有找到 OpenRouter 披露过绝对金额。</p>
+<p>12 月 12 日 Cointelegraph 的 Armstrong 那条属于另一类不能当数字用的材料：他说加密会成为 AI 的首选货币，理由是加密带着数学证明与保证，是法币给不了的。这是关于偏好的论断，方向与账户归属有关——如果代理要跨境、要程序化、要可验证，它会挑一种能被验算的货币。但它是观点，不是读数。把它和 80% 摆在一起，很容易造出「AI 已经选择了加密」这句话；窗口内没有任何证据支持这句话，Coinbase 自己的表述也只是战略重心。</p>
+<h2>四、从「用户界面」到「用户代理」</h2>
+<p>12 月 14 日 Decrypt 的报道里，Joe Lubin 说机器智能会让加密对下一个十亿用户可用，起点是自己的钱包，原话是你很快会和你的 MetaMask 说话。同一天 Decrypt 报道 OpenAI 发布 Skydive：用语音操作桌面应用，动作速度比之前的能力快最多 26 倍，准确度相当。</p>
+<p>12 月 8 日 MetaMask 的工资到账地是同一件事的商业面。工资越过银行和券商，直接落进一个自托管地址，停在一个生息稳定币余额里；要动它，不必打开 App、不必点按钮。</p>
+<p>三条消息放在一起，交互层的切换已经发生：从点按钮变成说一句话。</p>
+<p>合规层的切换没有发生。这是本文最想强调的一处不对称：点击是一次确认，一句话不是一个确认。用户说「帮我把工资里两成换成稳定币」，这句话里没有单笔上限，没有可交易品种，没有有效期，没有「超出多少再问一次」。这些参数过去是由界面承载的——按钮只有那么多，滑条有最大值，确认页要勾一个框。对话把这些天然边界全拆掉了，于是必须有谁把边界重新加上：要么平台加，走托管路径；要么钱包加，走自托管路径。</p>
+<p>所以代理权限设计不是体验问题。授权粒度越粗，事后追责越难；授权粒度越细，用户越不愿意用。这个取舍在托管路径里由平台的合规部门做，在自托管路径里由钱包的产品团队做。两种做法的执行强度不同，成本也不同——前者的成本记在牌照上，后者的成本记在工程和事故上。</p>
+<p>那个 26 倍同样属于这处不对称：动作速度提了 26 倍，授权粒度没有跟着细 26 倍。速度与粒度之间的差，最后会用赔付记录来填。</p>
+<p>还有一个对比很少有人去算：账户出问题之后的恢复路径。托管账户里「助记词丢了」不构成一个类别，因为不存在助记词；账户被盗可以冻结、可以申诉、可以等合规部门回话。自托管钱包里，钥匙丢了就是丢了，钥匙被拿走就是被拿走——12 月 11 日 Ledger 那条报道给出的处理方式，是让受影响的用户在当天把资金从 Taproot 地址移走，「恢复」这个词被换成了「撤离」。代理拿钥匙会把这道差别放大：一个人类用户丢钥匙是一次事故，一个代理丢钥匙是一批事故，而批量事故的止损只能靠一份事先写好的权限清单。</p>
+<p>再看安全侧的一组读数，全部在窗口内。12 月 17 日 Cointelegraph 报道 Fireblocks 称，在其 9 月以来调查的 API 密钥泄露事件里，超过一半检测到了 AI 驱动的攻击工具。12 月 17 日 Cointelegraph 报道 Chainalysis 说 2026 年加密盗窃创下 100 亿美元的纪录，疑似朝鲜黑客拿走近 80 亿，新模型发布与代码相关漏洞上升在时间上重合。12 月 15 日 Cointelegraph 报道 CertiK 给出的数字是 96 亿美元、损失同比上升 149%，并说钱包被攻破的情况激增。这三家的口径不一致（100 亿对 96 亿），差在方法学，本文不调和，只指出方向一致。12 月 9 日 The Block 有一条更贴题的：Binance 修掉了一个让外部能看到用户交易与持仓的漏洞，交易所说没有用户资金受影响。</p>
+<p>托管账户的漏洞是「被看见」，自托管钱包的漏洞是「被拿走」，代理把两者连起来——它拿到权限之后，看得见的东西就能被拿走。12 月 10 日 The Block 报道 BitGo 推出 AI 辅助的安全服务；12 月 15 日 The Block 报道 Coinbase 加速后量子金库升级，密码学负责人说这是 all hands on deck。这两条都没有说自己是给代理用的，但它们的定价对象是「一批自动化密钥的持有者」。</p>
+<h2>五、Coinbase 的战略转向要怎么验证</h2>
+<p>12 月 18 日 The Block 的标题直接引了 Armstrong：「不再只是一家加密公司」，他把 agentic finance 列为新的战略重心。报道正文给的事实两条：应用内的 AI 代理已经上线；允许用户把自建代理接进交易应用的功能已经上线。</p>
+<p>战略声明与收入确认之间有时间差。要验证这个转向是不是战略重心而不是叙事，可证伪的判断只有一个：下一期财报能不能看到 agentic finance 单列收入，或者至少给出明确的收入归因——哪条产品线贡献了多少、按什么口径归集。</p>
+<p>理由要写清：单列收入排除解释空间。不单列，就永远可以用「还没到规模」解释掉任何相反的证据；单列了，增长或不及预期就能对着同一组数字吵。</p>
+<p>窗口内没有这项数据。素材库在这个窗口里没有 Coinbase 的财报条目，也没有任何一条报道给出代理相关业务的收入数字，只有 12 月 16 日 The Block 的一条股价侧记录：Ark Invest 在 Coinbase 与 Circle 双双创下 52 周新低时各买入 810 万美元。所以本文只能提出验证条件，不能给出判断。</p>
+<p>同时要记下几条「同一时期还在动别的线」的事实，因为它们会影响你读那份财报的方式：12 月 9 日 The Block 报道 Coinbase 把信用卡奖励从比特币扩到股票；12 月 15 日 The Block 报道 Coinbase 在美国的合规衍生品平台上线 55 只个股加 2 只 ETF 的永续合约（标题写 57 只，正文是 55 加 2）；12 月 16 日 The Block 报道 Coinbase 在 Base 上发行 11 只 iShares ETF 挂钩代币，面向合格的非美国投资者 24/7 交易；12 月 11 日 The Block 报道华盛顿州法官裁定 Coinbase 的质押服务不构成证券。这些条目放在一起的意思是：下一份财报里会有很多条新线，单列的门槛因此更高，不是更低。想证明代理是主力，光有新业务不够，得有归因。</p>
+<p>反向读数也有。12 月 15 日 Cointelegraph 的杂志报道里，Bybit 首席执行官 Ben Zhou 说即将到来的 AI 类上市可能抽走加密的流动性长达六个月，但他同时说 AI 代理可能为加密支付创造新需求。他给的是两个方向相反的可能性，不是一个判断。窗口内这条是唯一一条来自交易所一方、把「AI 抢走资金」和「代理带来支付」并置的表态。</p>
+<h2>六、规则侧的旁证：SEC 在圈「不需要牌照」的清单</h2>
+<p>12 月 16 日 The Block 报道，SEC 明确某些借贷池不在证券注册的要求内，并提到行业同时在想 vaults 该怎么管。12 月 17 日 Cointelegraph 报道同一件事，补了一个数字：去中心化借贷协议锁仓近 370 亿美元，Aave 与 Morpho 合计过半。同一天 Decrypt 的标题更直接——「SEC 刚刚祝福了 DeFi 借贷，没有写一条规则」——并指出这是公司融资司的一份工作人员声明，没有约束力。</p>
+<p>三篇放在一起读：同一件事有「澄清」和「声明」两种说法，且都没有约束力。这不是在把关口径，是先划边界。</p>
+<p>同一形态的动作在窗口内还有一串。12 月 9 日 The Block 报道 SEC 工作人员给 Fiat Chain Foundation 的「用或失去」型代币出了不采取行动函，说不会就那个叫 Work and Influence 的代币建议起诉。12 月 10 日 Cointelegraph 报道美国监管者在民主党接手之前推进稳定币、托管、退休投资三块规则。12 月 15 日 Cointelegraph 报道欧盟证券监管机构提醒用户去核查服务商的 MiCA 授权，否则会失去监管保护。12 月 9 日 Decrypt 与 12 月 18 日 Cointelegraph 报道法国那边的两条动作：2027 年预算案通过时删掉了稳定币互换税，但另有一份提案要求自托管持有超过 5 万欧元的纳税人申报，还把使用匿名币与混币器写入刑责。方向不同，形态相同：逐类点名。</p>
+<p>这个形态对代理钱包的含义很直接。规则不是用一部法案覆盖所有，而是用一份接一份的工作人员声明、不采取行动函、提案、最终规则去圈「什么不需要牌照」。被圈进去的每一类都是一条先例；代理钱包落在圈的哪一侧，取决于它是「托管账户的延伸」还是「自托管工具」。而 12 月 10 日那条优先项——区分自托管钱包与经纪活动——就是去画这条圈线本身的。</p>
+<p>还有两条关于「谁被追」的读数必须写进来。12 月 11 日 The Block 报道 FDIC 董事会通过实施 GENIUS 法案的最终规则：1:1 储备、两天赎回窗口、储备按企业存款待遇——要说清楚的是，这是储备的保险待遇，不是代币持有人拿到存款保险。12 月 15 日 The Block 报道英格兰银行在最终框架里保留了 400 亿英镑的发行上限。12 月 18 日 Cointelegraph 报道 Block 同意就 Cash App 的反洗钱失职支付 9.64 亿美元罚金，检方说 Block 明知犯罪分子在利用平台，却没有处理比特币交易对应的风险。这条罚单和代理无关，但它说明了托管一侧的追责长什么样：查得到是谁，也追得到是谁。这是托管路径的代价，也是它的好处。</p>
+<p>牌照这条线的供给在增加。12 月 16 日 The Block 与 Cointelegraph 报道 Robinhood 申请 OCC 国民信托银行牌照以提供加密托管，报道并说此前几周 OKX 与 MoonPay 也在申请；12 月 15 日 The Block 报道参议员就 World Liberty Financial 的银行牌照向 OCC 施压。如果代理钱包被归入经纪活动，它就要走这条线，而这条线上排队的人正在变多。窗口内的另外三条说明门也在新开：12 月 14 日 The Block 报道 OCC 在 GENIUS 法案落地前就开了稳定币牌照窗口，发行人的申请被挤到假期前；12 月 7 日 The Block 报道 Lloyds 推出面向代币化存款与货币市场基金的区块链钱包；12 月 14 日 Cointelegraph 报道英国就稳定币、数字英镑与代币化启动调查。排队的人在变多，路也在变宽，这两件事同时成立。</p>
+<p>这里有一条对创业团队不太友好的推论：当规则以逐类点名的形式出现时，未被点名的那一类既不受保护也不被禁止。它没有明确的合法性，也就没有明确的非法性，任何一笔大额交易都要为这份不确定付一笔折价。12 月 10 日那条「区分自托管钱包与经纪活动」被列为优先，读起来是好消息，但它同时意味着这份折价会持续到那份框架落地为止——而窗口内没有给出时间表。</p>
+<p><strong>表 2：本期与 AI 代理支付相关的信号，按产品、口径、规则三类分</strong></p>
+<table class="compare-table">
+<thead>
+<tr>
+<th>分类</th>
+<th>窗口内的信号</th>
+<th>它能证明什么</th>
+<th>它不能证明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品</td>
+<td>Coinbase 应用内代理与「接入自建代理」功能（12-18）；MetaMask 工资到账地（12-08）</td>
+<td>两条路径都有已经上线的东西</td>
+<td>哪条路径会赢，以及用户会选哪条</td>
+</tr>
+<tr>
+<td>产品</td>
+<td>OpenAI Skydive 语音控桌面，最快 26 倍（12-14）；对话式 MetaMask（12-14）</td>
+<td>交互层已经从点击切到对话</td>
+<td>授权粒度是否跟着变细</td>
+</tr>
+<tr>
+<td>口径</td>
+<td>OpenRouter 近 80% 的 token 用量、支出占比小得多（12-09）</td>
+<td>用量与支出背离</td>
+<td>任何金额；两个口径之间没有可换算的中间数据</td>
+</tr>
+<tr>
+<td>口径</td>
+<td>Armstrong「加密将是 AI 的首选货币」（12-12）</td>
+<td>一个关于偏好的主张</td>
+<td>偏好是否已经体现在成交里</td>
+</tr>
+<tr>
+<td>规则</td>
+<td>SEC 交易与市场司优先区分自托管钱包与经纪活动（12-10）</td>
+<td>界线被列为优先项</td>
+<td>界线画在哪里</td>
+</tr>
+<tr>
+<td>规则</td>
+<td>SEC 工作人员称某些借贷池不需注册（12-16、12-17）；Fiat Chain 的不采取行动函（12-09）</td>
+<td>监管在逐类圈「不需要牌照」的清单</td>
+<td>代理钱包是否落在圈内</td>
+</tr>
+<tr>
+<td>规则</td>
+<td>经纪交易商财务责任提案（12-08）；BoE 的 400 亿英镑上限（12-15）；FDIC 最终规则（12-11）</td>
+<td>有牌照那一侧的规则正在变细</td>
+<td>自托管那一侧的规则</td>
+</tr>
+</tbody>
+</table>
+<p>三列合起来，本期能看清的只有这些：产品侧已经分岔，平台在把代理接进账户，钱包在把账户做成入口；口径侧只有一个可用的读数，而它是一条背离，不是一条增长曲线；规则侧在逐类圈线，圈「不需要牌照」的清单在变长，圈「需要牌照」的那一侧在变细。三者之间没有一条已经把答案写出来的规则。</p>
+<p>12 月 16 日那份稳定币与 AI 代理支付动态梳理里，第 8 条待观察指标问的是同一件事：SEC 自托管钱包与经纪活动的界线如何表述。它会比任何一套代理支付标准更早出现，因为它决定那些标准是产品文档还是合规文件。对正在做代理钱包与代理权限设计的团队来说，「权限边界放在平台层还是钱包层」是一个必须现在选的问题——选错的代价不是改一次费率表，是迁移所有已经授权的用户。</p>
+<h2>信息来源</h2>
+<ul>
+<li>MetaMask Wants to Be Where Your Paycheck Lands—Starting in Brazil and the US（Decrypt，2026-12-08）：<code>https://decrypt.co/384792/metamask-paycheck-stablecoins-brazil-us</code></li>
+<li>SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut（The Block，2026-12-08）：<code>https://www.theblock.co/news/markets/2026-12-08-sec-proposes-broker-dealer-financial-responsibility-rules-crypto-assets-451551</code></li>
+<li>SEC proposes broker-dealer overhaul to bring crypto, securities under one roof（Cointelegraph，2026-12-08）：<code>https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities</code></li>
+<li>Block's Bitkey says attacker accessed 8,708 customer email addresses through AfterShip APIs（The Block，2026-12-08）：<code>https://www.theblock.co/news/defi/2026-12-08-blocks-bitkey-says-attacker-accessed-8708-customer-email-addresses-through-aftership-apis-451252</code></li>
+<li>AI Agents Now Drive Nearly 80% of Token Usage on OpenRouter（Decrypt，2026-12-09）：<code>https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter</code></li>
+<li>Wall Street already has the customers crypto wants（Cointelegraph，2026-12-09）：<code>https://cointelegraph.com/news/wall-street-already-has-the-customers-crypto-wants</code></li>
+<li>Binance patches security flaw that let outsiders see users' trades and positions in real time（The Block，2026-12-09）：<code>https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665</code></li>
+<li>Coinbase now offers stock rewards on credit card purchases, expanding beyond bitcoin（The Block，2026-12-09）：<code>https://www.theblock.co/news/business/2026-12-09-coinbase-stock-rewards-one-credit-card-bitcoin-452656</code></li>
+<li>SEC staff gives Fiat Chain Foundation no-action relief for ‘use it or lose it’ token（The Block，2026-12-09）：<code>https://www.theblock.co/news/regulation/2026-12-09-sec-staff-gives-fiat-chain-foundation-no-action-relief-for-use-it-or-lose-it-token-452681</code></li>
+<li>French Lawmakers Propose Five-Year Jail Terms for Using Privacy Coins and Crypto Mixers（Decrypt，2026-12-09）：<code>https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers</code></li>
+<li>SEC's Trading and Markets Division to prioritize framework for self-custodial wallets（The Block，2026-12-10）：<code>https://www.theblock.co/news/regulation/2026-12-09-sec-framework-for-self-custodial-wallets-453156</code></li>
+<li>BitGo launches AI-assisted security service for businesses in and beyond crypto（The Block，2026-12-10）：<code>https://www.theblock.co/news/business/2026-12-10-bitgo-launches-ai-assisted-security-service-for-businesses-in-and-beyond-crypto-453222</code></li>
+<li>US regulators push ahead with crypto rules before Democrats take control（Cointelegraph，2026-12-10）：<code>https://cointelegraph.com/news/us-regulators-push-crypto-rules-democrats-take-control</code></li>
+<li>Washington judge rules Coinbase staking is not a security, ends 3.5-year legal battle（The Block，2026-12-11）：<code>https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684</code></li>
+<li>FDIC board approves final rule implementing GENIUS Act for payment stablecoins（The Block，2026-12-11）：<code>https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693</code></li>
+<li>Coinbase chief Armstrong says crypto will become preferred currency of AI（Cointelegraph，2026-12-12）：<code>https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai</code></li>
+<li>UK launches inquiry into stablecoins, digital pound and tokenization（Cointelegraph，2026-12-14）：<code>https://cointelegraph.com/news/uk-inquiry-stablecoins-britcoin-tokenization</code></li>
+<li>Tether froze more than 3,800 wallets in 2026, bringing its total to $7.2 billion in USDT（The Block，2026-12-14）：<code>https://www.theblock.co/news/regulation/2026-12-14-tether-froze-3800-wallets-2026-7-2-billion-usdt-455309</code></li>
+<li>Trezor shipping partner leak widens to include 114,000 customers（The Block，2026-12-14）：<code>https://www.theblock.co/news/ecosystems/2026-12-14-trezor-shipping-partner-leak-widens-include-114000-customers-455151</code></li>
+<li>Bitcoin Wallet Maker Trezor Says More Customer Data Has Been Exposed（Decrypt，2026-12-14）：<code>https://decrypt.co/385076/bitcoin-wallet-trezor-more-customer-data-exposed-breach</code></li>
+<li>Joe Lubin Says You'll Soon Be 'Talking to Your MetaMask' as AI Becomes Crypto's UI（Decrypt，2026-12-14）：<code>https://decrypt.co/385064/joe-lubin-says-youll-soon-be-talking-to-your-metamask-as-ai-becomes-cryptos-ui</code></li>
+<li>OpenAI Launches Skydive, Letting ChatGPT Control Your Computer in Real Time（Decrypt，2026-12-14）：<code>https://decrypt.co/385095/openai-skydive-chatgpt-control-your-computer-real-time</code></li>
+<li>OCC opens stablecoin license window ahead of GENIUS Act, setting up holiday crunch for issuers（The Block，2026-12-14）：<code>https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353</code></li>
+<li>AI listings could suck oxygen from crypto for 6 months: Bybit CEO（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/magazine/ai-listings-could-suck-oxygen-from-crypto-for-6-months-bybit-ceo</code></li>
+<li>Coinbase brings stock perps to the US with 57 listings, including JPMorgan, Visa and Tesla（The Block，2026-12-15）：<code>https://www.theblock.co/news/business/2026-12-15-coinbase-stock-perps-the-us-57-listings-jpmorgan-visa-tesla-455631</code></li>
+<li>Coinbase fast-tracks post-quantum vault upgrade, cryptography chief says it’s ‘all hands on deck’（The Block，2026-12-15）：<code>https://www.theblock.co/news/ecosystems/2026-12-15-coinbase-fast-tracks-post-quantum-vault-upgrade-cryptography-chief-says-all-hands-on-deck-455628</code></li>
+<li>Crypto hackers shatter theft records with $9.6B haul in 2026: CertiK（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/news/crypto-hackers-shatter-theft-records-with-96b-haul-in-2026-certik</code></li>
+<li>Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps（Decrypt，2026-12-15）：<code>https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps</code></li>
+<li>Bank of England keeps £40 billion cap in final UK stablecoin framework（The Block，2026-12-15）：<code>https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499</code></li>
+<li>EU regulator urges crypto users to avoid unauthorized providers（Cointelegraph，2026-12-15）：<code>https://cointelegraph.com/news/esma-urge-avoid-unauthorized-providers-mica</code></li>
+<li>Senators press OCC over World Liberty Financial bank charter after WLFI token fall（The Block，2026-12-15）：<code>https://www.theblock.co/news/regulation/2026-12-15-senators-press-occ-over-world-liberty-financial-bank-charter-after-wlfi-token-fall-455693</code></li>
+<li>Robinhood joins crypto firms seeking US national bank charters（Cointelegraph，2026-12-16）：<code>https://cointelegraph.com/news/robinhood-joins-crypto-firms-seeking-us-national-bank-charters</code></li>
+<li>Robinhood seeks OCC national trust bank charter to provide crypto custody（The Block，2026-12-16）：<code>https://www.theblock.co/news/regulation/2026-12-16-robinhood-seeks-occ-national-trust-bank-charter-provide-crypto-custody-455856</code></li>
+<li>SEC clarifies certain lending pools fall outside securities registration requirements（The Block，2026-12-16）：<code>https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866</code></li>
+<li>Coinbase launches tokens tracking BlackRock’s IBIT and 10 other iShares ETFs on Base（The Block，2026-12-16）：<code>https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714</code></li>
+<li>Ark Invest buys Coinbase and Circle shares as both hit fresh 52-week lows（The Block，2026-12-16）：<code>https://www.theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746</code></li>
+<li>Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis</code></li>
+<li>Fireblocks claims its security tool prevented $500M in potential crypto theft（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft</code></li>
+<li>The SEC Just Blessed DeFi Lending—Without Writing a Rule（Decrypt，2026-12-17）：<code>https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule</code></li>
+<li>SEC staff says certain DeFi lending activities don't require registration（Cointelegraph，2026-12-17）：<code>https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration</code></li>
+<li>Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker’s Reviews Vendor（Decrypt，2026-12-17）：<code>https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach</code></li>
+<li>'No longer just a crypto company': Coinbase CEO Brian Armstrong declares agentic finance as new strategy focus（The Block，2026-12-18）：<code>https://www.theblock.co/news/business/2026-12-17-coinbase-ceo-brian-armstrong-declares-agentic-finance-456043</code></li>
+<li>Block agrees to $964M penalty over Cash App anti-money laundering failures（Cointelegraph，2026-12-18）：<code>https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures</code></li>
+<li>French Parliament passes 2027 budget without stablecoin swap tax（Cointelegraph，2026-12-18）：<code>https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations</code></li>
+<li>（窗口外背景）MetaMask Launches Self-Custodial AI Wallet for Autonomous Crypto Trading（Decrypt，2026-08-06）：<code>https://decrypt.co/375044/metamask-self-custodial-ai-wallet-autonomous-crypto-trading</code></li>
+<li>（窗口外背景）Consensys splits MetaMask from institutional and Ethereum infrastructure businesses（The Block，2026-09-09）：<code>https://www.theblock.co/news/business/2026-09-09-consensys-splits-metamask-institutional-ethereum-infrastructure-businesses-414022</code></li>
+<li>Lloyds launches blockchain wallet for tokenized deposits and money market funds（The Block，2026-12-07）：<code>https://www.theblock.co/news/business/2026-12-07-lloyds-launches-blockchain-wallet-for-tokenized-deposits-and-money-market-funds-450872</code></li>
+<li>Mesh expands into Brazil with Aurex acquisition, tapping Pix payment network（Cointelegraph，2026-12-11）：<code>https://cointelegraph.com/news/mesh-brazil-aurex-acquisition-pix-payment-network</code></li>
+</ul>
+        </div>
+
+        <!-- Cross-Nav -->
+        <nav class="cross-nav"><a href="https://julietwang123.github.io/robinhood-chain-analysis/ai-cryptanalysis-research-access-2026.html">🔐 AI 成为密码学攻击面</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-tbill-coupling-2026.html">📑 稳定币的尽头是美债</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-haircut-capital-gate-2026.html">📐 2% 折扣率与资本关</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-freeze-moat-pricing-2026.html">❄ 冻结的定价</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/stablecoin-landscape-october-2026.html">🌍 2026 年 10 月稳定币格局</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_技术与政策动态15条.html">📋 本期技术与政策动态 15 条</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_稳定币与AI代理支付动态梳理.html">💸 稳定币与 AI 代理支付梳理</a><a href="https://julietwang123.github.io/robinhood-chain-analysis/2026-12-07_2026-12-18_深度选题提纲.html">🗂 本期深度选题提纲</a></nav>
+
+        <!-- Sources -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 鉴叔 本文内容仅供研究参考，不构成投资建议</p>
+        <p style="margin-top:6px;">
+            <a href="https://julietwang123.github.io/erc8211-analysis/">⛓ ERC-8211 研报</a> ·
+            <a href="https://julietwang123.github.io/blockchain-2025-report/">📊 年度报告</a>
+        </p>
+    </footer>
+</body>
+</html>
